@@ -1,0 +1,2173 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java in 8 Weeks: a free full-stack plan with hands-on labs</title>
+<meta name="description" content="A free 8-week plan from JavaScript to Java full-stack interviews: Java 21, Spring Boot, Angular, SQL and DSA, with 10 browser labs and 20 exercises that check themselves.">
+<meta property="og:title" content="Java in 8 Weeks">
+<meta property="og:description" content="A free 8-week plan from JavaScript to Java full-stack interviews: Java 21, Spring Boot, Angular, SQL and DSA, with 10 browser labs and 20 exercises that check themselves.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/java-in-8-weeks/">
+<meta property="og:image" content="https://yashgandhi.app/java-in-8-weeks/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Java in 8 Weeks: a free day-by-day plan with hands-on practice">
+<link rel="canonical" href="https://yashgandhi.app/java-in-8-weeks/">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232a55c9'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-size='19' font-weight='700' text-anchor='middle' fill='white'%3EJ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: one reading column, each week a collapsible block with daily checklist, concepts, code, interview Q&A */
+:root{
+  --bg:#f5f6f9; --surface:#ffffff; --fg:#1a1f2e; --muted:#586078; --line:#dde2ec;
+  --accent:#2a55c9; --accent-soft:#e8eefc; --tip-bg:#fff6e8; --tip-line:#e8b46a; --tip-fg:#6b3f06;
+  --ok:#1f8a5b; --code-bg:#121725; --code-fg:#e3e8f4; --code-com:#8792ad; --code-kw:#9cb6ff; --code-str:#9fe0b8;
+  --f-display:"Space Grotesk",system-ui,sans-serif; --f-body:"Inter",system-ui,-apple-system,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f121a; --surface:#171b26; --fg:#e6e9f2; --muted:#9aa3b8; --line:#2a3142;
+  --accent:#86a4ff; --accent-soft:#1c2541; --tip-bg:#2a2112; --tip-line:#8a6420; --tip-fg:#f2d39b;
+  --ok:#4cc38a; --code-bg:#0a0d15; --code-fg:#e3e8f4; --code-com:#7a849c; --code-kw:#9cb6ff; --code-str:#9fe0b8; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f121a; --surface:#171b26; --fg:#e6e9f2; --muted:#9aa3b8; --line:#2a3142;
+  --accent:#86a4ff; --accent-soft:#1c2541; --tip-bg:#2a2112; --tip-line:#8a6420; --tip-fg:#f2d39b;
+  --ok:#4cc38a; --code-bg:#0a0d15; --code-fg:#e3e8f4; --code-com:#7a849c; --code-kw:#9cb6ff; --code-str:#9fe0b8; color-scheme:dark}
+
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6}
+.wrap{max-width:1320px;margin:0 auto;padding-block:40px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,h4{font-family:var(--f-display);text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:clamp(2rem,5vw,2.8rem);font-weight:700;letter-spacing:-.02em}
+h3{font-size:1.15rem;font-weight:600;margin-top:28px;margin-bottom:8px}
+h4{font-size:1rem;font-weight:600;margin-top:18px;margin-bottom:6px}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin:3px 0}
+a{color:var(--accent)}
+code{font-family:var(--f-mono);font-size:.88em;background:var(--accent-soft);padding:1px 5px;border-radius:4px}
+.eyebrow{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.lede{color:var(--muted);font-size:1.08rem;max-width:62ch;margin-top:12px}
+
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+.chip{font-family:var(--f-mono);font-size:.78rem;border:1px solid var(--line);background:var(--surface);padding:4px 10px;border-radius:999px;color:var(--muted)}
+
+.progress{margin:28px 0 8px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.bar{flex:1 1 240px;height:10px;background:var(--line);border-radius:999px;overflow:hidden}
+.bar span{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.ptext{font-family:var(--f-mono);font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 24px}
+button{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:6px 12px;border-radius:8px;cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Week blocks */
+details.week{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:14px 0}
+details.week>summary{list-style:none;cursor:pointer;padding:18px 20px;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center}
+details.week>summary::-webkit-details-marker{display:none}
+.wk{font-family:var(--f-mono);font-size:.78rem;color:var(--accent);background:var(--accent-soft);padding:4px 9px;border-radius:6px;white-space:nowrap}
+.wtitle{font-family:var(--f-display);font-weight:600;font-size:1.15rem;min-width:0}
+.wtitle small{display:block;font-family:var(--f-body);font-weight:400;font-size:.88rem;color:var(--muted);margin-top:2px}
+.wcount{font-family:var(--f-mono);font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.wcount.done{color:var(--ok)}
+.chev{transition:transform .2s;display:inline-block;margin-left:8px}
+details[open]>summary .chev{transform:rotate(90deg)}
+.wbody{padding:0 20px 22px;border-top:1px solid var(--line);min-width:0}
+.goal{margin-top:18px;font-weight:500}
+
+/* Day checklist */
+.days{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.days label{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;padding:8px 10px;border-radius:8px;cursor:pointer}
+.days label:hover{background:var(--accent-soft)}
+.days input{margin-top:5px;width:16px;height:16px;accent-color:var(--ok)}
+.days b{font-family:var(--f-mono);font-size:.8rem;font-weight:600;color:var(--muted);margin-right:6px}
+.days input:checked+span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+
+/* Nested topic blocks */
+details.topic{border-left:2px solid var(--line);margin:10px 0;padding-left:14px}
+details.topic>summary{cursor:pointer;font-weight:600;padding:4px 0}
+details.topic[open]>summary{color:var(--accent)}
+details.qa{border-bottom:1px solid var(--line);padding:8px 0}
+details.qa>summary{cursor:pointer;font-weight:500}
+details.qa>div{color:var(--muted);padding-top:6px}
+
+/* Code */
+.code{position:relative;margin:10px 0 14px}
+.code .lbl{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+pre{background:var(--code-bg);color:var(--code-fg);font-family:var(--f-mono);font-size:.83rem;line-height:1.55;padding:14px 16px;border-radius:10px;overflow-x:auto;margin:0;tab-size:4}
+pre .c{color:var(--code-com)}
+.copy{position:absolute;right:8px;top:24px;font-size:.72rem;padding:3px 8px;background:transparent;color:var(--code-com);border-color:#2c3448}
+.copy:hover{color:#fff;border-color:#5a6888}
+
+.tip{background:var(--tip-bg);border:1px solid var(--tip-line);color:var(--tip-fg);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:.94rem}
+.tip strong{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:2px}
+.tbl{overflow-x:auto;margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{font-family:var(--f-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+td code{white-space:nowrap}
+.dsa{columns:2 220px;column-gap:24px;font-size:.92rem}
+.deeper{margin:14px 0 4px;font-size:.86rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.deeper span{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:1px 7px;border-radius:999px}
+.note{background:var(--accent-soft);border-radius:10px;padding:12px 16px;margin:18px 0 0;font-size:.95rem;max-width:68ch}
+.section-h{margin-top:44px;margin-bottom:6px;font-size:1.4rem}
+.sub{color:var(--muted);margin-bottom:10px}
+@media (max-width:520px){details.week>summary{grid-template-columns:1fr auto}.wk{grid-column:1/-1;justify-self:start}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.start{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:18px 0}
+.start>div{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:12px 16px}.start p{margin:4px 0 0;font-size:.95rem}
+.weeknav{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:10px 0;margin-top:18px;background:var(--bg);border-bottom:1px solid var(--line)}
+.weeknav a{white-space:nowrap;text-decoration:none;font-weight:600;font-size:.88rem;padding:8px 12px;border-radius:8px;color:var(--muted)}
+.weeknav a:hover,.weeknav a[aria-current]{background:var(--accent-soft);color:var(--accent)}
+.week,#resources{scroll-margin-top:64px}
+@media (max-width:520px){.wbody{padding-left:12px;padding-right:12px}.days input{width:20px;height:20px}.tools button{min-height:42px}}
+@media print{.weeknav,.tools,.lab,.copy{display:none}}
+</style>
+<link rel="stylesheet" href="java-8-week-labs/labs.css?v=1">
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Java backend · for a JavaScript developer</div>
+  <h1>Java in 8 Weeks</h1>
+  <p class="lede">A focused, day-by-day path from "I know JavaScript" to "ready to start Java developer interviews". Every week has what to learn, example code, the questions interviewers ask, and the DSA problems to solve. Open a week, work through it, tick the days off.</p>
+  <p class="note"><b>What's here:</b> concepts, code, practice with answers, and interview Q&amp;A. The <b>Go deeper (optional)</b> links under each topic are only for extra background. You can skip every one of them.</p>
+  <div class="start">
+    <div><b>Who this is for</b><p>You know JavaScript basics (functions, arrays, objects) and want an entry-level Java full-stack job. If you have never coded before, learn one language's basics first.</p></div>
+    <div><b>Time</b><p>The plan assumes 5–6 hours a day. With 2–3 hours, count each week as two. It gets you ready to apply; no plan can promise a job.</p></div>
+    <div><b>Start here</b><p>1. Install the tools in <a href="#setup">Day 0</a>. 2. Open <a href="#week1">Week 1</a>. 3. Tick each day when it's done, and follow its “Practice” link to the lab or exercise.</p></div>
+  </div>
+  <div class="meta">
+    <span class="chip">5–6 hrs / day</span>
+    <span class="chip">Java 21 · Spring Boot 4</span>
+    <span class="chip">Angular frontend</span>
+    <span class="chip">~80 DSA problems</span>
+    <a class="chip" href="#lab-predict">10 browser labs</a>
+    <a class="chip" href="#java-w1">20 Java exercises</a>
+    <span class="chip">1 full-stack project</span>
+  </div>
+
+  <noscript><p class="note">The labs, progress and copy buttons need JavaScript. Everything else can still be read.</p></noscript>
+  <div class="progress">
+    <div class="bar" aria-hidden="true"><span id="bar"></span></div>
+    <div class="ptext" id="ptext" aria-live="polite">0 / 0 days done</div>
+    <div class="ptext" id="labtext"></div>
+  </div>
+  <div class="tools">
+    <button id="expand" type="button">Open all weeks</button>
+    <button id="collapse" type="button">Close all weeks</button>
+    <button id="reset" type="button">Clear my progress</button>
+  </div>
+
+</header>
+  <nav class="weeknav" aria-label="Weeks"><a href="#setup">Setup</a><a href="#week1">Week 1</a><a href="#week2">Week 2</a><a href="#week3">Week 3</a><a href="#week4">Weeks 4–5</a><a href="#week6">Week 6</a><a href="#week7">Week 7</a><a href="#week8">Week 8</a><a href="#resources">Resources</a></nav>
+<main>
+  <!-- ================= SETUP ================= -->
+  <details class="week" id="setup" open>
+    <summary><span class="wk">Day 0</span><span class="wtitle"><span role="heading" aria-level="2">Setup and daily routine</span><small>Install everything once, then follow the same routine every day</small></span><span class="wcount">read first<span class="chev">›</span></span></summary>
+    <div class="wbody">
+      <h3>Install these</h3>
+      <div class="tbl"><table>
+        <tr><th>Tool</th><th>Why</th></tr>
+        <tr><td>JDK 21 (Temurin from adoptium.net)</td><td>The Java compiler and runtime. Check with <code>java -version</code>.</td></tr>
+        <tr><td>IntelliJ IDEA</td><td>The standard Java IDE. The free version is enough. Much better than VS Code for Java.</td></tr>
+        <tr><td>MySQL (8.4 or newer) + MySQL Workbench</td><td>Database for the project and SQL practice.</td></tr>
+        <tr><td>Node.js LTS + Angular CLI</td><td><code>npm i -g @angular/cli</code> for the frontend in weeks 4–5.</td></tr>
+        <tr><td>Postman</td><td>Test REST APIs before the frontend exists.</td></tr>
+        <tr><td>Git + GitHub account</td><td>Push code every day. Recruiters look at the green squares.</td></tr>
+      </table></div>
+      <p>Maven comes bundled with IntelliJ and Spring projects (<code>./mvnw</code>), so no separate install is needed.</p>
+
+      <h3>Daily routine (5–6 hours)</h3>
+      <div class="tbl"><table>
+        <tr><th>Block</th><th>Time</th><th>What</th></tr>
+        <tr><td>1</td><td>2–2.5 h</td><td>Learn the day's topic. Type every example yourself, don't copy-paste.</td></tr>
+        <tr><td>2</td><td>1.5–2 h</td><td>Build: small programs (weeks 1–2), then the project (weeks 3–6).</td></tr>
+        <tr><td>3</td><td>1–1.5 h</td><td>DSA in Java: 2 problems a day. Try 25 minutes alone, then read the solution, then re-code it without looking.</td></tr>
+        <tr><td>4</td><td>15 min</td><td>Write 3 lines in a notes file: what I learned, what confused me, what to ask.</td></tr>
+      </table></div>
+
+      <h3>Your first Java program</h3>
+      <div class="code"><div class="lbl">Hello.java</div><pre>public class Hello {
+    public static void main(String[] args) {
+        System.out.println("Hello, Java!");
+    }
+}
+<span class="c">// Run:  javac Hello.java   then   java Hello
+// Java 21 shortcut: java Hello.java  (compiles and runs in one step)</span></pre></div>
+      <div class="tip"><strong>Coming from JS</strong>Every Java file holds a class, the file name must match the public class name, and execution starts at <code>main</code>. There is no "just write code at the top of the file". Many snippets on this page are fragments, so put loose lines inside <code>main</code>.</div>
+    </div>
+  </details>
+
+  <!-- ================= WEEK 1 ================= -->
+  <details class="week" id="week1" data-week="1">
+    <summary><span class="wk">Week 1</span><span class="wtitle"><span role="heading" aria-level="2">Java syntax and OOP</span><small>Types, strings, arrays, classes, interfaces, exceptions</small></span><span class="wcount" data-count>0/7<span class="chev">›</span></span></summary>
+    <div class="wbody">
+      <p class="goal">Goal: write any small program in Java without googling syntax, and explain the 4 pillars of OOP with code.</p>
+      <ul class="days">
+        <li><label><input type="checkbox" id="w1d1"><span><b>Day 1</b>Variables, primitive types, operators, <code>if</code>/<code>switch</code>, loops. Write 10 tiny programs (even/odd, factorial, prime check, reverse a number).</span></label></li>
+        <li><label><input type="checkbox" id="w1d2"><span><b>Day 2</b>Strings, <code>StringBuilder</code>, arrays, 2D arrays, methods. Practise string reversal, palindrome, char counts. <a class="tolab" href="#java-w1">Practice: Exercises 1–2</a></span></label></li>
+        <li><label><input type="checkbox" id="w1d3"><span><b>Day 3</b>Classes, objects, constructors, <code>this</code>, encapsulation (private fields + getters/setters), <code>static</code>.</span></label></li>
+        <li><label><input type="checkbox" id="w1d4"><span><b>Day 4</b>Inheritance, <code>super</code>, method overriding vs overloading, polymorphism.</span></label></li>
+        <li><label><input type="checkbox" id="w1d5"><span><b>Day 5</b>Abstract classes vs interfaces, <code>final</code>, access modifiers, packages. <a class="tolab" href="#java-w1">Practice: Exercise 4</a></span></label></li>
+        <li><label><input type="checkbox" id="w1d6"><span><b>Day 6</b>Exceptions: try/catch/finally, checked vs unchecked, custom exceptions, try-with-resources. <a class="tolab" href="#lab-predict">Practice: Lab 1</a></span></label></li>
+        <li><label><input type="checkbox" id="w1d7"><span><b>Day 7</b>Mini project: console Bank Account app (deposit, withdraw, InsufficientFundsException). Revise the interview questions below. <a class="tolab" href="#java-w1">Practice: Exercise 3</a></span></label></li>
+      </ul>
+
+      <h3>Concepts with code</h3>
+
+      <details class="topic"><summary>Types: Java is strict, JS is not</summary>
+        <div class="code"><div class="lbl">Java</div><pre>int age = 25;              <span class="c">// primitive, 32-bit whole number</span>
+long views = 9_000_000_000L; <span class="c">// bigger whole number</span>
+double price = 99.5;       <span class="c">// decimal</span>
+boolean active = true;
+char grade = 'A';          <span class="c">// single character, single quotes</span>
+String name = "Rhea";      <span class="c">// String is a class, not a primitive</span>
+
+var city = "Pune";         <span class="c">// type inferred as String, but still fixed forever</span>
+<span class="c">// city = 10;              compile error: you can't change a variable's type</span>
+
+int x = 7 / 2;             <span class="c">// 3   (integer division!)</span>
+double y = 7 / 2.0;        <span class="c">// 3.5</span>
+int z = (int) 3.99;        <span class="c">// 3   (casting cuts the decimal)</span></pre></div>
+        <div class="tbl"><table>
+          <tr><th>Primitive</th><th>Wrapper class</th><th>Used where</th></tr>
+          <tr><td><code>int</code></td><td><code>Integer</code></td><td>Collections need wrappers: <code>List&lt;Integer&gt;</code>, never <code>List&lt;int&gt;</code></td></tr>
+          <tr><td><code>double</code></td><td><code>Double</code></td><td>Java converts automatically (autoboxing / unboxing)</td></tr>
+          <tr><td><code>boolean</code></td><td><code>Boolean</code></td><td>Wrappers can be <code>null</code>, primitives cannot</td></tr>
+        </table></div>
+      <p class="deeper"><span>Go deeper (optional)</span><a href="https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html" target="_blank" rel="noopener">Oracle tutorial: primitive data types</a> · <a href="https://docs.oracle.com/javase/tutorial/java/data/autoboxing.html" target="_blank" rel="noopener">Oracle tutorial: autoboxing</a></p>
+      </details>
+
+      <details class="topic"><summary>Strings, == vs equals, StringBuilder</summary>
+        <div class="code"><div class="lbl">Java</div><pre>String a = "hello";
+String b = "hello";
+String c = new String("hello");
+
+System.out.println(a == b);       <span class="c">// true  (same object from the String pool)</span>
+System.out.println(a == c);       <span class="c">// false (== compares references, not content)</span>
+System.out.println(a.equals(c));  <span class="c">// true  ALWAYS use .equals() for strings</span>
+
+<span class="c">// Strings are immutable: every + creates a new object</span>
+String s = "";
+for (int i = 0; i &lt; 5; i++) s += i;   <span class="c">// slow in big loops</span>
+
+StringBuilder sb = new StringBuilder();
+for (int i = 0; i &lt; 5; i++) sb.append(i);
+String result = sb.toString();         <span class="c">// "01234", fast</span>
+
+<span class="c">// Useful methods</span>
+"Java".length();          <span class="c">// 4 (method, not property like JS)</span>
+"Java".charAt(0);         <span class="c">// 'J'</span>
+"a,b,c".split(",");       <span class="c">// String[] {"a","b","c"}</span>
+"Hello".toCharArray();    <span class="c">// char[] for DSA problems</span>
+new StringBuilder("abc").reverse().toString(); <span class="c">// "cba"</span></pre></div>
+        <div class="tip"><strong>Interview favourite</strong><code>==</code> vs <code>.equals()</code> and "why is String immutable?" (security, String pool, thread safety, hashCode caching) come up in almost every fresher interview.</div>
+      <p class="deeper"><span>Go deeper (optional)</span><a href="https://docs.oracle.com/javase/tutorial/java/data/strings.html" target="_blank" rel="noopener">Oracle tutorial: Strings</a> · <a href="https://docs.oracle.com/javase/tutorial/java/data/buffers.html" target="_blank" rel="noopener">Oracle tutorial: StringBuilder</a></p>
+      </details>
+
+      <details class="topic"><summary>Arrays and methods</summary>
+        <div class="code"><div class="lbl">Java</div><pre>int[] nums = {5, 2, 9, 1};
+int[] empty = new int[10];     <span class="c">// fixed size, filled with 0</span>
+int len = nums.length;         <span class="c">// 4 (property here, no brackets!)</span>
+
+for (int n : nums) {           <span class="c">// like JS for...of</span>
+    System.out.println(n);
+}
+java.util.Arrays.sort(nums);   <span class="c">// [1, 2, 5, 9]</span>
+System.out.println(java.util.Arrays.toString(nums));
+
+int[][] grid = new int[3][4];  <span class="c">// 3 rows, 4 columns</span>
+grid[1][2] = 7;
+
+<span class="c">// A method: return type, name, typed parameters</span>
+static int max(int[] arr) {
+    int best = arr[0];
+    for (int v : arr) if (v &gt; best) best = v;
+    return best;
+}</pre></div>
+      <p class="deeper"><span>Go deeper (optional)</span><a href="https://docs.oracle.com/javase/tutorial/java/nutsandbolts/arrays.html" target="_blank" rel="noopener">Oracle tutorial: arrays</a> · <a href="https://docs.oracle.com/javase/tutorial/java/javaOO/methods.html" target="_blank" rel="noopener">Oracle tutorial: defining methods</a></p>
+      </details>
+
+      <details class="topic"><summary>Classes, encapsulation, static</summary>
+        <div class="code"><div class="lbl">BankAccount.java</div><pre>public class BankAccount {
+    private static int count = 0;      <span class="c">// shared by ALL accounts</span>
+
+    private final String id;           <span class="c">// final: set once, never changed</span>
+    private String owner;
+    private double balance;            <span class="c">// private: only this class touches it</span>
+
+    public BankAccount(String owner, double opening) {   <span class="c">// constructor</span>
+        this.id = "ACC" + (++count);
+        this.owner = owner;
+        this.balance = opening;
+    }
+
+    public void deposit(double amount) {
+        if (amount &lt;= 0) throw new IllegalArgumentException("Amount must be positive");
+        balance += amount;
+    }
+
+    public double getBalance() { return balance; }        <span class="c">// getter, no setter = read-only</span>
+    public static int getCount() { return count; }
+}
+
+<span class="c">// Usage</span>
+BankAccount acc = new BankAccount("Rhea", 1000);
+acc.deposit(500);
+System.out.println(acc.getBalance());      <span class="c">// 1500.0</span>
+System.out.println(BankAccount.getCount()); <span class="c">// called on the class, not object</span></pre></div>
+      <p class="deeper"><span>Go deeper (optional)</span><a href="https://docs.oracle.com/javase/tutorial/java/javaOO/index.html" target="_blank" rel="noopener">Oracle tutorial: classes and objects</a> · <a href="https://docs.oracle.com/javase/tutorial/java/javaOO/classvars.html" target="_blank" rel="noopener">Oracle tutorial: static members</a></p>
+      </details>
+
+      <details class="topic"><summary>Inheritance, overriding, overloading, polymorphism</summary>
+        <div class="code"><div class="lbl">Java</div><pre>class Employee {
+    protected String name;
+    protected double baseSalary;
+
+    Employee(String name, double baseSalary) {
+        this.name = name; this.baseSalary = baseSalary;
+    }
+    double salary() { return baseSalary; }
+
+    <span class="c">// Overloading: same name, different parameters (compile time)</span>
+    double salary(double bonus) { return salary() + bonus; }
+}
+
+class Manager extends Employee {
+    private double allowance;
+
+    Manager(String name, double base, double allowance) {
+        super(name, base);              <span class="c">// call parent constructor first</span>
+        this.allowance = allowance;
+    }
+
+    @Override                           <span class="c">// Overriding: same signature, child version wins (runtime)</span>
+    double salary() { return baseSalary + allowance; }
+}
+
+Employee e = new Manager("Amit", 50000, 10000);  <span class="c">// parent reference, child object</span>
+System.out.println(e.salary());                  <span class="c">// 60000.0 -> runtime polymorphism</span></pre></div>
+        <div class="tbl"><table>
+          <tr><th>Pillar</th><th>One-line answer</th></tr>
+          <tr><td>Encapsulation</td><td>Hide data with <code>private</code>, expose behaviour through methods.</td></tr>
+          <tr><td>Inheritance</td><td>A class reuses another with <code>extends</code> (Java allows only one parent class).</td></tr>
+          <tr><td>Polymorphism</td><td>One reference, many forms: overloading (compile time) and overriding (runtime).</td></tr>
+          <tr><td>Abstraction</td><td>Show what something does, hide how: abstract classes and interfaces.</td></tr>
+        </table></div>
+      <p class="deeper"><span>Go deeper (optional)</span><a href="https://docs.oracle.com/javase/tutorial/java/IandI/subclasses.html" target="_blank" rel="noopener">Oracle tutorial: inheritance</a> · <a href="https://docs.oracle.com/javase/tutorial/java/IandI/polymorphism.html" target="_blank" rel="noopener">Oracle tutorial: polymorphism</a></p>
+      </details>
+
+      <details class="topic"><summary>Abstract class vs interface</summary>
+        <div class="code"><div class="lbl">Java</div><pre>interface Payment {                  <span class="c">// a contract</span>
+    void pay(double amount);         <span class="c">// abstract by default</span>
+    default void receipt() {         <span class="c">// Java 8+: default method with body</span>
+        System.out.println("Receipt sent");
+    }
+}
+
+abstract class Shape {               <span class="c">// partial implementation, can hold state</span>
+    protected String color;
+    Shape(String color) { this.color = color; }
+    abstract double area();          <span class="c">// child MUST implement</span>
+    void describe() { System.out.println(color + " shape, area " + area()); }
+}
+
+class UpiPayment implements Payment {
+    public void pay(double amount) { System.out.println("Paid ₹" + amount + " via UPI"); }
+}
+
+class Circle extends Shape {
+    double r;
+    Circle(double r) { super("red"); this.r = r; }
+    double area() { return Math.PI * r * r; }
+}</pre></div>
+        <div class="tbl"><table>
+          <tr><th></th><th>Abstract class</th><th>Interface</th></tr>
+          <tr><td>Multiple?</td><td>Extend only one</td><td>Implement many</td></tr>
+          <tr><td>State (fields)</td><td>Yes, any fields</td><td>Only constants (<code>public static final</code>)</td></tr>
+          <tr><td>Constructor</td><td>Yes</td><td>No</td></tr>
+          <tr><td>Use when</td><td>Related classes share code ("is-a")</td><td>Unrelated classes share a capability ("can-do")</td></tr>
+        </table></div>
+      <p class="deeper"><span>Go deeper (optional)</span><a href="https://docs.oracle.com/javase/tutorial/java/IandI/createinterface.html" target="_blank" rel="noopener">Oracle tutorial: interfaces</a> · <a href="https://docs.oracle.com/javase/tutorial/java/IandI/abstract.html" target="_blank" rel="noopener">Oracle tutorial: abstract classes</a></p>
+      </details>
+
+      <details class="topic"><summary>Exceptions</summary>
+        <div class="code"><div class="lbl">Java</div><pre><span class="c">// Custom checked exception (extends Exception -> caller MUST handle it)</span>
+class InsufficientFundsException extends Exception {
+    InsufficientFundsException(String msg) { super(msg); }
+}
+
+void withdraw(double amount) throws InsufficientFundsException {
+    if (amount &gt; balance) throw new InsufficientFundsException("Balance too low");
+    balance -= amount;
+}
+
+try {
+    acc.withdraw(5000);
+} catch (InsufficientFundsException ex) {
+    System.out.println("Error: " + ex.getMessage());
+} finally {
+    System.out.println("Always runs");
+}
+
+<span class="c">// try-with-resources: auto-closes files, DB connections</span>
+try (var reader = new java.io.BufferedReader(new java.io.FileReader("data.txt"))) {
+    System.out.println(reader.readLine());
+} catch (java.io.IOException ex) {
+    ex.printStackTrace();
+}</pre></div>
+        <div class="tbl"><table>
+          <tr><th>Checked</th><th>Unchecked (RuntimeException)</th></tr>
+          <tr><td>Compiler forces you to handle or declare <code>throws</code></td><td>Compiler doesn't force anything</td></tr>
+          <tr><td><code>IOException</code>, <code>SQLException</code></td><td><code>NullPointerException</code>, <code>ArrayIndexOutOfBoundsException</code>, <code>IllegalArgumentException</code></td></tr>
+        </table></div>
+      <p class="deeper"><span>Go deeper (optional)</span><a href="https://docs.oracle.com/javase/tutorial/essential/exceptions/index.html" target="_blank" rel="noopener">Oracle tutorial: exceptions (full lesson)</a> · <a href="https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html" target="_blank" rel="noopener">Oracle tutorial: try-with-resources</a></p>
+      </details>
+
+      <details class="topic"><summary>Practice: 8 classic programs with solutions</summary>
+        <p>Try each one yourself first, then compare. These come up in written tests and first-round interviews.</p>
+        <div class="code"><div class="lbl">1. Reverse a string (without reverse())</div><pre>static String reverse(String s) {
+    char[] arr = s.toCharArray();
+    int i = 0, j = arr.length - 1;
+    while (i &lt; j) {
+        char tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+        i++; j--;
+    }
+    return new String(arr);
+}
+reverse("java");   <span class="c">// "avaj"</span></pre></div>
+        <div class="code"><div class="lbl">2. Palindrome check (ignore case and spaces)</div><pre>static boolean isPalindrome(String s) {
+    String clean = s.replaceAll("[^A-Za-z0-9]", "").toLowerCase();
+    int i = 0, j = clean.length() - 1;
+    while (i &lt; j) if (clean.charAt(i++) != clean.charAt(j--)) return false;
+    return true;
+}
+isPalindrome("Nurses run");   <span class="c">// true</span></pre></div>
+        <div class="code"><div class="lbl">3. Count vowels and consonants</div><pre>static void count(String s) {
+    int v = 0, c = 0;
+    for (char ch : s.toLowerCase().toCharArray()) {
+        if (!Character.isLetter(ch)) continue;
+        if ("aeiou".indexOf(ch) &gt;= 0) v++; else c++;
+    }
+    System.out.println("Vowels: " + v + ", consonants: " + c);
+}
+count("Hello World");   <span class="c">// Vowels: 3, consonants: 7</span></pre></div>
+        <div class="code"><div class="lbl">4. Fibonacci: loop and recursion</div><pre>static void fibLoop(int n) {          <span class="c">// 0 1 1 2 3 5 8 ...</span>
+    int a = 0, b = 1;
+    for (int i = 0; i &lt; n; i++) {
+        System.out.print(a + " ");
+        int next = a + b; a = b; b = next;
+    }
+}
+static int fib(int n) {               <span class="c">// recursive: O(2^n), mention this in interviews</span>
+    return n &lt;= 1 ? n : fib(n - 1) + fib(n - 2);
+}</pre></div>
+        <div class="code"><div class="lbl">5. Prime check</div><pre>static boolean isPrime(int n) {
+    if (n &lt; 2) return false;
+    for (int i = 2; (long) i * i &lt;= n; i++)   <span class="c">// only check up to the square root</span>
+        if (n % i == 0) return false;
+    return true;
+}</pre></div>
+        <div class="code"><div class="lbl">6. Second largest number in an array (one pass)</div><pre>static int secondLargest(int[] a) {
+    int first = Integer.MIN_VALUE, second = Integer.MIN_VALUE;
+    for (int x : a) {
+        if (x &gt; first) { second = first; first = x; }
+        else if (x &gt; second &amp;&amp; x != first) second = x;
+    }
+    return second;
+}
+secondLargest(new int[]{4, 9, 1, 9, 7});   <span class="c">// 7</span></pre></div>
+        <div class="code"><div class="lbl">7. Swap two numbers without a third variable</div><pre>int a = 5, b = 8;
+a = a + b;   <span class="c">// 13</span>
+b = a - b;   <span class="c">// 5</span>
+a = a - b;   <span class="c">// 8</span></pre></div>
+        <div class="code"><div class="lbl">8. Factorial with a custom exception</div><pre>class NegativeNumberException extends RuntimeException {
+    NegativeNumberException(int n) { super("Factorial not defined for " + n); }
+}
+static long factorial(int n) {
+    if (n &lt; 0) throw new NegativeNumberException(n);
+    long result = 1;
+    for (int i = 2; i &lt;= n; i++) result *= i;
+    return result;
+}
+factorial(5);    <span class="c">// 120</span>
+factorial(-1);   <span class="c">// throws NegativeNumberException</span></pre></div>
+      </details>
+
+      <h3>Practice in the browser</h3>
+      <div class="lab" id="lab-predict" data-lab="predict" data-week="1"></div>
+      <div class="lab" id="java-w1" data-lab="code" data-week="1"></div>
+      <h3>Interview questions this week</h3>
+      <details class="qa"><summary>Why is Java called platform independent?</summary><div>Java compiles to bytecode (<code>.class</code>), not machine code. The JVM on each OS runs that bytecode, so the same file runs on Windows, Mac and Linux. "Write once, run anywhere."</div></details>
+      <details class="qa"><summary>JDK vs JRE vs JVM?</summary><div>JVM runs bytecode. JRE = JVM + core libraries (enough to run apps). JDK = JRE + compiler and dev tools (needed to write apps).</div></details>
+      <details class="qa"><summary>Why is String immutable?</summary><div>String pool sharing (safe because nobody can change it), security (file paths, URLs, DB credentials can't be altered), thread safety for free, and the hashCode can be cached, which makes Strings fast HashMap keys.</div></details>
+      <details class="qa"><summary>String vs StringBuilder vs StringBuffer?</summary><div>String is immutable. StringBuilder is mutable and fast but not thread-safe. StringBuffer is mutable and thread-safe (synchronized) but slower. Use StringBuilder by default.</div></details>
+      <details class="qa"><summary>Can we override a static method? A private method?</summary><div>No to both. Static methods belong to the class; declaring the same one in a child hides it (method hiding), it doesn't override. Private methods aren't visible to the child at all.</div></details>
+      <details class="qa"><summary>What does final mean on a variable, method, class?</summary><div>Variable: value can't be reassigned. Method: can't be overridden. Class: can't be extended (e.g. <code>String</code>).</div></details>
+      <details class="qa"><summary>Why does Java not support multiple inheritance of classes?</summary><div>The diamond problem: if two parents have the same method, which one does the child get? Java avoids it for classes and allows multiple interfaces instead. If two interfaces have the same default method, the class must override it.</div></details>
+      <details class="qa"><summary>Checked vs unchecked exceptions?</summary><div>Checked are verified at compile time (must catch or declare). Unchecked extend RuntimeException and usually mean programming bugs.</div></details>
+
+      <h3>DSA this week (10 problems, all LeetCode)</h3>
+      <ol class="dsa">
+        <li>Two Sum</li><li>Contains Duplicate</li><li>Valid Anagram</li><li>Best Time to Buy and Sell Stock</li><li>Move Zeroes</li>
+        <li>Majority Element</li><li>Merge Sorted Array</li><li>Valid Palindrome</li><li>Remove Duplicates from Sorted Array</li><li>Maximum Subarray (Kadane)</li>
+      </ol>
+    </div>
+  </details>
+
+  <!-- ================= WEEK 2 ================= -->
+  <details class="week" id="week2" data-week="2">
+    <summary><span class="wk">Week 2</span><span class="wtitle"><span role="heading" aria-level="2">Collections and Java 8+</span><small>List, Set, Map, HashMap internals, lambdas, streams, Optional</small></span><span class="wcount" data-count>0/7<span class="chev">›</span></span></summary>
+    <div class="wbody">
+      <p class="goal">Goal: pick the right collection for any problem, explain how HashMap works inside, and replace loops with streams.</p>
+      <ul class="days">
+        <li><label><input type="checkbox" id="w2d1"><span><b>Day 1</b>Generics, <code>List</code>: <code>ArrayList</code> vs <code>LinkedList</code>, iterating, sorting.</span></label></li>
+        <li><label><input type="checkbox" id="w2d2"><span><b>Day 2</b><code>Set</code>: <code>HashSet</code>, <code>LinkedHashSet</code>, <code>TreeSet</code>. <code>Queue</code>/<code>Deque</code>, <code>PriorityQueue</code>.</span></label></li>
+        <li><label><input type="checkbox" id="w2d3"><span><b>Day 3</b><code>Map</code>: <code>HashMap</code>, <code>LinkedHashMap</code>, <code>TreeMap</code>. HashMap internal working (most asked topic). <a class="tolab" href="#lab-hashmap">Practice: Lab 2</a></span></label></li>
+        <li><label><input type="checkbox" id="w2d4"><span><b>Day 4</b><code>equals()</code>/<code>hashCode()</code> contract, <code>Comparable</code> vs <code>Comparator</code>. <a class="tolab" href="#java-w2">Practice: Exercises 1–2</a></span></label></li>
+        <li><label><input type="checkbox" id="w2d5"><span><b>Day 5</b>Lambdas, functional interfaces, method references.</span></label></li>
+        <li><label><input type="checkbox" id="w2d6"><span><b>Day 6</b>Streams API, <code>Optional</code>, records, modern Java features. <a class="tolab" href="#lab-stream">Practice: Lab 3</a></span></label></li>
+        <li><label><input type="checkbox" id="w2d7"><span><b>Day 7</b>Mini project: Student Report app. Load students into a List, use streams to find toppers, group by grade, average per subject. Revise questions. <a class="tolab" href="#java-w2">Practice: Exercises 3–4</a></span></label></li>
+      </ul>
+
+      <h3>Concepts with code</h3>
+
+      <details class="topic"><summary>Which collection when?</summary>
+        <div class="tbl"><table>
+          <tr><th>Need</th><th>Use</th><th>JS equivalent</th></tr>
+          <tr><td>Ordered list, index access</td><td><code>ArrayList</code></td><td>Array</td></tr>
+          <tr><td>Unique items, fast lookup</td><td><code>HashSet</code></td><td><code>Set</code></td></tr>
+          <tr><td>Unique + sorted</td><td><code>TreeSet</code></td><td>none</td></tr>
+          <tr><td>Key → value, fast</td><td><code>HashMap</code></td><td><code>Map</code> / object</td></tr>
+          <tr><td>Key → value, insertion order kept</td><td><code>LinkedHashMap</code></td><td><code>Map</code></td></tr>
+          <tr><td>Key → value, sorted by key</td><td><code>TreeMap</code></td><td>none</td></tr>
+          <tr><td>Stack / queue</td><td><code>ArrayDeque</code></td><td>push/pop/shift</td></tr>
+          <tr><td>Always get smallest/largest</td><td><code>PriorityQueue</code></td><td>none</td></tr>
+        </table></div>
+        <div class="code"><div class="lbl">Java</div><pre>import java.util.*;
+
+List&lt;String&gt; names = new ArrayList&lt;&gt;();
+names.add("Rhea"); names.add("Amit"); names.add("Zoya");
+names.get(0);                 <span class="c">// "Rhea"</span>
+names.remove("Amit");
+Collections.sort(names);
+List&lt;Integer&gt; fixed = List.of(1, 2, 3);   <span class="c">// immutable list</span>
+
+Set&lt;Integer&gt; seen = new HashSet&lt;&gt;();
+seen.add(5); seen.add(5);     <span class="c">// size is still 1</span>
+seen.contains(5);             <span class="c">// true, O(1)</span>
+
+Map&lt;String, Integer&gt; freq = new HashMap&lt;&gt;();
+for (String w : "a b a c a".split(" ")) {
+    freq.put(w, freq.getOrDefault(w, 0) + 1);   <span class="c">// THE most used DSA line</span>
+}
+<span class="c">// freq = {a=3, b=1, c=1}</span>
+for (Map.Entry&lt;String, Integer&gt; e : freq.entrySet()) {
+    System.out.println(e.getKey() + " -&gt; " + e.getValue());
+}
+
+Deque&lt;Integer&gt; stack = new ArrayDeque&lt;&gt;();
+stack.push(1); stack.push(2); stack.pop();      <span class="c">// 2</span>
+Queue&lt;Integer&gt; queue = new ArrayDeque&lt;&gt;();
+queue.offer(1); queue.offer(2); queue.poll();   <span class="c">// 1</span>
+
+PriorityQueue&lt;Integer&gt; minHeap = new PriorityQueue&lt;&gt;();
+PriorityQueue&lt;Integer&gt; maxHeap = new PriorityQueue&lt;&gt;(Collections.reverseOrder());</pre></div>
+      <p class="deeper"><span>Go deeper (optional)</span><a href="https://docs.oracle.com/javase/tutorial/collections/index.html" target="_blank" rel="noopener">Oracle tutorial: Collections trail</a> · <a href="https://docs.oracle.com/javase/tutorial/java/generics/index.html" target="_blank" rel="noopener">Oracle tutorial: generics</a></p>
+      </details>
+
+      <details class="topic"><summary>ArrayList vs LinkedList</summary>
+        <div class="tbl"><table>
+          <tr><th></th><th>ArrayList</th><th>LinkedList</th></tr>
+          <tr><td>Inside</td><td>Resizable array (grows by 1.5x)</td><td>Doubly linked nodes</td></tr>
+          <tr><td>get(i)</td><td>O(1)</td><td>O(n)</td></tr>
+          <tr><td>Insert/remove in middle</td><td>O(n), shifts elements</td><td>O(1) once you're at the node</td></tr>
+          <tr><td>Memory</td><td>Less</td><td>More (two pointers per node)</td></tr>
+        </table></div>
+        <p>In practice ArrayList is the right answer about 95% of the time.</p>
+      <p class="deeper"><span>Go deeper (optional)</span><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayList.html" target="_blank" rel="noopener">ArrayList API docs</a> · <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/LinkedList.html" target="_blank" rel="noopener">LinkedList API docs</a></p>
+      </details>
+
+      <details class="topic"><summary>How HashMap works internally (must know)</summary>
+        <ol>
+          <li>HashMap is an array of "buckets" (default size 16).</li>
+          <li><code>put(key, value)</code> calls <code>key.hashCode()</code>, mixes the bits, and computes the bucket index as <code>hash &amp; (n - 1)</code>.</li>
+          <li>If the bucket is empty, the entry goes there. If another key already sits there (a <b>collision</b>), Java checks <code>equals()</code>: same key means replace the value, different key means add to that bucket's linked list.</li>
+          <li>Java 8+: when one bucket holds more than 8 entries (and the table has at least 64 buckets), the list turns into a red-black tree, so lookup goes from O(n) to O(log n).</li>
+          <li>When size passes capacity × <b>load factor 0.75</b> (12 for 16 buckets), the array doubles and every entry is re-placed (<b>rehashing</b>).</li>
+          <li>One <code>null</code> key is allowed, stored in bucket 0.</li>
+        </ol>
+        <p>Average <code>get</code>/<code>put</code> is O(1); worst case O(log n) since Java 8.</p>
+      <p class="deeper"><span>Go deeper (optional)</span><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html" target="_blank" rel="noopener">HashMap API docs (read the class description)</a> · <a href="https://github.com/openjdk/jdk/blob/master/src/java.base/share/classes/java/util/HashMap.java" target="_blank" rel="noopener">OpenJDK HashMap source code</a></p>
+      </details>
+
+      <details class="topic"><summary>equals() and hashCode() contract</summary>
+        <div class="code"><div class="lbl">Java</div><pre>class Employee {
+    int id; String name;
+    Employee(int id, String name) { this.id = id; this.name = name; }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Employee e)) return false;
+        return id == e.id &amp;&amp; Objects.equals(name, e.name);
+    }
+
+    @Override
+    public int hashCode() { return Objects.hash(id, name); }
+}
+
+Set&lt;Employee&gt; set = new HashSet&lt;&gt;();
+set.add(new Employee(1, "Rhea"));
+set.add(new Employee(1, "Rhea"));
+System.out.println(set.size());   <span class="c">// 1. Without overriding both methods it would print 2</span></pre></div>
+        <p><b>Rule:</b> if two objects are <code>equals()</code>, they must have the same <code>hashCode()</code>. The reverse isn't required (that's just a collision). Overriding only <code>equals</code> breaks HashMap and HashSet.</p>
+      <p class="deeper"><span>Go deeper (optional)</span><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" target="_blank" rel="noopener">Object.equals / hashCode contract</a></p>
+      </details>
+
+      <details class="topic"><summary>Comparable vs Comparator</summary>
+        <div class="code"><div class="lbl">Java</div><pre>class Student implements Comparable&lt;Student&gt; {
+    String name; int marks;
+    Student(String n, int m) { name = n; marks = m; }
+
+    @Override
+    public int compareTo(Student other) {        <span class="c">// natural order: by marks</span>
+        return Integer.compare(this.marks, other.marks);
+    }
+}
+
+List&lt;Student&gt; list = new ArrayList&lt;&gt;(List.of(
+    new Student("Rhea", 88), new Student("Amit", 92), new Student("Zoya", 75)));
+
+Collections.sort(list);                                  <span class="c">// uses compareTo</span>
+list.sort(Comparator.comparing(s -&gt; s.name));            <span class="c">// by name instead</span>
+list.sort(Comparator.comparingInt((Student s) -&gt; s.marks).reversed()); <span class="c">// highest first</span></pre></div>
+        <p><b>Comparable</b> = one natural order, written inside the class. <b>Comparator</b> = any number of orders, written outside.</p>
+      <p class="deeper"><span>Go deeper (optional)</span><a href="https://docs.oracle.com/javase/tutorial/collections/interfaces/order.html" target="_blank" rel="noopener">Oracle tutorial: object ordering</a> · <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Comparator.html" target="_blank" rel="noopener">Comparator API docs</a></p>
+      </details>
+
+      <details class="topic"><summary>Lambdas and functional interfaces</summary>
+        <div class="code"><div class="lbl">JS vs Java</div><pre><span class="c">// JS:   const add = (a, b) =&gt; a + b;
+// Java: a lambda must fit a "functional interface" (an interface with ONE abstract method)</span>
+
+BinaryOperator&lt;Integer&gt; add = (a, b) -&gt; a + b;
+add.apply(2, 3);                         <span class="c">// 5</span>
+
+Predicate&lt;String&gt; isLong = s -&gt; s.length() &gt; 5;    <span class="c">// takes T, returns boolean</span>
+Function&lt;String, Integer&gt; len = s -&gt; s.length();    <span class="c">// takes T, returns R</span>
+Consumer&lt;String&gt; print = s -&gt; System.out.println(s); <span class="c">// takes T, returns nothing</span>
+Supplier&lt;Double&gt; rand = () -&gt; Math.random();        <span class="c">// takes nothing, returns T</span>
+
+<span class="c">// Method reference: shorthand for a lambda that just calls one method</span>
+Consumer&lt;String&gt; print2 = System.out::println;
+
+<span class="c">// Your own functional interface</span>
+@FunctionalInterface
+interface Discount { double apply(double price); }
+Discount festive = p -&gt; p * 0.8;</pre></div>
+      <p class="deeper"><span>Go deeper (optional)</span><a href="https://docs.oracle.com/javase/tutorial/java/javaOO/lambdaexpressions.html" target="_blank" rel="noopener">Oracle tutorial: lambda expressions</a> · <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/function/package-summary.html" target="_blank" rel="noopener">java.util.function package</a></p>
+      </details>
+
+      <details class="topic"><summary>Streams (your JS array methods, Java style)</summary>
+        <div class="code"><div class="lbl">Java</div><pre>import java.util.stream.*;
+
+List&lt;Integer&gt; nums = List.of(5, 12, 8, 3, 20, 12);
+
+<span class="c">// JS: nums.filter(n =&gt; n &gt; 5).map(n =&gt; n * 2)</span>
+List&lt;Integer&gt; out = nums.stream()
+        .filter(n -&gt; n &gt; 5)
+        .map(n -&gt; n * 2)
+        .toList();                            <span class="c">// [24, 16, 40, 24]</span>
+
+int sum = nums.stream().mapToInt(Integer::intValue).sum();       <span class="c">// 60</span>
+int total = nums.stream().reduce(0, Integer::sum);               <span class="c">// like JS reduce</span>
+List&lt;Integer&gt; unique = nums.stream().distinct().sorted().toList();
+Optional&lt;Integer&gt; max = nums.stream().max(Integer::compare);
+
+record Emp(String name, String dept, double salary) {}           <span class="c">// Java 16+ record</span>
+List&lt;Emp&gt; emps = List.of(
+    new Emp("Rhea", "IT", 90000), new Emp("Amit", "HR", 60000),
+    new Emp("Zoya", "IT", 120000), new Emp("Neha", "HR", 65000));
+
+<span class="c">// Group by department  -&gt; {HR=[Amit, Neha], IT=[Rhea, Zoya]}</span>
+Map&lt;String, List&lt;String&gt;&gt; byDept = emps.stream()
+        .collect(Collectors.groupingBy(Emp::dept,
+                 Collectors.mapping(Emp::name, Collectors.toList())));
+
+<span class="c">// Average salary per department</span>
+Map&lt;String, Double&gt; avg = emps.stream()
+        .collect(Collectors.groupingBy(Emp::dept, Collectors.averagingDouble(Emp::salary)));
+
+<span class="c">// Highest paid employee name (classic interview stream question)</span>
+String top = emps.stream()
+        .max(Comparator.comparingDouble(Emp::salary))
+        .map(Emp::name)
+        .orElse("none");
+
+<span class="c">// Character frequency of a string (asked VERY often)</span>
+Map&lt;Character, Long&gt; freq = "banana".chars()
+        .mapToObj(c -&gt; (char) c)
+        .collect(Collectors.groupingBy(c -&gt; c, Collectors.counting()));  <span class="c">// {a=3, b=1, n=2}</span></pre></div>
+        <div class="tip"><strong>Practice set</strong>Using streams on the <code>emps</code> list: second highest salary, names starting with "A", count per department, sort by salary descending then name, join all names with ", " (<code>Collectors.joining</code>). Interviewers ask these live.</div>
+      <p class="deeper"><span>Go deeper (optional)</span><a href="https://docs.oracle.com/javase/tutorial/collections/streams/index.html" target="_blank" rel="noopener">Oracle tutorial: aggregate operations (streams)</a> · <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/Collectors.html" target="_blank" rel="noopener">Collectors API docs</a></p>
+      </details>
+
+      <details class="topic"><summary>Optional and modern Java (10–21)</summary>
+        <div class="code"><div class="lbl">Java</div><pre><span class="c">// Optional: a box that may be empty, instead of returning null</span>
+Optional&lt;String&gt; email = findEmail(userId);
+String e = email.orElse("not-set@example.com");
+email.ifPresent(System.out::println);
+
+<span class="c">// var (Java 10)</span>
+var map = new HashMap&lt;String, List&lt;Integer&gt;&gt;();
+
+<span class="c">// Switch expression (Java 14)</span>
+String type = switch (day) {
+    case "SAT", "SUN" -&gt; "Weekend";
+    default -&gt; "Weekday";
+};
+
+<span class="c">// Text block (Java 15)</span>
+String json = """
+    { "name": "Rhea", "role": "dev" }
+    """;
+
+<span class="c">// Record (Java 16): immutable data class, auto constructor/getters/equals/hashCode/toString</span>
+record Point(int x, int y) {}
+var p = new Point(2, 3);
+p.x();   <span class="c">// 2</span>
+
+<span class="c">// Pattern matching instanceof (Java 16)</span>
+if (obj instanceof String s) System.out.println(s.length());</pre></div>
+      <p class="deeper"><span>Go deeper (optional)</span><a href="https://docs.oracle.com/en/java/javase/21/language/records.html" target="_blank" rel="noopener">Records (Java language guide)</a> · <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Optional.html" target="_blank" rel="noopener">Optional API docs</a> · <a href="https://dev.java/learn/" target="_blank" rel="noopener">dev.java learning hub</a></p>
+      </details>
+
+      <details class="topic"><summary>Practice: stream questions with answers</summary>
+        <p>All use the <code>emps</code> list from the Streams section. Interviewers often ask for these live on a shared screen.</p>
+        <div class="code"><div class="lbl">Answers</div><pre><span class="c">// 1. Second highest salary</span>
+Optional&lt;Double&gt; second = emps.stream()
+        .map(Emp::salary).distinct()
+        .sorted(Comparator.reverseOrder())
+        .skip(1).findFirst();                         <span class="c">// 90000.0</span>
+
+<span class="c">// 2. Names starting with "A"</span>
+List&lt;String&gt; a = emps.stream()
+        .map(Emp::name).filter(n -&gt; n.startsWith("A")).toList();   <span class="c">// [Amit]</span>
+
+<span class="c">// 3. Count per department</span>
+Map&lt;String, Long&gt; count = emps.stream()
+        .collect(Collectors.groupingBy(Emp::dept, Collectors.counting()));   <span class="c">// {HR=2, IT=2}  (HashMap order is not guaranteed)</span>
+
+<span class="c">// 4. Sort by salary descending, then by name</span>
+List&lt;Emp&gt; sorted = emps.stream()
+        .sorted(Comparator.comparingDouble(Emp::salary).reversed()
+                          .thenComparing(Emp::name))
+        .toList();
+
+<span class="c">// 5. Join all names</span>
+String all = emps.stream().map(Emp::name).collect(Collectors.joining(", "));   <span class="c">// "Rhea, Amit, Zoya, Neha"</span>
+
+<span class="c">// 6. Partition into high earners (&gt; 80k) and the rest</span>
+Map&lt;Boolean, List&lt;String&gt;&gt; parts = emps.stream()
+        .collect(Collectors.partitioningBy(e -&gt; e.salary() &gt; 80000,
+                 Collectors.mapping(Emp::name, Collectors.toList())));
+<span class="c">// {false=[Amit, Neha], true=[Rhea, Zoya]}</span>
+
+<span class="c">// 7. First non-repeating character in a string</span>
+Character firstUnique = "swiss".chars().mapToObj(c -&gt; (char) c)
+        .collect(Collectors.groupingBy(c -&gt; c, LinkedHashMap::new, Collectors.counting()))
+        .entrySet().stream().filter(e -&gt; e.getValue() == 1)
+        .map(Map.Entry::getKey).findFirst().orElse(null);   <span class="c">// 'w'</span>
+
+<span class="c">// 8. Flatten a list of lists</span>
+List&lt;Integer&gt; flat = List.of(List.of(1, 2), List.of(3), List.of(4, 5))
+        .stream().flatMap(List::stream).toList();    <span class="c">// [1, 2, 3, 4, 5]</span>
+
+<span class="c">// 9. Find duplicates in a list</span>
+Set&lt;Integer&gt; seen = new HashSet&lt;&gt;();
+Set&lt;Integer&gt; dups = List.of(1, 2, 3, 2, 4, 1).stream()
+        .filter(n -&gt; !seen.add(n)).collect(Collectors.toSet());   <span class="c">// [1, 2]</span></pre></div>
+      </details>
+
+      <details class="topic"><summary>Practice: pick the collection (with answers)</summary>
+        <div class="tbl"><table>
+          <tr><th>Scenario</th><th>Answer and why</th></tr>
+          <tr><td>Remove duplicate emails but keep the order they arrived in</td><td><code>LinkedHashSet</code>: unique + insertion order</td></tr>
+          <tr><td>Leaderboard always sorted by score</td><td><code>TreeMap&lt;Integer, String&gt;</code> or <code>TreeSet</code> with a Comparator</td></tr>
+          <tr><td>Count how many times each word appears</td><td><code>HashMap&lt;String, Integer&gt;</code> with <code>getOrDefault</code> or <code>merge</code></td></tr>
+          <tr><td>Browser back button</td><td><code>ArrayDeque</code> used as a stack</td></tr>
+          <tr><td>Process print jobs in arrival order</td><td><code>ArrayDeque</code> used as a queue</td></tr>
+          <tr><td>Hospital: always treat the most critical patient next</td><td><code>PriorityQueue</code> with a Comparator on severity</td></tr>
+          <tr><td>Cache shared by many threads</td><td><code>ConcurrentHashMap</code></td></tr>
+        </table></div>
+      </details>
+
+      <h3>Practice in the browser</h3>
+      <div class="lab" id="lab-hashmap" data-lab="hashmap" data-week="2"></div>
+      <div class="lab" id="lab-stream" data-lab="stream" data-week="2"></div>
+      <div class="lab" id="java-w2" data-lab="code" data-week="2"></div>
+      <h3>Interview questions this week</h3>
+      <details class="qa"><summary>Explain HashMap internal working.</summary><div>Array of buckets; index from hashCode; collisions chained in a linked list that becomes a red-black tree past 8 entries; resize to double at load factor 0.75. Say all four parts.</div></details>
+      <details class="qa"><summary>HashMap vs Hashtable vs ConcurrentHashMap?</summary><div>HashMap: not thread-safe, allows one null key. Hashtable: legacy, fully synchronized (slow), no nulls. ConcurrentHashMap: thread-safe with fine-grained locking (CAS + per-bucket locks), no nulls. Use ConcurrentHashMap for multithreaded code.</div></details>
+      <details class="qa"><summary>What happens if you override equals but not hashCode?</summary><div>Two "equal" objects get different hash codes and land in different buckets, so HashSet keeps duplicates and HashMap can't find your key.</div></details>
+      <details class="qa"><summary>Fail-fast vs fail-safe iterators?</summary><div>Fail-fast (ArrayList, HashMap) throws <code>ConcurrentModificationException</code> if the collection changes during iteration. “Fail-safe” ones don't throw: <code>CopyOnWriteArrayList</code> loops over a snapshot, while <code>ConcurrentHashMap</code> is weakly consistent and may or may not show changes made during the loop. To remove while looping, use <code>iterator.remove()</code> or <code>removeIf</code>.</div></details>
+      <details class="qa"><summary>map vs flatMap?</summary><div><code>map</code> transforms each element one-to-one. <code>flatMap</code> maps each element to a stream and flattens them: <code>List&lt;List&lt;Integer&gt;&gt;</code> into one <code>Stream&lt;Integer&gt;</code>.</div></details>
+      <details class="qa"><summary>Intermediate vs terminal operations?</summary><div>Intermediate (filter, map, sorted) are lazy and return a stream. Terminal (collect, forEach, count, reduce) trigger execution. Nothing runs until a terminal operation is called.</div></details>
+      <details class="qa"><summary>What is a functional interface?</summary><div>An interface with exactly one abstract method (it may have default/static methods). Lambdas implement it. Examples: Runnable, Comparator, Predicate, Function.</div></details>
+
+      <h3>DSA this week (10 problems)</h3>
+      <ol class="dsa" start="11">
+        <li>Group Anagrams</li><li>Top K Frequent Elements</li><li>Product of Array Except Self</li><li>Longest Consecutive Sequence</li><li>Two Sum II</li>
+        <li>3Sum</li><li>Container With Most Water</li><li>Sort Colors</li><li>Longest Substring Without Repeating Characters</li><li>Maximum Average Subarray I</li>
+      </ol>
+    </div>
+  </details>
+
+  <!-- ================= WEEK 3 ================= -->
+  <details class="week" id="week3" data-week="3">
+    <summary><span class="wk">Week 3</span><span class="wtitle"><span role="heading" aria-level="2">Spring Boot crash course</span><small>DI/IoC, REST controllers, JPA + MySQL, a working CRUD API</small></span><span class="wcount" data-count>0/7<span class="chev">›</span></span></summary>
+    <div class="wbody">
+      <p class="goal">Goal: build and test a full CRUD REST API with Spring Boot and MySQL, and explain dependency injection.</p>
+      <ul class="days">
+        <li><label><input type="checkbox" id="w3d1"><span><b>Day 1</b>What Spring solves. IoC, dependency injection, beans. Create a project on start.spring.io. <a class="tolab" href="#java-w3">Practice: Exercise 1</a></span></label></li>
+        <li><label><input type="checkbox" id="w3d2"><span><b>Day 2</b>Layers: Controller → Service → Repository. <code>@RestController</code>, <code>@GetMapping</code> etc., path variables, request body.</span></label></li>
+        <li><label><input type="checkbox" id="w3d3"><span><b>Day 3</b>Spring Data JPA: <code>@Entity</code>, <code>JpaRepository</code>, connect MySQL in <code>application.properties</code>.</span></label></li>
+        <li><label><input type="checkbox" id="w3d4"><span><b>Day 4</b>Full CRUD for a <code>Product</code> entity. Test every endpoint in Postman. <a class="tolab" href="#lab-api">Practice: Lab 4</a></span></label></li>
+        <li><label><input type="checkbox" id="w3d5"><span><b>Day 5</b>DTOs, validation (<code>@Valid</code>, <code>@NotBlank</code>), proper HTTP status codes.</span></label></li>
+        <li><label><input type="checkbox" id="w3d6"><span><b>Day 6</b>Global exception handling with <code>@RestControllerAdvice</code>. Relationships: <code>@ManyToOne</code>, <code>@OneToMany</code>.</span></label></li>
+        <li><label><input type="checkbox" id="w3d7"><span><b>Day 7</b>Add pagination and sorting. Push to GitHub. Revise questions. <a class="tolab" href="#java-w3">Practice: Exercise 2</a></span></label></li>
+      </ul>
+
+      <h3>Concepts with code</h3>
+
+      <details class="topic"><summary>Project setup (start.spring.io)</summary>
+        <ul>
+          <li>Project: Maven · Language: Java · Spring Boot: the version already selected (4.x; don't pick SNAPSHOT) · Java: 21</li>
+          <li>Dependencies: <b>Spring Web</b>, <b>Spring Data JPA</b>, <b>MySQL Driver</b>, <b>Validation</b>, <b>Lombok</b> (optional, saves getters/setters)</li>
+          <li>Download, unzip, open the folder in IntelliJ, run the class with <code>main</code>.</li>
+        </ul>
+        <div class="code"><div class="lbl">src/main/resources/application.properties</div><pre>spring.datasource.url=jdbc:mysql://localhost:3306/shopdb?createDatabaseIfNotExist=true
+spring.datasource.username=root
+spring.datasource.password=${DB_PASSWORD}
+<span class="c"># create and alter tables from your entities (development only)</span>
+spring.jpa.hibernate.ddl-auto=update
+<span class="c"># print the SQL in the console, great for learning</span>
+spring.jpa.show-sql=true
+<span class="c"># hosting sites choose the port; on your computer it is 8080</span>
+server.port=${PORT:8080}</pre></div>
+        <div class="tip"><strong>Watch out</strong>In a .properties file a comment needs its own line. After a value, <code># …</code> becomes part of the value and the app won't start.</div>
+        <div class="tip"><strong>Keep passwords out of GitHub</strong>In IntelliJ, open Run → Edit Configurations → Environment variables and set <code>DB_PASSWORD</code> to your MySQL password. Spring fills in <code>${DB_PASSWORD}</code>.</div>
+        <div class="code"><div class="lbl">Folder structure</div><pre>com.example.shop
+├── ShopApplication.java        <span class="c">// main class, @SpringBootApplication</span>
+├── controller/ProductController.java
+├── service/ProductService.java
+├── repository/ProductRepository.java
+├── entity/Product.java
+├── dto/ProductRequest.java
+├── exception/ResourceNotFoundException.java
+└── exception/GlobalExceptionHandler.java</pre></div>
+        <div class="tip"><strong>One public type per file</strong>Each public class, interface, enum or record goes in its own file with the same name. The snippets leave out <code>package</code> and <code>import</code> lines: in IntelliJ, press Alt+Enter on a red name. Choose <code>jakarta.persistence</code> and <code>jakarta.validation</code>, <code>org.springframework.data.domain.Pageable</code> (not <code>java.awt.print</code>), and your own <code>User</code>, not Spring Security's.</div>
+      <p class="deeper"><span>Go deeper (optional)</span><a href="https://spring.io/guides/gs/rest-service" target="_blank" rel="noopener">Spring guide: Building a RESTful web service</a> · <a href="https://docs.spring.io/spring-boot/reference/" target="_blank" rel="noopener">Spring Boot reference docs</a></p>
+      </details>
+
+      <details class="topic"><summary>IoC and dependency injection, explained simply</summary>
+        <p>Without Spring you create objects yourself: <code>new ProductService(new ProductRepository())</code>. With Spring, you mark classes with annotations and Spring creates them (these objects are called <b>beans</b>), keeps them in its <b>IoC container</b>, and passes them wherever they're needed. You stop calling <code>new</code>; control is "inverted".</p>
+        <div class="code"><div class="lbl">Java</div><pre>@Service
+public class ProductService {
+    private final ProductRepository repo;
+
+    <span class="c">// Constructor injection (recommended). Spring sees this and passes the repository bean.</span>
+    public ProductService(ProductRepository repo) {
+        this.repo = repo;
+    }
+}
+
+<span class="c">// Field injection works but is discouraged (hard to test, can't be final):</span>
+<span class="c">// @Autowired private ProductRepository repo;</span></pre></div>
+        <div class="tbl"><table>
+          <tr><th>Annotation</th><th>Meaning</th></tr>
+          <tr><td><code>@Component</code></td><td>Generic bean</td></tr>
+          <tr><td><code>@Service</code></td><td>Business logic bean</td></tr>
+          <tr><td><code>@Repository</code></td><td>Data access bean (also translates DB exceptions)</td></tr>
+          <tr><td><code>@RestController</code></td><td><code>@Controller</code> + <code>@ResponseBody</code>: returns JSON</td></tr>
+          <tr><td><code>@Configuration</code> + <code>@Bean</code></td><td>Create a bean manually from a method (for classes you didn't write)</td></tr>
+        </table></div>
+      <p class="deeper"><span>Go deeper (optional)</span><a href="https://docs.spring.io/spring-framework/reference/core/beans.html" target="_blank" rel="noopener">Spring reference: the IoC container</a></p>
+      </details>
+
+      <details class="topic"><summary>Entity, Repository, DTO</summary>
+        <div class="code"><div class="lbl">entity/Product.java</div><pre>@Entity
+@Table(name = "products")
+public class Product {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false)
+    private String name;
+
+    private double price;
+    private int stock;
+
+    protected Product() {}                         <span class="c">// JPA needs a no-arg constructor</span>
+    public Product(String name, double price, int stock) {
+        this.name = name; this.price = price; this.stock = stock;
+    }
+    <span class="c">// getters and setters (or Lombok @Getter @Setter)</span>
+}</pre></div>
+        <div class="code"><div class="lbl">repository/ProductRepository.java</div><pre>public interface ProductRepository extends JpaRepository&lt;Product, Long&gt; {
+    <span class="c">// Spring writes the SQL from the method name!</span>
+    List&lt;Product&gt; findByNameContainingIgnoreCase(String keyword);
+    List&lt;Product&gt; findByPriceLessThan(double max);
+
+    @Query("SELECT p FROM Product p WHERE p.stock = 0")
+    List&lt;Product&gt; findOutOfStock();
+}
+<span class="c">// Free methods: save, findById, findAll, deleteById, count, existsById ...</span></pre></div>
+        <div class="code"><div class="lbl">dto/ProductRequest.java</div><pre><span class="c">// What the client sends. Never expose entities directly.</span>
+public record ProductRequest(
+        @NotBlank(message = "Name is required") String name,
+        @Positive(message = "Price must be positive") double price,
+        @Min(value = 0, message = "Stock can't be negative") int stock) {}</pre></div>
+      <p class="deeper"><span>Go deeper (optional)</span><a href="https://spring.io/guides/gs/accessing-data-jpa" target="_blank" rel="noopener">Spring guide: Accessing data with JPA</a> · <a href="https://docs.spring.io/spring-data/jpa/reference/jpa/query-methods.html" target="_blank" rel="noopener">Spring Data JPA: query methods</a></p>
+      </details>
+
+      <details class="topic"><summary>Service and Controller (full CRUD)</summary>
+        <div class="code"><div class="lbl">service/ProductService.java</div><pre>@Service
+public class ProductService {
+    private final ProductRepository repo;
+    public ProductService(ProductRepository repo) { this.repo = repo; }
+
+    public List&lt;Product&gt; getAll() { return repo.findAll(); }
+
+    public Product getById(Long id) {
+        return repo.findById(id)
+                .orElseThrow(() -&gt; new ResourceNotFoundException("Product " + id + " not found"));
+    }
+
+    public Product create(ProductRequest req) {
+        return repo.save(new Product(req.name(), req.price(), req.stock()));
+    }
+
+    public Product update(Long id, ProductRequest req) {
+        Product p = getById(id);
+        p.setName(req.name()); p.setPrice(req.price()); p.setStock(req.stock());
+        return repo.save(p);
+    }
+
+    public void delete(Long id) {
+        if (!repo.existsById(id)) throw new ResourceNotFoundException("Product " + id + " not found");
+        repo.deleteById(id);
+    }
+}</pre></div>
+        <div class="code"><div class="lbl">controller/ProductController.java</div><pre>@RestController
+@RequestMapping("/api/products")
+public class ProductController {
+    private final ProductService service;
+    public ProductController(ProductService service) { this.service = service; }
+
+    @GetMapping
+    public List&lt;Product&gt; all() { return service.getAll(); }
+
+    @GetMapping("/{id}")
+    public Product one(@PathVariable Long id) { return service.getById(id); }
+
+    @PostMapping
+    public ResponseEntity&lt;Product&gt; create(@Valid @RequestBody ProductRequest req) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(service.create(req));
+    }
+
+    @PutMapping("/{id}")
+    public Product update(@PathVariable Long id, @Valid @RequestBody ProductRequest req) {
+        return service.update(id, req);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity&lt;Void&gt; delete(@PathVariable Long id) {
+        service.delete(id);
+        return ResponseEntity.noContent().build();     <span class="c">// 204</span>
+    }
+
+    @GetMapping("/search")                             <span class="c">// /api/products/search?q=phone</span>
+    public List&lt;Product&gt; search(@RequestParam String q) { ... }
+}</pre></div>
+        <div class="tbl"><table>
+          <tr><th>Method</th><th>URL</th><th>Status on success</th></tr>
+          <tr><td>GET</td><td><code>/api/products</code></td><td>200 OK</td></tr>
+          <tr><td>GET</td><td><code>/api/products/5</code></td><td>200, or 404 if missing</td></tr>
+          <tr><td>POST</td><td><code>/api/products</code></td><td>201 Created (400 if validation fails)</td></tr>
+          <tr><td>PUT</td><td><code>/api/products/5</code></td><td>200 OK</td></tr>
+          <tr><td>DELETE</td><td><code>/api/products/5</code></td><td>204 No Content</td></tr>
+        </table></div>
+      <p class="deeper"><span>Go deeper (optional)</span><a href="https://spring.io/guides/tutorials/rest" target="_blank" rel="noopener">Spring guide: Building REST services</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Status" target="_blank" rel="noopener">MDN: HTTP status codes</a></p>
+      </details>
+
+      <details class="topic"><summary>Global exception handling</summary>
+        <div class="code"><div class="lbl">exception/ResourceNotFoundException.java</div><pre>public class ResourceNotFoundException extends RuntimeException {
+    public ResourceNotFoundException(String msg) { super(msg); }
+}</pre></div>
+        <div class="code"><div class="lbl">exception/GlobalExceptionHandler.java</div><pre>@RestControllerAdvice
+public class GlobalExceptionHandler {
+
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity&lt;Map&lt;String, Object&gt;&gt; notFound(ResourceNotFoundException ex) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(Map.of("error", ex.getMessage(), "status", 404));
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity&lt;Map&lt;String, String&gt;&gt; invalid(MethodArgumentNotValidException ex) {
+        Map&lt;String, String&gt; errors = new HashMap&lt;&gt;();
+        ex.getBindingResult().getFieldErrors()
+          .forEach(f -&gt; errors.put(f.getField(), f.getDefaultMessage()));
+        return ResponseEntity.badRequest().body(errors);   <span class="c">// {"name":"Name is required"}</span>
+    }
+}</pre></div>
+      <p class="deeper"><span>Go deeper (optional)</span><a href="https://spring.io/blog/2013/11/01/exception-handling-in-spring-mvc" target="_blank" rel="noopener">Spring blog: exception handling in Spring MVC</a> · <a href="https://spring.io/guides/gs/validating-form-input" target="_blank" rel="noopener">Spring guide: validating input</a></p>
+      </details>
+
+      <details class="topic"><summary>Relationships and pagination</summary>
+        <div class="code"><div class="lbl">Java</div><pre>@Entity
+public class Category {
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY) private Long id;
+    private String name;
+
+    @OneToMany(mappedBy = "category")          <span class="c">// one category, many products</span>
+    @JsonIgnore                                <span class="c">// avoid infinite JSON loop</span>
+    private List&lt;Product&gt; products = new ArrayList&lt;&gt;();
+}
+
+<span class="c">// in Product:</span>
+@ManyToOne(fetch = FetchType.LAZY)
+@JoinColumn(name = "category_id")              <span class="c">// foreign key column</span>
+private Category category;
+
+<span class="c">// Pagination: GET /api/products/page?page=0&amp;size=10&amp;sort=price,desc</span>
+@GetMapping("/page")
+public Page&lt;Product&gt; page(Pageable pageable) {
+    return service.getPage(pageable);
+}
+<span class="c">// in ProductService:</span>
+public Page&lt;Product&gt; getPage(Pageable pageable) {
+    return repo.findAll(pageable);
+}</pre></div>
+        <p><b>Lazy</b> loads related data only when you touch it; <b>eager</b> loads it immediately. <code>@ManyToOne</code> is eager by default, <code>@OneToMany</code> lazy. Know the <b>N+1 problem</b>: loading 100 categories then 1 query each for products = 101 queries. Fix with <code>JOIN FETCH</code> or <code>@EntityGraph</code>.</p>
+      <p class="deeper"><span>Go deeper (optional)</span><a href="https://vladmihalcea.com/n-plus-1-query-problem/" target="_blank" rel="noopener">Vlad Mihalcea: the N+1 query problem</a> · <a href="https://docs.spring.io/spring-data/jpa/reference/" target="_blank" rel="noopener">Spring Data JPA reference</a></p>
+      </details>
+
+      <details class="topic"><summary>Practice: call your API and see real responses</summary>
+        <p>Run these with Postman, or with <code>curl</code> in a terminal, while the app is running.</p>
+        <div class="code"><div class="lbl">Requests and what comes back</div><pre><span class="c"># Create</span>
+curl -X POST http://localhost:8080/api/products \
+     -H "Content-Type: application/json" \
+     -d '{"name":"Keyboard","price":1499,"stock":20}'
+<span class="c"># 201 Created</span>
+{"id":1,"name":"Keyboard","price":1499.0,"stock":20}
+
+<span class="c"># Validation failure</span>
+curl -X POST http://localhost:8080/api/products \
+     -H "Content-Type: application/json" \
+     -d '{"name":"","price":-5,"stock":3}'
+<span class="c"># 400 Bad Request (from GlobalExceptionHandler)</span>
+{"name":"Name is required","price":"Price must be positive"}
+
+<span class="c"># Not found</span>
+curl http://localhost:8080/api/products/99
+<span class="c"># 404 Not Found</span>
+{"error":"Product 99 not found","status":404}
+
+<span class="c"># Page 0, 5 per page, most expensive first</span>
+curl "http://localhost:8080/api/products/page?page=0&amp;size=5&amp;sort=price,desc"</pre></div>
+        <h4>Exercise: add a Category API yourself</h4>
+        <ol>
+          <li>Create a <code>Category</code> entity and <code>CategoryRepository</code>.</li>
+          <li>Add <code>POST /api/categories</code> and <code>GET /api/categories</code>.</li>
+          <li>Add <code>categoryId</code> to <code>ProductRequest</code>; in the service, load the category or throw <code>ResourceNotFoundException</code>.</li>
+          <li>Add <code>GET /api/categories/{id}/products</code> using a repository method <code>findByCategoryId(Long id)</code>.</li>
+        </ol>
+        <div class="code"><div class="lbl">Solution sketch for step 3</div><pre>public Product create(ProductRequest req) {
+    Category cat = categoryRepo.findById(req.categoryId())
+            .orElseThrow(() -&gt; new ResourceNotFoundException("Category " + req.categoryId() + " not found"));
+    Product p = new Product(req.name(), req.price(), req.stock());
+    p.setCategory(cat);
+    return repo.save(p);
+}</pre></div>
+      </details>
+
+      <h3>Practice in the browser</h3>
+      <div class="lab" id="lab-api" data-lab="api" data-week="3"></div>
+      <div class="lab" id="java-w3" data-lab="code" data-week="3"></div>
+      <h3>Interview questions this week</h3>
+      <details class="qa"><summary>What is Spring Boot and how is it different from Spring?</summary><div>Spring is the framework (DI, MVC, data, security). Spring Boot sits on top and removes setup: auto-configuration, starter dependencies, an embedded Tomcat server, and sensible defaults, so an app runs with almost no config.</div></details>
+      <details class="qa"><summary>What does @SpringBootApplication do?</summary><div>It combines three annotations: <code>@Configuration</code>, <code>@EnableAutoConfiguration</code> and <code>@ComponentScan</code> (scans the package and sub-packages for beans).</div></details>
+      <details class="qa"><summary>What are bean scopes?</summary><div>singleton (default, one instance per container), prototype (new instance every time), and for web apps request, session, application.</div></details>
+      <details class="qa"><summary>Constructor vs field vs setter injection?</summary><div>Constructor injection is preferred: dependencies are explicit, can be <code>final</code>, and the class is easy to unit test. Field injection hides dependencies and needs reflection to test.</div></details>
+      <details class="qa"><summary>@Component vs @Bean?</summary><div><code>@Component</code> goes on a class you wrote, and Spring finds it by scanning. <code>@Bean</code> goes on a method inside a <code>@Configuration</code> class and returns an object you create yourself, typically for third-party classes.</div></details>
+      <details class="qa"><summary>@Controller vs @RestController?</summary><div><code>@Controller</code> returns view names (HTML pages). <code>@RestController</code> = <code>@Controller</code> + <code>@ResponseBody</code>, so return values are written as JSON.</div></details>
+      <details class="qa"><summary>@PathVariable vs @RequestParam?</summary><div>PathVariable reads from the URL path: <code>/products/5</code>. RequestParam reads the query string: <code>/products?category=books</code>.</div></details>
+      <details class="qa"><summary>PUT vs PATCH? Is POST idempotent?</summary><div>PUT replaces the whole resource, PATCH updates some fields. GET, PUT and DELETE are idempotent (same result if repeated); POST is not, since each call creates a new resource.</div></details>
+      <details class="qa"><summary>JPA vs Hibernate vs Spring Data JPA?</summary><div>JPA is the specification (interfaces). Hibernate is the most common implementation. Spring Data JPA adds repositories on top so you write almost no data-access code.</div></details>
+
+      <h3>DSA this week (9 problems)</h3>
+      <ol class="dsa" start="21">
+        <li>Longest Repeating Character Replacement</li><li>Permutation in String</li><li>Minimum Size Subarray Sum</li><li>Valid Parentheses</li><li>Min Stack</li>
+        <li>Evaluate Reverse Polish Notation</li><li>Daily Temperatures</li><li>Next Greater Element I</li><li>Implement Queue using Stacks</li>
+      </ol>
+    </div>
+  </details>
+
+  <!-- ================= WEEKS 4-5 ================= -->
+  <details class="week" id="week4" data-week="4">
+    <summary><span class="wk">Weeks 4–5</span><span class="wtitle"><span role="heading" aria-level="2">The project: Expense Tracker</span><small>Spring Boot + MySQL + JWT backend, Angular frontend, deployed</small></span><span class="wcount" data-count>0/14<span class="chev">›</span></span></summary>
+    <div class="wbody">
+      <p class="goal">Goal: one full-stack project you can demo and explain end to end. This is what lets you call yourself a "Java Full Stack Developer (Spring Boot + Angular)", a title many Indian service and product companies hire for.</p>
+      <h4>Features</h4>
+      <ul>
+        <li>Register / login with JWT; every user sees only their own data</li>
+        <li>Add, edit, delete, list expenses (amount, category, date, note)</li>
+        <li>Filter by month and category, monthly total, total per category</li>
+        <li>Validation and clean error messages, Swagger docs, a few unit tests</li>
+      </ul>
+
+      <h4>Week 4: backend</h4>
+      <ul class="days">
+        <li><label><input type="checkbox" id="w4d1"><span><b>Day 1</b>New Spring project: Web, JPA, MySQL, Validation, Lombok (leave Security out until Day 3). Entities: <code>User</code>, <code>Expense</code>.</span></label></li>
+        <li><label><input type="checkbox" id="w4d2"><span><b>Day 2</b>Expense CRUD (repository, service, controller, DTOs) without security. Test in Postman.</span></label></li>
+        <li><label><input type="checkbox" id="w4d3"><span><b>Day 3</b>Add <code>spring-boot-starter-security</code> to <code>pom.xml</code>. Every endpoint is now locked until you add the <code>SecurityConfig</code> below. Then <code>PasswordEncoder</code> (BCrypt), register endpoint.</span></label></li>
+        <li><label><input type="checkbox" id="w4d4"><span><b>Day 4</b>JWT: generate token on login, filter that validates it on each request. <a class="tolab" href="#lab-jwt">Practice: Lab 5</a></span></label></li>
+        <li><label><input type="checkbox" id="w4d5"><span><b>Day 5</b>Tie expenses to the logged-in user. Summary endpoints (monthly total, per category). <a class="tolab" href="#java-w4">Practice: Exercises</a></span></label></li>
+        <li><label><input type="checkbox" id="w4d6"><span><b>Day 6</b>Global exception handler, CORS for Angular, Swagger (springdoc-openapi).</span></label></li>
+        <li><label><input type="checkbox" id="w4d7"><span><b>Day 7</b>Unit tests with JUnit + Mockito for the service layer. Push to GitHub.</span></label></li>
+      </ul>
+      <h4>Week 5: Angular frontend + deploy</h4>
+      <ul class="days">
+        <li><label><input type="checkbox" id="w5d1"><span><b>Day 1</b>TypeScript in 2 hours (types, interfaces, classes; you know JS, so this is quick). <code>ng new expense-ui</code>, components, templates, data binding.</span></label></li>
+        <li><label><input type="checkbox" id="w5d2"><span><b>Day 2</b>Routing, services, dependency injection in Angular (same idea as Spring!).</span></label></li>
+        <li><label><input type="checkbox" id="w5d3"><span><b>Day 3</b><code>HttpClient</code>, Observables basics, login + register pages with reactive forms.</span></label></li>
+        <li><label><input type="checkbox" id="w5d4"><span><b>Day 4</b>Store JWT, HTTP interceptor adds the token, route guard protects pages. <a class="tolab" href="#lab-ng">Practice: Lab 6</a></span></label></li>
+        <li><label><input type="checkbox" id="w5d5"><span><b>Day 5</b>Expense list, add/edit form, delete, filters, totals. <a class="tolab" href="#lab-ng">Practice: Lab 6</a></span></label></li>
+        <li><label><input type="checkbox" id="w5d6"><span><b>Day 6</b>Styling (Angular Material or Bootstrap), loading and error states.</span></label></li>
+        <li><label><input type="checkbox" id="w5d7"><span><b>Day 7</b>Deploy: backend on Render/Railway with a cloud MySQL, frontend on Netlify/Vercel. README with screenshots and the live link. Follow the deploy checklist below.</span></label></li>
+      </ul>
+
+      <h3>Backend code</h3>
+
+      <details class="topic"><summary>Entities</summary>
+        <div class="code"><div class="lbl">User.java</div><pre>@Entity @Table(name = "users")
+@Getter @Setter @NoArgsConstructor
+public class User {
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY) private Long id;
+    @Column(unique = true, nullable = false) private String email;
+    @Column(nullable = false) private String password;     <span class="c">// BCrypt hash, never plain text</span>
+    private String name;
+}</pre></div>
+        <div class="code"><div class="lbl">Expense.java</div><pre>@Entity @Table(name = "expenses")
+@Getter @Setter @NoArgsConstructor
+public class Expense {
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY) private Long id;
+    @Column(nullable = false) private BigDecimal amount;   <span class="c">// BigDecimal for money, never double</span>
+    @Enumerated(EnumType.STRING) private Category category;
+    private LocalDate date;
+    private String note;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "user_id")
+    private User user;
+}</pre></div>
+        <div class="code"><div class="lbl">Category.java</div><pre>public enum Category { FOOD, TRAVEL, RENT, SHOPPING, BILLS, OTHER }</pre></div>
+      <p class="deeper"><span>Go deeper (optional)</span><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigDecimal.html" target="_blank" rel="noopener">Java BigDecimal API docs</a></p>
+      </details>
+
+      <details class="topic"><summary>Repository with summary queries</summary>
+        <div class="code"><div class="lbl">ExpenseRepository.java</div><pre>public interface ExpenseRepository extends JpaRepository&lt;Expense, Long&gt; {
+    List&lt;Expense&gt; findByUserIdAndDateBetweenOrderByDateDesc(Long userId, LocalDate from, LocalDate to);
+    Optional&lt;Expense&gt; findByIdAndUserId(Long id, Long userId);   <span class="c">// stops users reading others' data</span>
+
+    @Query("""
+        SELECT e.category AS category, SUM(e.amount) AS total
+        FROM Expense e
+        WHERE e.user.id = :userId AND e.date BETWEEN :from AND :to
+        GROUP BY e.category
+        """)
+    List&lt;CategoryTotal&gt; totalsByCategory(Long userId, LocalDate from, LocalDate to);
+}</pre></div>
+        <div class="code"><div class="lbl">CategoryTotal.java</div><pre>public interface CategoryTotal {     <span class="c">// projection: Spring fills it from the query</span>
+    Category getCategory();
+    BigDecimal getTotal();
+}</pre></div>
+      <p class="deeper"><span>Go deeper (optional)</span><a href="https://docs.spring.io/spring-data/jpa/reference/repositories/projections.html" target="_blank" rel="noopener">Spring Data JPA: projections</a></p>
+      </details>
+
+      <details class="topic"><summary>JWT service</summary>
+        <p>Add <code>io.jsonwebtoken:jjwt-api</code>, <code>jjwt-impl</code> and <code>jjwt-jackson</code> (0.12.x) to <code>pom.xml</code>. Then add <code>app.jwt.secret=${JWT_SECRET}</code> to <code>application.properties</code> and set the environment variable <code>JWT_SECRET</code> to a random text of at least 32 characters. Without it the app won't start.</p>
+        <div class="code"><div class="lbl">JwtService.java</div><pre>@Service
+public class JwtService {
+    <span class="c">// at least 32 characters; keep it in an environment variable in production</span>
+    @Value("${app.jwt.secret}") private String secret;
+    private static final long EXPIRY_MS = 24 * 60 * 60 * 1000;   <span class="c">// 1 day</span>
+
+    private SecretKey key() { return Keys.hmacShaKeyFor(secret.getBytes()); }
+
+    public String generate(String email) {
+        return Jwts.builder()
+                .subject(email)
+                .issuedAt(new Date())
+                .expiration(new Date(System.currentTimeMillis() + EXPIRY_MS))
+                .signWith(key())
+                .compact();
+    }
+
+    public String extractEmail(String token) {
+        return Jwts.parser().verifyWith(key()).build()
+                .parseSignedClaims(token)          <span class="c">// throws if tampered or expired</span>
+                .getPayload().getSubject();
+    }
+}</pre></div>
+      <p class="deeper"><span>Go deeper (optional)</span><a href="https://jwt.io/introduction" target="_blank" rel="noopener">jwt.io: introduction to JWT</a> · <a href="https://github.com/jwtk/jjwt" target="_blank" rel="noopener">jjwt library README</a></p>
+      </details>
+
+      <details class="topic"><summary>JWT filter and security config</summary>
+        <div class="code"><div class="lbl">JwtAuthFilter.java</div><pre>@Component
+public class JwtAuthFilter extends OncePerRequestFilter {
+    private final JwtService jwt;
+    private final UserDetailsService users;
+    public JwtAuthFilter(JwtService jwt, UserDetailsService users) { this.jwt = jwt; this.users = users; }
+
+    @Override
+    protected void doFilterInternal(HttpServletRequest req, HttpServletResponse res, FilterChain chain)
+            throws ServletException, IOException {
+        String header = req.getHeader("Authorization");
+        if (header != null &amp;&amp; header.startsWith("Bearer ")) {
+            try {
+                String email = jwt.extractEmail(header.substring(7));
+                UserDetails user = users.loadUserByUsername(email);
+                var auth = new UsernamePasswordAuthenticationToken(user, null, user.getAuthorities());
+                SecurityContextHolder.getContext().setAuthentication(auth);
+            } catch (JwtException | IllegalArgumentException | UsernameNotFoundException ignored) {
+                <span class="c">// bad token or deleted user: the request stays anonymous, so protected URLs answer 401</span>
+            }
+        }
+        chain.doFilter(req, res);
+    }
+}</pre></div>
+        <div class="code"><div class="lbl">SecurityConfig.java</div><pre>@Configuration
+public class SecurityConfig {
+
+    @Bean
+    SecurityFilterChain filterChain(HttpSecurity http, JwtAuthFilter jwtFilter) throws Exception {
+        return http
+            .csrf(c -&gt; c.disable())                        <span class="c">// stateless API with tokens</span>
+            .cors(Customizer.withDefaults())
+            .sessionManagement(s -&gt; s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+            .authorizeHttpRequests(a -&gt; a
+                .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()   <span class="c">// show real 404/400 errors, not an empty 403</span>
+                .requestMatchers("/api/auth/**", "/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
+                .anyRequest().authenticated())
+            .exceptionHandling(e -&gt; e.authenticationEntryPoint(
+                new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))         <span class="c">// not logged in: 401, the default is 403</span>
+            .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
+            .build();
+    }
+
+    @Bean PasswordEncoder passwordEncoder() { return new BCryptPasswordEncoder(); }
+
+    @Bean
+    UserDetailsService userDetailsService(UserRepository repo) {
+        return email -&gt; repo.findByEmail(email)
+            .map(u -&gt; org.springframework.security.core.userdetails.User
+                    .withUsername(u.getEmail()).password(u.getPassword()).roles("USER").build())
+            .orElseThrow(() -&gt; new UsernameNotFoundException(email));
+    }
+
+    @Bean
+    CorsConfigurationSource corsConfigurationSource() {
+        var config = new CorsConfiguration();
+        config.setAllowedOrigins(List.of("http://localhost:4200"));   <span class="c">// add the deployed frontend URL later</span>
+        config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+        config.setAllowedHeaders(List.of("*"));
+        var source = new UrlBasedCorsConfigurationSource();
+        source.registerCorsConfiguration("/**", config);
+        return source;
+    }
+}</pre></div>
+      <p class="deeper"><span>Go deeper (optional)</span><a href="https://docs.spring.io/spring-security/reference/servlet/architecture.html" target="_blank" rel="noopener">Spring Security: servlet architecture (filter chain)</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS" target="_blank" rel="noopener">MDN: CORS explained</a></p>
+      </details>
+
+      <details class="topic"><summary>Auth controller</summary>
+        <div class="code"><div class="lbl">AuthController.java</div><pre>record RegisterRequest(@NotBlank String name, @NotBlank @Email String email,
+                       @NotBlank @Size(min = 8, max = 72) String password) {}
+record LoginRequest(@NotBlank @Email String email, @NotBlank String password) {}
+record AuthResponse(String token, String name) {}
+
+@RestController
+@RequestMapping("/api/auth")
+public class AuthController {
+    private final UserRepository repo;
+    private final PasswordEncoder encoder;
+    private final JwtService jwt;
+    <span class="c">// constructor omitted</span>
+
+    @PostMapping("/register")
+    public ResponseEntity&lt;AuthResponse&gt; register(@Valid @RequestBody RegisterRequest r) {
+        if (repo.existsByEmail(r.email())) throw new IllegalStateException("Email already registered");
+        User u = new User();
+        u.setName(r.name()); u.setEmail(r.email()); u.setPassword(encoder.encode(r.password()));
+        repo.save(u);
+        return ResponseEntity.status(201).body(new AuthResponse(jwt.generate(u.getEmail()), u.getName()));
+    }
+
+    @PostMapping("/login")
+    public AuthResponse login(@Valid @RequestBody LoginRequest r) {
+        User u = repo.findByEmail(r.email())
+                .filter(x -&gt; encoder.matches(r.password(), x.getPassword()))
+                .orElseThrow(() -&gt; new BadCredentialsException("Invalid email or password"));
+        return new AuthResponse(jwt.generate(u.getEmail()), u.getName());
+    }
+}</pre></div>
+        <div class="code"><div class="lbl">Add to GlobalExceptionHandler.java</div><pre>@ExceptionHandler(BadCredentialsException.class)          <span class="c">// wrong email or password</span>
+public ResponseEntity&lt;Map&lt;String, String&gt;&gt; badLogin(BadCredentialsException ex) {
+    return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", ex.getMessage()));
+}
+
+@ExceptionHandler(IllegalStateException.class)            <span class="c">// email already registered</span>
+public ResponseEntity&lt;Map&lt;String, String&gt;&gt; conflict(IllegalStateException ex) {
+    return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("error", ex.getMessage()));
+}</pre></div>
+        <div class="code"><div class="lbl">UserRepository.java</div><pre>public interface UserRepository extends JpaRepository&lt;User, Long&gt; {
+    Optional&lt;User&gt; findByEmail(String email);
+    boolean existsByEmail(String email);
+}</pre></div>
+        <div class="code"><div class="lbl">ExpenseController.java: find the logged-in user</div><pre><span class="c">// me.getUsername() is the email from the token. Never take a user id from the client.</span>
+@GetMapping
+public List&lt;ExpenseResponse&gt; list(@AuthenticationPrincipal UserDetails me,
+                                  @RequestParam int year, @RequestParam int month) {
+    Long userId = userRepo.findByEmail(me.getUsername()).orElseThrow().getId();
+    LocalDate from = LocalDate.of(year, month, 1);
+    LocalDate to = from.withDayOfMonth(from.lengthOfMonth());
+    return service.list(userId, from, to);      <span class="c">// you write this one: call the repository, map to ExpenseResponse</span>
+}</pre></div>
+      <p class="deeper"><span>Go deeper (optional)</span><a href="https://docs.spring.io/spring-security/reference/features/authentication/password-storage.html" target="_blank" rel="noopener">Spring Security: password storage (BCrypt)</a></p>
+      </details>
+
+      <details class="topic"><summary>Unit test with JUnit + Mockito</summary>
+        <div class="code"><div class="lbl">ExpenseServiceTest.java</div><pre>@ExtendWith(MockitoExtension.class)
+class ExpenseServiceTest {
+    @Mock ExpenseRepository repo;
+    @InjectMocks ExpenseService service;
+
+    @Test
+    void getById_throwsWhenExpenseBelongsToAnotherUser() {
+        when(repo.findByIdAndUserId(10L, 1L)).thenReturn(Optional.empty());
+
+        assertThrows(ResourceNotFoundException.class, () -&gt; service.getById(10L, 1L));
+        verify(repo).findByIdAndUserId(10L, 1L);
+    }
+}</pre></div>
+        <p>Swagger: add <code>org.springdoc:springdoc-openapi-starter-webmvc-ui:3.3.0</code> (3.x is for Spring Boot 4) and open <code>http://localhost:8080/swagger-ui.html</code>.</p>
+      <p class="deeper"><span>Go deeper (optional)</span><a href="https://docs.junit.org/current/user-guide/" target="_blank" rel="noopener">JUnit user guide</a> · <a href="https://site.mockito.org/" target="_blank" rel="noopener">Mockito site</a> · <a href="https://springdoc.org/" target="_blank" rel="noopener">springdoc (Swagger) docs</a></p>
+      </details>
+
+      <h3>Angular frontend code</h3>
+      <div class="tip"><strong>Coming from JS</strong>Angular uses TypeScript (JS + types), components (class + HTML template), and services injected into components, which works like Spring's dependency injection. You'll recognise the pattern from week 3.</div>
+
+      <details class="topic"><summary>Setup and structure</summary>
+        <div class="code"><div class="lbl">Terminal</div><pre>ng new expense-ui --routing --style=scss
+cd expense-ui
+ng g service core/auth --type=service
+ng g service core/expense --type=service
+ng g component pages/login --type=component
+ng g component pages/register --type=component
+ng g component pages/expenses --type=component
+ng serve          <span class="c"># opens on http://localhost:4200</span></pre></div>
+        <p>New Angular versions make shorter names, like <code>login.ts</code>. The <code>--type</code> option keeps the names used on this page, like <code>login.component.ts</code>. Before you start, replace everything in <code>src/app/app.html</code> with <code>&lt;router-outlet /&gt;</code>, or Angular's welcome text shows on every page.</p>
+        <div class="code"><div class="lbl">src/app/models.ts</div><pre>export type Category = 'FOOD' | 'TRAVEL' | 'RENT' | 'SHOPPING' | 'BILLS' | 'OTHER';
+
+export interface Expense {
+  id?: number;
+  amount: number;
+  category: Category;
+  date: string;      // "2026-11-24"
+  note?: string;
+}
+
+export interface AuthResponse { token: string; name: string; }</pre></div>
+      <p class="deeper"><span>Go deeper (optional)</span><a href="https://www.typescriptlang.org/docs/handbook/intro.html" target="_blank" rel="noopener">TypeScript handbook</a> · <a href="https://angular.dev/tutorials" target="_blank" rel="noopener">Angular official tutorials</a></p>
+      </details>
+
+      <details class="topic"><summary>Services: auth and expenses</summary>
+        <div class="code"><div class="lbl">core/auth.service.ts</div><pre>@Injectable({ providedIn: 'root' })
+export class AuthService {
+  private http = inject(HttpClient);
+  private api = 'http://localhost:8080/api/auth';
+
+  login(email: string, password: string) {
+    return this.http.post&lt;AuthResponse&gt;(`${this.api}/login`, { email, password })
+      .pipe(tap(res =&gt; localStorage.setItem('token', res.token)));
+  }
+
+  register(name: string, email: string, password: string) {
+    return this.http.post&lt;AuthResponse&gt;(`${this.api}/register`, { name, email, password })
+      .pipe(tap(res =&gt; localStorage.setItem('token', res.token)));
+  }
+
+  get token() { return localStorage.getItem('token'); }
+  isLoggedIn() { return !!this.token; }
+  logout() { localStorage.removeItem('token'); }
+}</pre></div>
+        <div class="code"><div class="lbl">core/expense.service.ts</div><pre>@Injectable({ providedIn: 'root' })
+export class ExpenseService {
+  private http = inject(HttpClient);
+  private api = 'http://localhost:8080/api/expenses';
+
+  list(year: number, month: number) {
+    return this.http.get&lt;Expense[]&gt;(this.api, { params: { year, month } });
+  }
+  create(e: Expense)         { return this.http.post&lt;Expense&gt;(this.api, e); }
+  update(id: number, e: Expense) { return this.http.put&lt;Expense&gt;(`${this.api}/${id}`, e); }
+  delete(id: number)         { return this.http.delete&lt;void&gt;(`${this.api}/${id}`); }
+}</pre></div>
+      <p class="deeper"><span>Go deeper (optional)</span><a href="https://angular.dev/guide/di" target="_blank" rel="noopener">Angular: dependency injection</a> · <a href="https://angular.dev/guide/http" target="_blank" rel="noopener">Angular: HttpClient</a> · <a href="https://rxjs.dev/guide/overview" target="_blank" rel="noopener">RxJS: Observables overview</a></p>
+      </details>
+
+      <details class="topic"><summary>Interceptor, guard, routes</summary>
+        <div class="code"><div class="lbl">core/auth.interceptor.ts</div><pre>// Adds "Authorization: Bearer &lt;token&gt;" to every request
+// and sends the user back to login when the token has expired
+export const authInterceptor: HttpInterceptorFn = (req, next) =&gt; {
+  const auth = inject(AuthService);
+  const router = inject(Router);
+  const token = auth.token;
+  const out = token ? req.clone({ setHeaders: { Authorization: `Bearer ${token}` } }) : req;
+  return next(out).pipe(catchError(err =&gt; {
+    if (err.status === 401 &amp;&amp; token) { auth.logout(); router.navigate(['/login']); }
+    return throwError(() =&gt; err);
+  }));
+};</pre></div>
+        <div class="code"><div class="lbl">core/auth.guard.ts</div><pre>export const authGuard: CanActivateFn = () =&gt; {
+  const auth = inject(AuthService);
+  return auth.isLoggedIn() ? true : inject(Router).createUrlTree(['/login']);
+};</pre></div>
+        <div class="code"><div class="lbl">app.routes.ts and app.config.ts</div><pre>export const routes: Routes = [
+  { path: 'login', component: LoginComponent },
+  { path: 'register', component: RegisterComponent },
+  { path: 'expenses', component: ExpensesComponent, canActivate: [authGuard] },
+  { path: '', redirectTo: 'expenses', pathMatch: 'full' },
+];
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideRouter(routes),
+    provideHttpClient(withInterceptors([authInterceptor])),
+  ],
+};</pre></div>
+      <p class="deeper"><span>Go deeper (optional)</span><a href="https://angular.dev/guide/http/interceptors" target="_blank" rel="noopener">Angular: HTTP interceptors</a> · <a href="https://angular.dev/guide/routing" target="_blank" rel="noopener">Angular: routing</a></p>
+      </details>
+
+      <details class="topic"><summary>Login page with a reactive form</summary>
+        <div class="code"><div class="lbl">pages/login/login.component.ts</div><pre>@Component({
+  selector: 'app-login',
+  standalone: true,
+  imports: [ReactiveFormsModule, RouterLink],
+  templateUrl: './login.component.html',
+})
+export class LoginComponent {
+  private fb = inject(FormBuilder);
+  private auth = inject(AuthService);
+  private router = inject(Router);
+  error = signal('');
+
+  form = this.fb.nonNullable.group({
+    email: ['', [Validators.required, Validators.email]],
+    password: ['', Validators.required],
+  });
+
+  submit() {
+    if (this.form.invalid) return;
+    const { email, password } = this.form.getRawValue();
+    this.auth.login(email, password).subscribe({
+      next: () =&gt; this.router.navigate(['/expenses']),
+      error: () =&gt; this.error.set('Invalid email or password'),
+    });
+  }
+}</pre></div>
+        <div class="code"><div class="lbl">pages/login/login.component.html</div><pre>&lt;form [formGroup]="form" (ngSubmit)="submit()"&gt;
+  &lt;h2&gt;Log in&lt;/h2&gt;
+  &lt;input formControlName="email" type="email" placeholder="Email"&gt;
+  &lt;input formControlName="password" type="password" placeholder="Password"&gt;
+  @if (error()) { &lt;p class="error"&gt;{{ error() }}&lt;/p&gt; }
+  &lt;button [disabled]="form.invalid"&gt;Log in&lt;/button&gt;
+  &lt;a routerLink="/register"&gt;Create an account&lt;/a&gt;
+&lt;/form&gt;</pre></div>
+      <p class="deeper"><span>Go deeper (optional)</span><a href="https://angular.dev/guide/forms/reactive-forms" target="_blank" rel="noopener">Angular: reactive forms</a></p>
+      </details>
+
+      <details class="topic"><summary>Expenses page: list, add, delete, total</summary>
+        <div class="code"><div class="lbl">pages/expenses/expenses.component.ts</div><pre>@Component({
+  selector: 'app-expenses',
+  standalone: true,
+  imports: [ReactiveFormsModule, CurrencyPipe, DatePipe],
+  templateUrl: './expenses.component.html',
+})
+export class ExpensesComponent implements OnInit {
+  private api = inject(ExpenseService);
+  private fb = inject(FormBuilder);
+
+  expenses = signal&lt;Expense[]&gt;([]);
+  total = computed(() =&gt; this.expenses().reduce((sum, e) =&gt; sum + e.amount, 0));
+  categories: Category[] = ['FOOD', 'TRAVEL', 'RENT', 'SHOPPING', 'BILLS', 'OTHER'];
+  year = new Date().getFullYear();
+  month = new Date().getMonth() + 1;
+
+  form = this.fb.nonNullable.group({
+    amount: [0, [Validators.required, Validators.min(1)]],
+    category: ['FOOD' as Category, Validators.required],
+    date: [new Date().toLocaleDateString('en-CA'), Validators.required],
+    note: [''],
+  });
+
+  ngOnInit() { this.load(); }
+
+  load() {
+    this.api.list(this.year, this.month).subscribe(data =&gt; this.expenses.set(data));
+  }
+
+  add() {
+    if (this.form.invalid) return;
+    this.api.create(this.form.getRawValue()).subscribe(() =&gt; {
+      this.form.reset();
+      this.load();
+    });
+  }
+
+  remove(id: number) {
+    this.api.delete(id).subscribe(() =&gt;
+      this.expenses.update(list =&gt; list.filter(e =&gt; e.id !== id)));
+  }
+}</pre></div>
+        <div class="code"><div class="lbl">pages/expenses/expenses.component.html</div><pre>&lt;h2&gt;This month: {{ total() | currency:'INR' }}&lt;/h2&gt;
+
+&lt;form [formGroup]="form" (ngSubmit)="add()"&gt;
+  &lt;input type="number" formControlName="amount" placeholder="Amount"&gt;
+  &lt;select formControlName="category"&gt;
+    @for (c of categories; track c) { &lt;option [value]="c"&gt;{{ c }}&lt;/option&gt; }
+  &lt;/select&gt;
+  &lt;input type="date" formControlName="date"&gt;
+  &lt;input formControlName="note" placeholder="Note"&gt;
+  &lt;button [disabled]="form.invalid"&gt;Add&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;table&gt;
+  @for (e of expenses(); track e.id) {
+    &lt;tr&gt;
+      &lt;td&gt;{{ e.date | date:'d MMM' }}&lt;/td&gt;
+      &lt;td&gt;{{ e.category }}&lt;/td&gt;
+      &lt;td&gt;{{ e.note }}&lt;/td&gt;
+      &lt;td&gt;{{ e.amount | currency:'INR' }}&lt;/td&gt;
+      &lt;td&gt;&lt;button (click)="remove(e.id!)"&gt;Delete&lt;/button&gt;&lt;/td&gt;
+    &lt;/tr&gt;
+  } @empty {
+    &lt;tr&gt;&lt;td colspan="5"&gt;No expenses this month yet.&lt;/td&gt;&lt;/tr&gt;
+  }
+&lt;/table&gt;</pre></div>
+      <p class="deeper"><span>Go deeper (optional)</span><a href="https://angular.dev/guide/signals" target="_blank" rel="noopener">Angular: signals</a> · <a href="https://angular.dev/guide/templates/control-flow" target="_blank" rel="noopener">Angular: control flow (@if, @for)</a></p>
+      </details>
+
+      <details class="topic"><summary>README checklist (recruiters read this)</summary>
+        <ul>
+          <li>One line on what it does + live demo link + screenshots (login, list, summary)</li>
+          <li>Tech stack: Java 21, Spring Boot 4, Spring Security, JWT, JPA/Hibernate, MySQL, JUnit/Mockito, Angular, TypeScript</li>
+          <li>Architecture diagram: Angular → REST API → Service → Repository → MySQL</li>
+          <li>API table (method, URL, description) and a link to Swagger</li>
+          <li>How to run locally in 4 commands</li>
+        </ul>
+      <p class="deeper"><span>Go deeper (optional)</span><a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes" target="_blank" rel="noopener">GitHub: about READMEs</a></p>
+      </details>
+
+      <details class="topic"><summary>Deploy checklist</summary>
+        <ol>
+          <li><b>Docker:</b> put this <code>Dockerfile</code> in the backend folder. Render has no Java option, so it needs one.</li>
+          <li><b>Secrets:</b> set the database URL, username, password and <code>JWT_SECRET</code> as environment variables on the host.</li>
+          <li><b>API address:</b> run <code>ng generate environments</code>, then replace <code>http://localhost:8080</code> in both services with <code>environment.apiUrl</code>.</li>
+          <li><b>CORS:</b> add the live frontend URL to <code>setAllowedOrigins</code>.</li>
+          <li><b>Page refresh:</b> on Netlify or Vercel, send every path to <code>/index.html</code>. Otherwise refreshing <code>/expenses</code> gives a 404.</li>
+        </ol>
+        <div class="code"><div class="lbl">Dockerfile</div><pre>FROM eclipse-temurin:21-jdk AS build
+WORKDIR /app
+COPY . .
+RUN chmod +x mvnw &amp;&amp; ./mvnw -DskipTests package
+
+FROM eclipse-temurin:21-jre
+COPY --from=build /app/target/*.jar app.jar
+ENTRYPOINT ["java", "-jar", "/app.jar"]</pre></div>
+      </details>
+
+      <h3>Practice in the browser</h3>
+      <div class="lab" id="lab-jwt" data-lab="jwt" data-week="4"></div>
+      <div class="lab" id="lab-ng" data-lab="ng" data-week="4"></div>
+      <div class="lab" id="java-w4" data-lab="code" data-week="4"></div>
+      <h3>Interview questions about the project</h3>
+      <details class="qa"><summary>Walk me through what happens when a user logs in.</summary><div>Angular posts email/password to <code>/api/auth/login</code>. The backend finds the user, compares the password with the BCrypt hash, and returns a signed JWT. Angular stores it, and the interceptor sends it as <code>Authorization: Bearer ...</code> on every request. The JWT filter validates the signature and expiry, loads the user, and sets the SecurityContext, so the controller knows who is calling.</div></details>
+      <details class="qa"><summary>What's inside a JWT? Is it encrypted?</summary><div>Three Base64 parts: header (algorithm), payload (claims like subject and expiry), signature. It's signed, not encrypted: anyone can read the payload, but nobody can change it without the secret key. So never put passwords in it.</div></details>
+      <details class="qa"><summary>Why BigDecimal for amount instead of double?</summary><div><code>double</code> can't store most decimals exactly (0.1 + 0.2 = 0.30000000000000004). Money must be exact, so use BigDecimal.</div></details>
+      <details class="qa"><summary>How do you stop user A from seeing user B's expenses?</summary><div>Every query filters by the logged-in user's id taken from the token (e.g. <code>findByIdAndUserId</code>), never from an id the client sends.</div></details>
+      <details class="qa"><summary>What is CORS and why did you need it?</summary><div>Browsers block JS from calling a different origin (port 4200 → 8080) unless the server allows it. The CORS config tells the browser that requests from the Angular origin are allowed.</div></details>
+      <details class="qa"><summary>Angular: what are components, services, observables?</summary><div>A component is a class + template for one piece of UI. A service holds shared logic (API calls) and is injected into components. An Observable is a stream of values over time; HttpClient returns one, and nothing happens until you <code>subscribe</code>.</div></details>
+
+      <h3>DSA these two weeks (keep 1–2 a day, 16 problems)</h3>
+      <ol class="dsa" start="30">
+        <li>Binary Search</li><li>Search Insert Position</li><li>First Bad Version</li><li>Search in Rotated Sorted Array</li><li>Find Minimum in Rotated Sorted Array</li><li>Koko Eating Bananas</li>
+        <li>Reverse Linked List</li><li>Merge Two Sorted Lists</li><li>Linked List Cycle</li><li>Middle of the Linked List</li><li>Remove Nth Node From End of List</li><li>Palindrome Linked List</li><li>Add Two Numbers</li><li>Reorder List</li>
+        <li>Maximum Depth of Binary Tree</li><li>Invert Binary Tree</li>
+      </ol>
+    </div>
+  </details>
+
+  <!-- ================= WEEK 6 ================= -->
+  <details class="week" id="week6" data-week="6">
+    <summary><span class="wk">Week 6</span><span class="wtitle"><span role="heading" aria-level="2">SQL and the DSA push</span><small>Joins, group by, subqueries, indexes, trees, heaps, graphs</small></span><span class="wcount" data-count>0/7<span class="chev">›</span></span></summary>
+    <div class="wbody">
+      <p class="goal">Goal: write any interview SQL query on paper, and get through tree and graph basics.</p>
+      <ul class="days">
+        <li><label><input type="checkbox" id="w6d1"><span><b>Day 1</b>SELECT, WHERE, ORDER BY, LIMIT, aggregate functions, GROUP BY, HAVING. <a class="tolab" href="#lab-sql">Practice: Lab 7, tasks 1–3</a></span></label></li>
+        <li><label><input type="checkbox" id="w6d2"><span><b>Day 2</b>All JOIN types with examples. Self join. <a class="tolab" href="#lab-sql">Practice: Lab 7, tasks 4–7</a></span></label></li>
+        <li><label><input type="checkbox" id="w6d3"><span><b>Day 3</b>Subqueries, "Nth highest salary", duplicates, window functions (<code>ROW_NUMBER</code>, <code>RANK</code>, <code>DENSE_RANK</code>). <a class="tolab" href="#lab-sql">Practice: Lab 7, tasks 8–12</a></span></label></li>
+        <li><label><input type="checkbox" id="w6d4"><span><b>Day 4</b>Keys, normalization (1NF–3NF), indexes, transactions and ACID.</span></label></li>
+        <li><label><input type="checkbox" id="w6d5"><span><b>Day 5</b>DSA: tree traversals (inorder, preorder, postorder, level order) + 3 tree problems. <a class="tolab" href="#java-w6">Practice: Exercise 1</a></span></label></li>
+        <li><label><input type="checkbox" id="w6d6"><span><b>Day 6</b>DSA: BST problems + heap (PriorityQueue) problems. <a class="tolab" href="#java-w6">Practice: Exercise 3</a></span></label></li>
+        <li><label><input type="checkbox" id="w6d7"><span><b>Day 7</b>DSA: BFS/DFS on grids and graphs. Do 10 SQL problems (LeetCode "SQL 50"). <a class="tolab" href="#java-w6">Practice: Exercise 2</a></span></label></li>
+      </ul>
+
+      <h3>SQL with examples</h3>
+      <p>Tables used below: <code>employees(id, name, salary, dept_id, manager_id)</code> and <code>departments(id, name)</code>.</p>
+
+      <details class="topic"><summary>Group by and having</summary>
+        <div class="code"><div class="lbl">SQL</div><pre><span class="c">-- Employees per department, only departments with more than 3 people</span>
+SELECT dept_id, COUNT(*) AS headcount, AVG(salary) AS avg_salary
+FROM employees
+GROUP BY dept_id
+HAVING COUNT(*) &gt; 3
+ORDER BY avg_salary DESC;
+
+<span class="c">-- WHERE filters rows before grouping; HAVING filters groups after grouping.</span></pre></div>
+      <p class="deeper"><span>Go deeper (optional)</span><a href="https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html" target="_blank" rel="noopener">MySQL: GROUP BY functions</a></p>
+      </details>
+
+      <details class="topic"><summary>Joins</summary>
+        <div class="code"><div class="lbl">SQL</div><pre><span class="c">-- INNER: only employees that have a matching department</span>
+SELECT e.name, d.name AS dept
+FROM employees e
+JOIN departments d ON e.dept_id = d.id;
+
+<span class="c">-- LEFT: all employees, dept is NULL if none</span>
+SELECT e.name, d.name AS dept
+FROM employees e
+LEFT JOIN departments d ON e.dept_id = d.id;
+
+<span class="c">-- Departments with no employees</span>
+SELECT d.name
+FROM departments d
+LEFT JOIN employees e ON e.dept_id = d.id
+WHERE e.id IS NULL;
+
+<span class="c">-- SELF JOIN: each employee with their manager's name</span>
+SELECT e.name AS employee, m.name AS manager
+FROM employees e
+LEFT JOIN employees m ON e.manager_id = m.id;
+
+<span class="c">-- Employees who earn more than their manager (classic)</span>
+SELECT e.name
+FROM employees e
+JOIN employees m ON e.manager_id = m.id
+WHERE e.salary &gt; m.salary;</pre></div>
+      <p class="deeper"><span>Go deeper (optional)</span><a href="https://dev.mysql.com/doc/refman/8.4/en/join.html" target="_blank" rel="noopener">MySQL: JOIN syntax</a></p>
+      </details>
+
+      <details class="topic"><summary>Nth highest salary, duplicates, window functions</summary>
+        <div class="code"><div class="lbl">SQL</div><pre><span class="c">-- Second highest salary (asked in almost every interview)</span>
+SELECT MAX(salary) FROM employees
+WHERE salary &lt; (SELECT MAX(salary) FROM employees);
+
+<span class="c">-- Nth highest (N = 3) with LIMIT/OFFSET</span>
+SELECT DISTINCT salary FROM employees
+ORDER BY salary DESC
+LIMIT 1 OFFSET 2;
+
+<span class="c">-- Find duplicate emails</span>
+SELECT email, COUNT(*) FROM users
+GROUP BY email
+HAVING COUNT(*) &gt; 1;
+
+<span class="c">-- Highest paid employee in EACH department (window function)</span>
+SELECT name, dept_id, salary FROM (
+    SELECT name, dept_id, salary,
+           DENSE_RANK() OVER (PARTITION BY dept_id ORDER BY salary DESC) AS rnk
+    FROM employees
+) ranked
+WHERE rnk = 1;
+
+<span class="c">-- Salaries 100, 90, 90, 80:
+-- ROW_NUMBER -&gt; 1,2,3,4   RANK -&gt; 1,2,2,4   DENSE_RANK -&gt; 1,2,2,3</span></pre></div>
+      <p class="deeper"><span>Go deeper (optional)</span><a href="https://dev.mysql.com/doc/refman/8.4/en/window-functions.html" target="_blank" rel="noopener">MySQL: window functions</a></p>
+      </details>
+
+      <details class="topic"><summary>Keys, normalization, indexes, ACID</summary>
+        <div class="tbl"><table>
+          <tr><th>Term</th><th>Short answer</th></tr>
+          <tr><td>Primary key</td><td>Unique, not null, identifies a row</td></tr>
+          <tr><td>Foreign key</td><td>Column pointing to another table's primary key</td></tr>
+          <tr><td>1NF</td><td>Atomic values, no repeating groups</td></tr>
+          <tr><td>2NF</td><td>1NF + no column depends on only part of a composite key</td></tr>
+          <tr><td>3NF</td><td>2NF + no column depends on another non-key column</td></tr>
+          <tr><td>Index</td><td>A B-tree on a column so lookups skip full table scans. Faster reads, slower writes, more storage.</td></tr>
+          <tr><td>ACID</td><td>Atomicity (all or nothing), Consistency, Isolation (transactions don't see each other's half-done work), Durability (committed data survives crashes)</td></tr>
+          <tr><td>DELETE vs TRUNCATE vs DROP</td><td>DELETE removes rows (can filter, can roll back); TRUNCATE empties the table fast; DROP removes the table itself</td></tr>
+        </table></div>
+        <div class="code"><div class="lbl">Spring: transactions</div><pre>@Transactional                     <span class="c">// both succeed or both roll back</span>
+public void transfer(Long from, Long to, BigDecimal amount) {
+    accountRepo.debit(from, amount);
+    accountRepo.credit(to, amount);
+}</pre></div>
+      <p class="deeper"><span>Go deeper (optional)</span><a href="https://use-the-index-luke.com/" target="_blank" rel="noopener">Use The Index, Luke (how indexes really work)</a> · <a href="https://docs.spring.io/spring-framework/reference/data-access/transaction.html" target="_blank" rel="noopener">Spring: transaction management</a></p>
+      </details>
+
+      <details class="topic"><summary>Practice: run these on sample data (with expected output)</summary>
+        <div class="code"><div class="lbl">Create the sample tables in MySQL Workbench</div><pre>CREATE DATABASE IF NOT EXISTS practice;
+USE practice;
+
+CREATE TABLE departments (id INT PRIMARY KEY, name VARCHAR(50));
+CREATE TABLE employees (
+    id INT PRIMARY KEY, name VARCHAR(50), salary INT,
+    dept_id INT, manager_id INT,
+    FOREIGN KEY (dept_id) REFERENCES departments(id)
+);
+INSERT INTO departments VALUES (1,'IT'), (2,'HR'), (3,'Sales');
+INSERT INTO employees VALUES
+ (1,'Anita', 150000, 1, NULL),
+ (2,'Rhea',   90000, 1, 1),
+ (3,'Zoya',  160000, 1, 1),
+ (4,'Amit',   60000, 2, 1),
+ (5,'Neha',   65000, 2, 4),
+ (6,'Karan',  90000, 1, 1);</pre></div>
+        <div class="tbl"><table>
+          <tr><th>Question</th><th>Expected result</th></tr>
+          <tr><td>Second highest salary</td><td>150000</td></tr>
+          <tr><td>Employees earning more than their manager</td><td>Zoya (160000 &gt; Anita's 150000), Neha (65000 &gt; Amit's 60000)</td></tr>
+          <tr><td>Departments with no employees</td><td>Sales</td></tr>
+          <tr><td>Top earner per department</td><td>IT: Zoya · HR: Neha</td></tr>
+          <tr><td>Average salary per department, highest first</td><td>IT: 122500 · HR: 62500</td></tr>
+          <tr><td>Salaries that appear more than once</td><td>90000 (Rhea, Karan)</td></tr>
+          <tr><td>Each employee with manager name</td><td>Anita → NULL, Rhea → Anita, Zoya → Anita, Amit → Anita, Neha → Amit, Karan → Anita</td></tr>
+        </table></div>
+        <p>Write each query yourself using the patterns above, run it, and check you get exactly this.</p>
+      </details>
+
+      <h3>Practice in the browser</h3>
+      <div class="lab" id="lab-sql" data-lab="sql" data-week="6"></div>
+      <div class="lab" id="java-w6" data-lab="code" data-week="6"></div>
+      <h3>DSA templates in Java</h3>
+      <details class="topic"><summary>Tree traversal templates</summary>
+        <div class="code"><div class="lbl">Java</div><pre>class TreeNode { int val; TreeNode left, right; TreeNode(int v) { val = v; } }
+
+<span class="c">// DFS (recursive) - inorder of a BST gives sorted order</span>
+void inorder(TreeNode node, List&lt;Integer&gt; out) {
+    if (node == null) return;
+    inorder(node.left, out);
+    out.add(node.val);
+    inorder(node.right, out);
+}
+
+int maxDepth(TreeNode root) {
+    if (root == null) return 0;
+    return 1 + Math.max(maxDepth(root.left), maxDepth(root.right));
+}
+
+<span class="c">// BFS (level order) - uses a queue</span>
+List&lt;List&lt;Integer&gt;&gt; levelOrder(TreeNode root) {
+    List&lt;List&lt;Integer&gt;&gt; res = new ArrayList&lt;&gt;();
+    if (root == null) return res;
+    Queue&lt;TreeNode&gt; q = new ArrayDeque&lt;&gt;();
+    q.offer(root);
+    while (!q.isEmpty()) {
+        int size = q.size();
+        List&lt;Integer&gt; level = new ArrayList&lt;&gt;();
+        for (int i = 0; i &lt; size; i++) {
+            TreeNode cur = q.poll();
+            level.add(cur.val);
+            if (cur.left != null) q.offer(cur.left);
+            if (cur.right != null) q.offer(cur.right);
+        }
+        res.add(level);
+    }
+    return res;
+}</pre></div>
+      <p class="deeper"><span>Go deeper (optional)</span><a href="https://neetcode.io/roadmap" target="_blank" rel="noopener">NeetCode roadmap (videos per topic)</a></p>
+      </details>
+      <details class="topic"><summary>Grid BFS/DFS template (Number of Islands)</summary>
+        <div class="code"><div class="lbl">Java</div><pre>public int numIslands(char[][] grid) {
+    int count = 0;
+    for (int r = 0; r &lt; grid.length; r++)
+        for (int c = 0; c &lt; grid[0].length; c++)
+            if (grid[r][c] == '1') { count++; sink(grid, r, c); }
+    return count;
+}
+
+private void sink(char[][] g, int r, int c) {
+    if (r &lt; 0 || c &lt; 0 || r &gt;= g.length || c &gt;= g[0].length || g[r][c] != '1') return;
+    g[r][c] = '0';                       <span class="c">// mark visited</span>
+    sink(g, r + 1, c); sink(g, r - 1, c);
+    sink(g, r, c + 1); sink(g, r, c - 1);
+}</pre></div>
+      <p class="deeper"><span>Go deeper (optional)</span><a href="https://neetcode.io/roadmap" target="_blank" rel="noopener">NeetCode roadmap: graphs</a></p>
+      </details>
+      <details class="topic"><summary>Heap template (Kth Largest)</summary>
+        <div class="code"><div class="lbl">Java</div><pre>public int findKthLargest(int[] nums, int k) {
+    PriorityQueue&lt;Integer&gt; minHeap = new PriorityQueue&lt;&gt;();
+    for (int n : nums) {
+        minHeap.offer(n);
+        if (minHeap.size() &gt; k) minHeap.poll();   <span class="c">// keep only the k largest</span>
+    }
+    return minHeap.peek();                         <span class="c">// O(n log k)</span>
+}</pre></div>
+      <p class="deeper"><span>Go deeper (optional)</span><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/PriorityQueue.html" target="_blank" rel="noopener">PriorityQueue API docs</a></p>
+      </details>
+
+      <h3>DSA this week (17 problems)</h3>
+      <ol class="dsa" start="46">
+        <li>Same Tree</li><li>Symmetric Tree</li><li>Diameter of Binary Tree</li><li>Balanced Binary Tree</li><li>Binary Tree Level Order Traversal</li><li>Subtree of Another Tree</li>
+        <li>Lowest Common Ancestor of a BST</li><li>Validate Binary Search Tree</li><li>Kth Smallest Element in a BST</li><li>Binary Tree Right Side View</li>
+        <li>Kth Largest Element in an Array</li><li>Last Stone Weight</li><li>K Closest Points to Origin</li>
+        <li>Number of Islands</li><li>Flood Fill</li><li>Max Area of Island</li><li>Rotting Oranges</li>
+      </ol>
+    </div>
+  </details>
+
+  <!-- ================= WEEK 7 ================= -->
+  <details class="week" id="week7" data-week="7">
+    <summary><span class="wk">Week 7</span><span class="wtitle"><span role="heading" aria-level="2">Interview question bank and start applying</span><small>Multithreading basics, JVM, design basics, resume, applications</small></span><span class="wcount" data-count>0/7<span class="chev">›</span></span></summary>
+    <div class="wbody">
+      <p class="goal">Goal: resume live and applications going out by day 3, while revising the question bank every day.</p>
+      <ul class="days">
+        <li><label><input type="checkbox" id="w7d1"><span><b>Day 1</b>Multithreading basics (below). Write the resume using the template at the bottom of this week. <a class="tolab" href="#lab-race">Practice: Labs 8 and 9</a></span></label></li>
+        <li><label><input type="checkbox" id="w7d2"><span><b>Day 2</b>JVM memory, garbage collection, String pool. Update LinkedIn and Naukri profiles.</span></label></li>
+        <li><label><input type="checkbox" id="w7d3"><span><b>Day 3</b>SOLID + Singleton and Builder patterns. <b>Start applying: 15–20 jobs a day</b> and ask for referrals. <a class="tolab" href="#java-w7">Practice: Exercises</a></span></label></li>
+        <li><label><input type="checkbox" id="w7d4"><span><b>Day 4</b>Revise weeks 1–2 questions out loud. DSA: backtracking. <a class="tolab" href="#lab-mock">Practice: Lab 10</a></span></label></li>
+        <li><label><input type="checkbox" id="w7d5"><span><b>Day 5</b>Revise week 3 + project questions out loud. DSA: graphs.</span></label></li>
+        <li><label><input type="checkbox" id="w7d6"><span><b>Day 6</b>Practise explaining the project in 2 minutes. DSA: DP intro.</span></label></li>
+        <li><label><input type="checkbox" id="w7d7"><span><b>Day 7</b>Take a timed online test (HackerRank/HackerEarth style: 2 problems in 60 minutes).</span></label></li>
+      </ul>
+
+      <h3>Concepts with code</h3>
+      <details class="topic"><summary>Threads, ExecutorService, synchronized</summary>
+        <div class="code"><div class="lbl">Java</div><pre><span class="c">// 1. Create a thread with a Runnable (lambda)</span>
+Thread t = new Thread(() -&gt; System.out.println("Running in " + Thread.currentThread().getName()));
+t.start();          <span class="c">// start() creates a new thread; run() would just call the method on this thread</span>
+t.join();           <span class="c">// wait for it to finish</span>
+
+<span class="c">// 2. Thread pool (what real apps use)</span>
+ExecutorService pool = Executors.newFixedThreadPool(4);
+Future&lt;Integer&gt; f = pool.submit(() -&gt; 40 + 2);    <span class="c">// Callable returns a value</span>
+System.out.println(f.get());                      <span class="c">// 42 (blocks until done)</span>
+pool.shutdown();
+
+<span class="c">// 3. Race condition and the fix</span>
+class Counter {
+    private int count = 0;
+    public synchronized void increment() { count++; }   <span class="c">// only one thread at a time</span>
+    public synchronized int get() { return count; }     <span class="c">// also locked, so it never reads an old value</span>
+}
+<span class="c">// Alternative: AtomicInteger count = new AtomicInteger(); count.incrementAndGet();</span>
+
+<span class="c">// 4. CompletableFuture: async like JS Promises</span>
+CompletableFuture.supplyAsync(() -&gt; fetchUser(1))
+        .thenApply(user -&gt; user.getName())
+        .thenAccept(System.out::println)          <span class="c">// like .then().then()</span>
+        .join();                                  <span class="c">// wait, or main may end before it prints</span></pre></div>
+        <div class="tip"><strong>Coming from JS</strong>JavaScript runs your code on one thread with an event loop. Java runs many threads truly in parallel, which is why shared data needs <code>synchronized</code>, atomic classes or concurrent collections.</div>
+      <p class="deeper"><span>Go deeper (optional)</span><a href="https://docs.oracle.com/javase/tutorial/essential/concurrency/index.html" target="_blank" rel="noopener">Oracle tutorial: concurrency (full lesson)</a> · <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html" target="_blank" rel="noopener">CompletableFuture API docs</a></p>
+      </details>
+
+      <details class="topic"><summary>Singleton and Builder</summary>
+        <div class="code"><div class="lbl">Java</div><pre><span class="c">// Thread-safe Singleton (double-checked locking)</span>
+public class Config {
+    private static volatile Config instance;
+    private Config() {}
+    public static Config getInstance() {
+        if (instance == null) {
+            synchronized (Config.class) {
+                if (instance == null) instance = new Config();
+            }
+        }
+        return instance;
+    }
+}
+
+<span class="c">// Builder: readable construction of objects with many optional fields</span>
+User u = User.builder()          <span class="c">// Lombok @Builder generates this</span>
+        .name("Rhea").email("rhea@example.com").city("Pune")
+        .build();</pre></div>
+        <div class="tbl"><table>
+          <tr><th>SOLID</th><th>Meaning in one line</th></tr>
+          <tr><td>S: Single responsibility</td><td>A class has one reason to change</td></tr>
+          <tr><td>O: Open/closed</td><td>Extend behaviour with new classes, don't edit working ones</td></tr>
+          <tr><td>L: Liskov substitution</td><td>A child class must work anywhere its parent is expected</td></tr>
+          <tr><td>I: Interface segregation</td><td>Many small interfaces beat one fat interface</td></tr>
+          <tr><td>D: Dependency inversion</td><td>Depend on interfaces, not concrete classes (Spring DI does this)</td></tr>
+        </table></div>
+      <p class="deeper"><span>Go deeper (optional)</span><a href="https://refactoring.guru/design-patterns/singleton" target="_blank" rel="noopener">Refactoring Guru: Singleton</a> · <a href="https://refactoring.guru/design-patterns/builder" target="_blank" rel="noopener">Refactoring Guru: Builder</a></p>
+      </details>
+
+      <details class="topic"><summary>Example: producer-consumer with BlockingQueue</summary>
+        <p>A classic "write it on the whiteboard" question. One thread produces items, another consumes them, and the queue handles the waiting.</p>
+        <div class="code"><div class="lbl">Java</div><pre>import java.util.concurrent.*;
+
+public class ProducerConsumer {
+    public static void main(String[] args) {
+        BlockingQueue&lt;Integer&gt; queue = new ArrayBlockingQueue&lt;&gt;(5);   <span class="c">// holds at most 5</span>
+
+        Thread producer = new Thread(() -&gt; {
+            try {
+                for (int i = 1; i &lt;= 10; i++) {
+                    queue.put(i);                      <span class="c">// waits if the queue is full</span>
+                    System.out.println("Produced " + i);
+                }
+            } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
+        });
+
+        Thread consumer = new Thread(() -&gt; {
+            try {
+                for (int i = 1; i &lt;= 10; i++) {
+                    int item = queue.take();           <span class="c">// waits if the queue is empty</span>
+                    System.out.println("Consumed " + item);
+                    Thread.sleep(200);
+                }
+            } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
+        });
+
+        producer.start();
+        consumer.start();
+    }
+}</pre></div>
+      </details>
+
+      <details class="topic"><summary>Example: print even and odd numbers with two threads</summary>
+        <div class="code"><div class="lbl">Java (wait / notify)</div><pre>class Printer {
+    private int n = 1;
+    private final int max = 10;
+
+    synchronized void print(boolean even) throws InterruptedException {
+        while (n &lt;= max) {
+            if ((n % 2 == 0) != even) { wait(); continue; }   <span class="c">// not my turn</span>
+            System.out.println(Thread.currentThread().getName() + ": " + n++);
+            notifyAll();                                      <span class="c">// wake the other thread</span>
+        }
+        notifyAll();
+    }
+}
+
+Printer p = new Printer();
+new Thread(() -&gt; { try { p.print(false); } catch (InterruptedException ignored) {} }, "odd").start();
+new Thread(() -&gt; { try { p.print(true);  } catch (InterruptedException ignored) {} }, "even").start();
+<span class="c">// odd: 1, even: 2, odd: 3, even: 4 ...</span></pre></div>
+      </details>
+
+      <h3>Practice in the browser</h3>
+      <div class="lab" id="lab-race" data-lab="race" data-week="7"></div>
+      <div class="lab" id="lab-deadlock" data-lab="deadlock" data-week="7"></div>
+      <div class="lab" id="java-w7" data-lab="code" data-week="7"></div>
+      <h3>Question bank</h3>
+      <h4>Multithreading</h4>
+      <details class="qa"><summary>Process vs thread?</summary><div>A process is a running program with its own memory. Threads are lighter units inside a process that share its memory, which is why they need synchronization.</div></details>
+      <details class="qa"><summary>Runnable vs Callable?</summary><div>Runnable's <code>run()</code> returns nothing and can't throw checked exceptions. Callable's <code>call()</code> returns a value (via Future) and can throw.</div></details>
+      <details class="qa"><summary>What is volatile?</summary><div>It guarantees every thread reads the latest value from main memory instead of a cached copy (visibility). It does not make <code>count++</code> atomic.</div></details>
+      <details class="qa"><summary>What is a deadlock and how do you avoid it?</summary><div>Two threads each hold a lock the other needs, so both wait forever. Avoid it by always acquiring locks in the same order, using timeouts (<code>tryLock</code>), and holding locks briefly.</div></details>
+      <details class="qa"><summary>wait() vs sleep()?</summary><div><code>wait()</code> releases the lock and waits for <code>notify()</code>; it must be called inside synchronized. <code>sleep()</code> pauses the thread but keeps any lock it holds.</div></details>
+      <h4>JVM and memory</h4>
+      <details class="qa"><summary>Stack vs heap?</summary><div>Each thread has its own stack holding method calls and local primitive variables/references. The heap is shared and holds all objects. StackOverflowError = too-deep recursion; OutOfMemoryError = heap full.</div></details>
+      <details class="qa"><summary>How does garbage collection work?</summary><div>The JVM frees objects no longer reachable from any live reference. The heap is split into young generation (new objects, collected often) and old generation (long-lived objects). G1 is the default collector in modern Java.</div></details>
+      <details class="qa"><summary>What are the main JVM memory areas?</summary><div>Heap, stack (per thread), Metaspace (class metadata, replaced PermGen in Java 8), program counter register, native method stack.</div></details>
+      <h4>Mixed favourites</h4>
+      <details class="qa"><summary>Why is main public static void?</summary><div>public so the JVM can call it from outside; static so it runs without creating an object; void because it returns nothing to the JVM.</div></details>
+      <details class="qa"><summary>Shallow vs deep copy?</summary><div>Shallow copy copies the fields, so nested objects are shared. Deep copy also copies the nested objects, so the two are fully independent.</div></details>
+      <details class="qa"><summary>What is the diamond operator and type erasure?</summary><div><code>new ArrayList&lt;&gt;()</code> infers the type. Generics exist only at compile time; at runtime <code>List&lt;String&gt;</code> and <code>List&lt;Integer&gt;</code> are both just <code>List</code> (type erasure).</div></details>
+      <details class="qa"><summary>Tell me about yourself (fresher version).</summary><div>Background in one line, then "I work with Java, Spring Boot and Angular. I built an Expense Tracker with JWT auth, a REST API and MySQL, deployed live. I've solved 80+ DSA problems in Java. I'm looking for a backend or full-stack Java role." Under 90 seconds.</div></details>
+
+      <h3>Resume template (1 page)</h3>
+      <div class="code"><div class="lbl">Resume outline</div><pre>NAME
+Java Full Stack Developer | email | phone | LinkedIn | GitHub | Pune
+
+SKILLS
+Java 21, OOP, Collections, Streams, Multithreading basics
+Spring Boot, Spring Security, JWT, Spring Data JPA, Hibernate, REST APIs
+Angular, TypeScript, JavaScript, HTML, CSS
+MySQL, SQL | JUnit, Mockito | Git, Maven, Postman, Swagger
+
+PROJECT
+Expense Tracker (Spring Boot, Angular, MySQL) | Live link | GitHub link
+- Built a REST API with 12 endpoints using Spring Boot 4 and JPA, secured with JWT and BCrypt.
+- Designed per-user data isolation and monthly/category summaries with JPQL aggregation queries.
+- Built an Angular frontend with reactive forms, an HTTP interceptor and route guards.
+- Wrote service-layer unit tests with JUnit and Mockito; documented the API with Swagger.
+
+PROBLEM SOLVING
+80+ DSA problems in Java on LeetCode (profile link)
+
+EDUCATION
+Degree, college, year, score</pre></div>
+      <div class="tip"><strong>Where to apply</strong>Naukri (update the profile daily, recruiters sort by "recently active"), LinkedIn Jobs, Instahyre, Wellfound for startups, company career pages. Referrals from people already in the company get far more replies than cold applications.</div>
+
+      <h3>DSA this week (12 problems)</h3>
+      <ol class="dsa" start="63">
+        <li>Clone Graph</li><li>Course Schedule</li><li>Subsets</li><li>Permutations</li><li>Combination Sum</li><li>Generate Parentheses</li>
+        <li>Letter Combinations of a Phone Number</li><li>Climbing Stairs</li><li>Min Cost Climbing Stairs</li><li>House Robber</li><li>Jump Game</li><li>Unique Paths</li>
+      </ol>
+    </div>
+  </details>
+
+  <!-- ================= WEEK 8 ================= -->
+  <details class="week" id="week8" data-week="8">
+    <summary><span class="wk">Week 8</span><span class="wtitle"><span role="heading" aria-level="2">Mock interviews and applying</span><small>Mocks, weak-spot revision, last DSA set, keep applying</small></span><span class="wcount" data-count>0/7<span class="chev">›</span></span></summary>
+    <div class="wbody">
+      <p class="goal">Goal: four mock interviews done, every weak area revised, and interviews scheduled.</p>
+      <ul class="days">
+        <li><label><input type="checkbox" id="w8d1"><span><b>Day 1</b>Mock 1: core Java + collections (45 min). Note every question you fumbled. <a class="tolab" href="#lab-mock">Practice: Lab 10</a></span></label></li>
+        <li><label><input type="checkbox" id="w8d2"><span><b>Day 2</b>Revise the fumbled topics. DSA: 2 DP problems.</span></label></li>
+        <li><label><input type="checkbox" id="w8d3"><span><b>Day 3</b>Mock 2: Spring Boot + project deep dive. Share screen and explain the code.</span></label></li>
+        <li><label><input type="checkbox" id="w8d4"><span><b>Day 4</b>Mock 3: live coding, 2 DSA problems in 45 minutes, thinking out loud. <a class="tolab" href="#java-w8">Practice: Exercises</a></span></label></li>
+        <li><label><input type="checkbox" id="w8d5"><span><b>Day 5</b>Mock 4: SQL + HR round (why Java, strengths, salary expectations).</span></label></li>
+        <li><label><input type="checkbox" id="w8d6"><span><b>Day 6</b>Redo 10 problems from the list that felt hardest, without looking.</span></label></li>
+        <li><label><input type="checkbox" id="w8d7"><span><b>Day 7</b>Final pass over every Q&amp;A on this page. Keep applying daily until offers come.</span></label></li>
+      </ul>
+
+      <h3>How to answer a coding question in an interview</h3>
+      <ol>
+        <li><b>Repeat the problem</b> in your own words and ask about edge cases (empty input? negatives? duplicates?).</li>
+        <li><b>Say the brute force first</b> with its time complexity. It shows you can solve it at all.</li>
+        <li><b>Improve it</b>: "can a HashMap remove the inner loop?", "is the array sorted, so two pointers?"</li>
+        <li><b>Code it cleanly</b> with good variable names, talking while you type.</li>
+        <li><b>Dry-run</b> one example by hand, then state time and space complexity.</li>
+      </ol>
+      <div class="code"><div class="lbl">Example: Two Sum, brute force to optimal</div><pre><span class="c">// Brute force: O(n^2) time, O(1) space</span>
+for (int i = 0; i &lt; nums.length; i++)
+    for (int j = i + 1; j &lt; nums.length; j++)
+        if (nums[i] + nums[j] == target) return new int[]{i, j};
+
+<span class="c">// Optimal: O(n) time, O(n) space. Store what we've seen; look up the complement.</span>
+public int[] twoSum(int[] nums, int target) {
+    Map&lt;Integer, Integer&gt; seen = new HashMap&lt;&gt;();       <span class="c">// value -&gt; index</span>
+    for (int i = 0; i &lt; nums.length; i++) {
+        int need = target - nums[i];
+        if (seen.containsKey(need)) return new int[]{seen.get(need), i};
+        seen.put(nums[i], i);
+    }
+    return new int[0];
+}</pre></div>
+
+      <h3>Practice in the browser</h3>
+      <div class="lab" id="lab-mock" data-lab="mock" data-week="8"></div>
+      <div class="lab" id="java-w8" data-lab="code" data-week="8"></div>
+      <h3>Mock interview script (for a friend who interviews you)</h3>
+      <div class="tbl"><table>
+        <tr><th>Mock</th><th>Ask</th></tr>
+        <tr><td>1 · Core Java</td><td>OOP pillars with examples · abstract class vs interface · String immutability · HashMap internals · equals/hashCode · ArrayList vs LinkedList · write a stream that groups employees by department · checked vs unchecked</td></tr>
+        <tr><td>2 · Spring + project</td><td>Explain the architecture · what is DI · bean scopes · @Component vs @Bean · walk through login with JWT · how is user data isolated · N+1 problem · @Transactional · show and explain one controller and one test</td></tr>
+        <tr><td>3 · Live coding</td><td>One easy (Valid Parentheses or Two Sum) and one medium (Longest Substring Without Repeating Characters or Number of Islands). Score the talking, not just the final code.</td></tr>
+        <tr><td>4 · SQL + HR</td><td>Second highest salary · employees earning more than their manager · top earner per department · tell me about yourself · why Java · a time you were stuck and how you got unstuck</td></tr>
+      </table></div>
+
+      <h3>DSA this week (final 6)</h3>
+      <ol class="dsa" start="75">
+        <li>Coin Change</li><li>Longest Increasing Subsequence</li><li>Longest Common Subsequence</li><li>Word Break</li><li>Partition Equal Subset Sum</li><li>Decode Ways</li>
+      </ol>
+    </div>
+  </details>
+
+  <!-- ================= RESOURCES ================= -->
+  <h2 class="section-h" id="resources">Resources</h2>
+  <p class="sub">Free, and enough on their own. Don't collect courses; pick one per topic.</p>
+  <div class="tbl"><table>
+    <tr><th>Topic</th><th>Use</th></tr>
+    <tr><td>Core Java + Spring Boot videos</td><td>Telusko (YouTube), Amigoscode (YouTube)</td></tr>
+    <tr><td>DSA explanations</td><td>NeetCode (YouTube, neetcode.io), takeUforward / Striver</td></tr>
+    <tr><td>Spring official guides</td><td>spring.io/guides ("Building a RESTful Web Service", "Accessing data with JPA")</td></tr>
+    <tr><td>Angular</td><td>angular.dev tutorial (official, interactive)</td></tr>
+    <tr><td>SQL practice</td><td>LeetCode "SQL 50" study plan</td></tr>
+    <tr><td>Java docs</td><td>dev.java (official learning site)</td></tr>
+  </table></div>
+</main>
+<footer>
+  <p class="sub" style="margin-top:32px"><b>Java in 8 Weeks</b> by <a href="https://yashgandhi.app/">Yash Gandhi</a> · <a href="https://yashgandhi.app/kafka-field-guide/">Kafka Field Guide</a> · <a href="https://yashgandhi.app/#work">More apps</a> · <a href="https://github.com/yashgandhi876/java-in-8-weeks/issues">Report a mistake</a></p>
+  <p class="sub" style="margin-top:24px">Your ticks, lab progress and code are saved in this browser only. “Clear my progress” clears ticks and labs but keeps the code you wrote. If you switch devices, they won't follow you.</p>
+  <p class="sub">Last updated December 2026 for Java 21, Spring Boot 4 and Angular 22. The Java exercises are tested on a real JDK; the project code was checked against the official docs. SQL lab: <a href="https://sql.js.org" target="_blank" rel="noopener">sql.js</a> (MIT licence).</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  const KEY = 'java8wk-progress';
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+  const boxes = Array.from(document.querySelectorAll('.days input[type=checkbox]'));
+
+  function persist(){
+    try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+  }
+  function update(){
+    const done = boxes.filter(b => b.checked).length;
+    document.getElementById('bar').style.width = (boxes.length ? done / boxes.length * 100 : 0) + '%';
+    document.getElementById('ptext').textContent = done + ' / ' + boxes.length + ' days done';
+    document.querySelectorAll('details.week[data-week]').forEach(w => {
+      const bs = w.querySelectorAll('.days input');
+      const d = Array.from(bs).filter(b => b.checked).length;
+      const el = w.querySelector('[data-count]');
+      if (!el) return;
+      el.firstChild.nodeValue = d + '/' + bs.length;
+      el.classList.toggle('done', d === bs.length);
+    });
+  }
+  boxes.forEach(b => {
+    b.checked = !!saved[b.id];
+    b.addEventListener('change', () => { saved[b.id] = b.checked; persist(); update(); });
+  });
+  update();
+
+  // Highlight the week on screen in the top bar; open everything before printing
+  const links = [...document.querySelectorAll('.weeknav a')], spots = links.map(a => document.querySelector(a.hash));
+  const mark = () => { let k = -1; spots.forEach((el, i) => { if (el.getBoundingClientRect().top < 120) k = i; }); links.forEach((a, i) => i === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); };
+  addEventListener('scroll', mark, { passive: true }); mark();
+  addEventListener('beforeprint', () => document.querySelectorAll('details').forEach(d => d.open = true));
+
+  document.getElementById('expand').addEventListener('click', () =>
+    document.querySelectorAll('details.week').forEach(d => d.open = true));
+  document.getElementById('collapse').addEventListener('click', () =>
+    document.querySelectorAll('details').forEach(d => d.open = false));
+
+  const resetBtn = document.getElementById('reset');
+  let armed = false;
+  resetBtn.addEventListener('click', () => {
+    if (!armed) { armed = true; resetBtn.textContent = 'Click again to clear'; setTimeout(() => { armed = false; resetBtn.textContent = 'Clear my progress'; }, 3000); return; }
+    dispatchEvent(new Event('java8wk:reset')); saved = {}; persist(); boxes.forEach(b => b.checked = false); update();
+    armed = false; resetBtn.textContent = 'Clear my progress';
+  });
+
+  // Copy buttons on code blocks
+  document.querySelectorAll('.code').forEach(block => {
+    const pre = block.querySelector('pre');
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'copy'; btn.textContent = 'Copy';
+    btn.addEventListener('click', () => {
+      const text = pre.innerText;
+      const ok = () => { btn.textContent = 'Copied'; setTimeout(() => btn.textContent = 'Copy', 1500); };
+      const fallback = () => {
+        const r = document.createRange(); r.selectNodeContents(pre);
+        const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        btn.textContent = 'Selected, press Ctrl/Cmd+C';
+        setTimeout(() => btn.textContent = 'Copy', 2500);
+      };
+      try { navigator.clipboard.writeText(text).then(ok, fallback); } catch (e) { fallback(); }
+    });
+    block.appendChild(btn);
+  });
+})();
+</script>
+<script src="java-8-week-labs/data.js?v=1"></script>
+<script src="java-8-week-labs/labs.js?v=1"></script>
