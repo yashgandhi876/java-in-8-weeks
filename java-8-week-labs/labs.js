@@ -13,7 +13,9 @@ const live = el('div', { className: 'sr', ariaLive: 'polite' }); document.body.a
 const say = t => { clearTimeout(sayT); live.textContent = ''; sayT = setTimeout(() => { live.textContent = t; }, 60); };
 const base = document.currentScript.src.replace(/[^/]*$/, '');
 const total = {}, prog = {}; let made;
-function tally() { const g = f => Object.entries(total).filter(([k]) => /^code/.test(k) === f), fin = g(false).filter(([, v]) => v.every(k => S.done[k])).length, ex = g(true).flatMap(([, v]) => v);
+/* only the chosen frontend counts */
+const other = () => document.documentElement.dataset.fe === 'react' ? 'ng' : 'react';
+function tally() { const g = f => Object.entries(total).filter(([k]) => /^code/.test(k) === f && k !== other()), fin = g(false).filter(([, v]) => v.every(k => S.done[k])).length, ex = g(true).flatMap(([, v]) => v);
   const t = document.getElementById('labtext'); if (t) t.textContent = `${fin} / ${g(false).length} labs · ${ex.filter(k => S.done[k]).length} / ${ex.length} exercises`;
   for (const [id, v] of Object.entries(total)) { const n = v.filter(k => S.done[k]).length, all = n === v.length, p = prog[id]; if (p) { p.textContent = all ? '✓ Complete' : `${n} of ${v.length} done`; p.className = 'lprog' + (all ? ' all' : ''); } } }
 /* Mission list shared by every lab */
@@ -32,6 +34,17 @@ const msg = (box, text, good) => { box.className = 'msg ' + (good === undefined 
 const msgBox = () => el('div', { className: 'msg', hidden: true });
 const head = (title, sub) => [el('h4', { textContent: title }), el('p', { className: 'lsub', textContent: sub })];
 
+function pieces(root, id, name, T, fakes, args, sub) {
+  const m = missions(id, T.map(x => x.title)); m.ol.hidden = true; let i = 0, W, timer; const chips = el('div', { className: 'chips' }), task = el('p'), ta = el('textarea', { className: 'jcode', rows: 9, spellcheck: false, wrap: 'off', ariaLabel: name + ' code' }), box = msgBox(), log = el('pre', { hidden: true });
+  const stop = () => { clearTimeout(timer); W?.terminate(); W = null; };
+  const draw = () => { stop(); chips.replaceChildren(...T.map((x, k) => btn(x.title, () => { i = k; draw(); }, (k === i ? 'on ' : '') + (m.done(k) ? 'ok' : '')))); task.textContent = T[i].task; ta.value = S.code[id + i] ?? T[i].start; box.hidden = log.hidden = true; };
+  ta.oninput = () => { S.code[id + i] = ta.value; save(); };
+  const run = () => { stop(); const at = i, src = `${fakes}\n(async () => { try { await new (async () => {}).constructor(${args.map(x => `'${x}'`)}, ${JSON.stringify(ta.value.replace(/^(\s*)export\s+(default\s+)?/gm, '$1').replace(/\b(const|let)\s+(\w+)\s*:\s*[\w<>[\]]+\s*=/g, '$1 $2 =') + '\n;\n' + T[i].tests)})(${args}); } catch (e) { out.push('ERROR ' + e.name + ': ' + e.message); }\npostMessage(out); })();`;
+    const url = URL.createObjectURL(new Blob([src], { type: 'text/javascript' })); W = new Worker(url); URL.revokeObjectURL(url); msg(box, 'Running…'); log.hidden = true;
+    timer = setTimeout(() => { stop(); msg(box, 'Stopped after 3 seconds. Is there a loop that never ends?', false); }, 3000);
+    W.onmessage = e => { stop(); const ok = e.data.length && e.data.every(l => l.startsWith('PASS')); log.textContent = e.data.join('\n'); log.hidden = false; if (ok) { m.win(at); chips.children[at].classList.add('ok'); } msg(box, ok ? 'All tests passed.' : 'Not there yet. Read the first line that doesn’t say PASS.', ok); }; };
+  root.append(...head(`Lab 6 · Write the ${name} pieces`, sub), chips, task, ta, el('div', { className: 'lrow' }, btn('Run the tests', run, 'go'), btn('Show solution', () => { log.textContent = T[i].sol; log.hidden = false; box.hidden = true; }), btn('Back to the starter', () => { if (ta.value !== T[i].start && !confirm('Replace your code with the starter?')) return; delete S.code[id + i]; save(); draw(); })), box, log, m.ol); draw();
+}
 const LABS = {
 /* ---------- Week 1: predict the output ---------- */
 predict(root) {
@@ -135,17 +148,9 @@ jwt(root) {
     if (a.status === 401) msg(box, '401 means “I don’t know who you are”. This week’s SecurityConfig asks for it with HttpStatusEntryPoint. Without that line Spring Security answers 403, which confuses everyone.'); } });
   root.append(...head('Lab 5 · Break into the Expense Tracker', 'Real HS256 tokens, signed in your browser with a practice secret. Try to read data you shouldn’t.'), el('div', { className: 'lrow' }, btn('Log in as Rhea', () => login('rhea@example.com'), 'go'), btn('Log in as Amit', () => login('amit@example.com')), btn('Tamper with the token', forge), btn('Let it expire', old), btn('Remove the token', () => { tok.value = ''; show(); msg(box, 'Token removed.'); })), box, tok, view, c.node, m.ol); },
 
-/* ---------- Weeks 4-5: Angular pieces, run for real in a worker ---------- */
-ng(root) {
-  const m = missions('ng', D.ng.map(x => x.title)); m.ol.hidden = true; let i = 0, W, timer; const chips = el('div', { className: 'chips' }), task = el('p'), ta = el('textarea', { className: 'jcode', rows: 9, spellcheck: false, wrap: 'off', ariaLabel: 'Angular code' }), box = msgBox(), log = el('pre', { hidden: true });
-  const stop = () => { clearTimeout(timer); W?.terminate(); W = null; };
-  const draw = () => { stop(); chips.replaceChildren(...D.ng.map((x, k) => btn(x.title, () => { i = k; draw(); }, (k === i ? 'on ' : '') + (m.done(k) ? 'ok' : '')))); task.textContent = D.ng[i].task; ta.value = S.code['ng' + i] ?? D.ng[i].start; box.hidden = log.hidden = true; };
-  ta.oninput = () => { S.code['ng' + i] = ta.value; save(); };
-  const run = () => { stop(); const at = i, src = `${D.ngFakes}\ntry { new Function('check','auth','AuthService','Router','inject','signal','computed','request', ${JSON.stringify(ta.value.replace(/^(\s*)export\s+/gm, '$1').replace(/\b(const|let)\s+(\w+)\s*:\s*[\w<>[\]]+\s*=/g, '$1 $2 =') + '\n;\n' + D.ng[i].tests)})(check, auth, AuthService, Router, inject, signal, computed, request); } catch (e) { out.push('ERROR ' + e.name + ': ' + e.message); }\npostMessage(out);`;
-    const url = URL.createObjectURL(new Blob([src], { type: 'text/javascript' })); W = new Worker(url); URL.revokeObjectURL(url); msg(box, 'Running…'); log.hidden = true;
-    timer = setTimeout(() => { stop(); msg(box, 'Stopped after 3 seconds. Is there a loop that never ends?', false); }, 3000);
-    W.onmessage = e => { stop(); const ok = e.data.length && e.data.every(l => l.startsWith('PASS')); log.textContent = e.data.join('\n'); log.hidden = false; if (ok) { m.win(at); chips.children[at].classList.add('ok'); } msg(box, ok ? 'All tests passed.' : 'Not there yet. Read the first line that doesn’t say PASS.', ok); }; };
-  root.append(...head('Lab 6 · Write the Angular pieces', 'Your code really runs, right here. Write it without TypeScript types. inject, signal and computed are small stand-ins for Angular’s own.'), chips, task, ta, el('div', { className: 'lrow' }, btn('Run the tests', run, 'go'), btn('Show solution', () => { log.textContent = D.ng[i].sol; log.hidden = false; box.hidden = true; }), btn('Back to the starter', () => { if (ta.value !== D.ng[i].start && !confirm('Replace your code with the starter?')) return; delete S.code['ng' + i]; save(); draw(); })), box, log, m.ol); draw(); },
+/* ---------- Weeks 4-5: Angular or React pieces, run for real in a worker ---------- */
+ng(root) { pieces(root, 'ng', 'Angular', D.ng, D.ngFakes, ['check', 'auth', 'AuthService', 'Router', 'inject', 'signal', 'computed', 'request'], 'Your code really runs, right here. Write it without TypeScript types. inject, signal and computed are small stand-ins for Angular’s own.'); },
+react(root) { pieces(root, 'react', 'React', D.react, D.reactFakes, ['check', 'localStorage', 'fetch', 'forget', 'lastCall', 'isLoggedIn', 'createElement', 'Navigate'], 'Your code really runs, right here. Write it without TypeScript types. fetch, localStorage and createElement are small stand-ins for the real ones.'); },
 
 /* ---------- Week 6: SQL on a real SQLite database ---------- */
 sql(root) {
@@ -191,12 +196,15 @@ deadlock(root) {
 
 /* ---------- Week 8: mock interview ---------- */
 mock(root) {
-  const all = [...document.querySelectorAll('details.week[data-week]')].flatMap(w => [...w.querySelectorAll('details.qa')].map(q => ({ w: w.dataset.week, q: q.querySelector('summary').textContent.trim(), a: q.querySelector('div').textContent.trim() })));
+  const text = n => { n = n.cloneNode(true); n.querySelectorAll('.fe-' + other()).forEach(x => x.remove()); return n.textContent.trim(); };
+  let all; const read = () => { all = [...document.querySelectorAll('details.week[data-week]')].flatMap(w => [...w.querySelectorAll(`details.qa:not(.fe-${other()})`)].map(q => ({ w: w.dataset.week, q: text(q.querySelector('summary')), a: text(q.querySelector('div')) }))); }; read();
   const m = missions('mock', ['Answer 10 questions out loud.', 'Answer 30 questions out loud.', 'Clear one question from your weak list by getting it right.']); S.asked = S.asked || 0; let cur, timer, left; const sel = el('select', { ariaLabel: 'Which questions' }), q = el('p', { className: 'big' }), clock = el('span', { className: 'clock' }), ans = el('div', { className: 'msg', hidden: true }), rate = el('div', { className: 'lrow', hidden: true }), stat = el('p', { className: 'lsub' }); const show = btn('Show the answer', () => reveal(), 'go');
-  const weeks = [...new Set(all.map(x => x.w))]; const opts = () => { const v = sel.value || 'all'; sel.replaceChildren(el('option', { value: 'all', textContent: `All ${all.length} questions` }), ...weeks.map(w => el('option', { value: w, textContent: w === '4' ? 'Weeks 4–5' : `Week ${w}` })), el('option', { value: 'weak', textContent: `My weak list (${Object.keys(S.weak).length})` })); sel.value = v; stat.textContent = `${S.asked} answered so far · ${Object.keys(S.weak).length} on your weak list`; };
+  const weak = () => all.filter(x => S.weak[x.q]).length;
+  const weeks = [...new Set(all.map(x => x.w))]; const opts = () => { const v = sel.value || 'all'; sel.replaceChildren(el('option', { value: 'all', textContent: `All ${all.length} questions` }), ...weeks.map(w => el('option', { value: w, textContent: w === '4' ? 'Weeks 4–5' : `Week ${w}` })), el('option', { value: 'weak', textContent: `My weak list (${weak()})` })); sel.value = v; stat.textContent = `${S.asked} answered so far · ${weak()} on your weak list`; };
   const reveal = () => { clearInterval(timer); ans.textContent = cur.a; ans.hidden = false; rate.hidden = false; show.hidden = true; };
   const ask = () => { const pool = all.filter(x => sel.value === 'all' || (sel.value === 'weak' ? S.weak[x.q] : x.w === sel.value)); clearInterval(timer); ans.hidden = rate.hidden = true; if (!pool.length) { cur = null; q.textContent = 'Your weak list is empty.'; clock.textContent = ''; show.hidden = true; return; } const rest = pool.filter(x => x !== cur); cur = (rest.length ? rest : pool)[Math.random() * (rest.length || 1) | 0]; q.textContent = cur.q; show.hidden = false; left = 90; const t = () => { clock.textContent = left > 0 ? `${left}s left` : 'Time. Wrap up your answer.'; if (left-- <= 0) { clearInterval(timer); say('Time. Wrap up your answer.'); } }; t(); timer = setInterval(t, 1000); };
   const mark = good => { if (!cur) return; S.asked++; if (good) { if (S.weak[cur.q]) { delete S.weak[cur.q]; m.win(2); } } else S.weak[cur.q] = 1; save(); if (S.asked >= 10) m.win(0); if (S.asked >= 30) m.win(1); opts(); ask(); };
+  root.onfrontend = () => { read(); opts(); };
   rate.append('How did it go?', btn('I knew it', () => mark(true)), btn('Add to my weak list', () => mark(false))); sel.onchange = ask;
   q.textContent = 'Press “Next question”, then answer out loud for up to 90 seconds.'; show.hidden = true; opts();
   root.append(...head('Lab 10 · Mock interview', 'Random questions from this page, with a 90-second clock. Speak your answer; don’t just think it.'), el('div', { className: 'lrow' }, sel, btn('Next question', ask, 'go'), clock), q, show, ans, rate, stat, m.ol); },
@@ -234,6 +242,7 @@ roots.forEach(r => { build(r); let at = -1; const list = () => [...r.querySelect
   r.addEventListener('click', () => { if (at < 0 || r.contains(document.activeElement)) return; const l = list(), b = l[at]?.disabled ? l.slice(at + 1).concat(l.slice(0, at).reverse()).find(x => !x.disabled) : l[at]; b?.focus(); }); });
 tally();
 const rebuild = () => { roots.forEach(build); tally(); };
+addEventListener('java8wk:frontend', () => { say(`Showing ${other() === 'ng' ? 'React' : 'Angular'}.`); roots.forEach(r => r.onfrontend?.()); tally(); });
 addEventListener('java8wk:reset', () => { S.done = {}; S.weak = {}; S.asked = 0; save(); rebuild(); });
 /* another tab saved: take its version so neither overwrites the other */
 addEventListener('storage', e => { if (e.key !== KEY) return; try { S = JSON.parse(e.newValue) || {}; } catch (x) { S = {}; } S.done ||= {}; S.code ||= {}; S.weak ||= {}; tally(); });

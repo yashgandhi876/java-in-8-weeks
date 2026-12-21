@@ -97,6 +97,71 @@ const inject = x => x === AuthService ? auth : { createUrlTree: p => 'UrlTree(' 
 const signal = v => Object.assign(() => v, { set: x => { v = x; }, update: f => { v = f(v); } }), computed = f => () => f();
 const Headers_ = o => ({ get: k => o[k] ?? null, has: k => k in o, set: (k, v) => Headers_({ ...o, [k]: v }), all: o });
 const request = h => { const headers = h.all ? h : Headers_(h); return { headers, clone: (o = {}) => request({ ...(o.headers || headers).all, ...o.setHeaders }) }; };`,
+react: [
+ {title:'Send the token',task:'Write api. It calls fetch(path, options) and adds the header Authorization: Bearer <token> when localStorage has a token. Keep everything else the caller passed, such as the method and body, and don’t change their options object.',
+  start:J`const api = (path, options = {}) => {
+  const token = localStorage.getItem('token');
+  // your code here
+  return fetch(path, options);
+};`,sol:J`const api = (path, options = {}) => {
+  const token = localStorage.getItem('token');
+  const headers = { ...options.headers };
+  if (token) headers.Authorization = 'Bearer ' + token;
+  return fetch(path, { ...options, headers });
+};`,tests:J`const sent = async (...args) => { forget(); await api(...args); return lastCall(); };
+localStorage.setItem('token', 'abc'); const mine = { method: 'POST', body: '{"amount":250}', headers: { Accept: 'json' } }; let call = await sent('/api/expenses', mine);
+check('adds the token', call.header('Authorization'), 'Bearer abc');
+check('keeps the other headers', call.header('Accept'), 'json');
+check('keeps the path, method and body', [call.path, call.method, call.body], ['/api/expenses', 'POST', '{"amount":250}']);
+check('does not change the caller’s options', mine, { method: 'POST', body: '{"amount":250}', headers: { Accept: 'json' } });
+check('works without options', (await sent('/x')).header('Authorization'), 'Bearer abc');
+localStorage.removeItem('token'); check('no header without a token', (await sent('/x')).header('Authorization'), null);`},
+ {title:'Route guard',task:'Show children to logged-in users. Send everyone else to /login. JSX like <Navigate to="/login" /> is a short way to write createElement(Navigate, { to: "/login" }), so use createElement here.',
+  start:J`const RequireAuth = ({ children }) => {
+  // your code here
+  return children;
+};`,sol:J`const RequireAuth = ({ children }) => {
+  return isLoggedIn() ? children : createElement(Navigate, { to: '/login' });
+};`,tests:J`localStorage.setItem('token', 'abc'); check('logged in', RequireAuth({ children: 'the page' }), 'the page');
+localStorage.removeItem('token'); const seen = RequireAuth({ children: 'the page' });
+check('logged out goes to login', [seen?.type, seen?.props?.to], ['Navigate', '/login']);`},
+ {title:'Update a list in state',task:'React only notices a new array. Write add (at the end), remove and update so that each returns a new list and never changes the old one.',
+  start:J`const add = (list, expense) => {
+  list.push(expense);          // this changes the old list
+  return list;
+};
+const remove = (list, id) => {
+  // your code here
+  return list;
+};
+const update = (list, changed) => {
+  // your code here: replace the expense that has the same id
+  return list;
+};`,sol:J`const add = (list, expense) => [...list, expense];
+const remove = (list, id) => list.filter(e => e.id !== id);
+const update = (list, changed) => list.map(e => e.id === changed.id ? changed : e);`,tests:J`const old = Object.freeze([Object.freeze({ id: 1, amount: 250 }), Object.freeze({ id: 2, amount: 50 })]);
+const attempt = f => { try { return f(); } catch (e) { return e instanceof TypeError && /read.only|not extensible|Cannot (add|assign|delete)/i.test(e.message) ? 'changed the old list' : e.name + ': ' + e.message; } };
+let now = attempt(() => add(old, { id: 3, amount: 9 })); check('add', now, [{ id: 1, amount: 250 }, { id: 2, amount: 50 }, { id: 3, amount: 9 }]);
+now = attempt(() => remove(old, 1)); check('remove', now, [{ id: 2, amount: 50 }]);
+now = attempt(() => update(old, { id: 2, amount: 75 })); check('update', now, [{ id: 1, amount: 250 }, { id: 2, amount: 75 }]);
+check('update returns a new list', now !== old, true);`},
+ {title:'Filtered total',task:'Return the total for the chosen category. The category ALL adds up everything. In a component you would just call this while rendering, with no extra state.',
+  start:J`const totalFor = (expenses, category) => {
+  // your code here
+  return 0;
+};`,sol:J`const totalFor = (expenses, category) => expenses
+  .filter(e => category === 'ALL' || e.category === category)
+  .reduce((sum, e) => sum + e.amount, 0);`,tests:J`const some = [{ amount: 250, category: 'FOOD' }, { amount: 15000, category: 'RENT' }, { amount: 50, category: 'FOOD' }];
+check('no expenses', totalFor([], 'ALL'), 0);
+check('all', totalFor(some, 'ALL'), 15300);
+check('only FOOD', totalFor(some, 'FOOD'), 300);
+check('nothing in BILLS', totalFor(some, 'BILLS'), 0);`}
+],
+reactFakes: J`const out = [], check = (n, got, want) => { const f = v => v === undefined ? 'undefined' : JSON.stringify(v), ok = f(got) === f(want); out.push((ok ? 'PASS  ' : 'FAIL  ') + n + (ok ? '' : ': expected ' + f(want) + ', got ' + f(got))); };
+const store = {}, localStorage = { getItem: k => store[k] ?? null, setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } }, isLoggedIn = () => !!localStorage.getItem('token');
+let last = null; const forget = () => { last = null; }, lastCall = () => { if (!last) throw Error('your code never called fetch'); return last; };
+const fetch = async (path, o = {}) => { last = { path, method: o.method || 'GET', body: o.body ?? null, header: k => new Headers(o.headers).get(k) }; return { ok: true, status: 200, json: async () => ({}) }; };
+const Navigate = 'Navigate', createElement = (type, props, ...children) => ({ type, props: { ...props, ...(children.length ? { children } : {}) } });`,
 exercises: [
  {id:'w1-reverse',week:1,title:'Reverse a string',task:'Return the text backwards. Don’t use StringBuilder.reverse().',
   start:J`static String reverse(String s) {

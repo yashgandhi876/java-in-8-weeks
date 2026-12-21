@@ -1,10 +1,10 @@
 # Java in 8 Weeks
 
-A free day-by-day plan from JavaScript to entry-level Java full-stack interviews: Java 21, Spring Boot 4, Angular, SQL and DSA.
+A free day-by-day plan from JavaScript to entry-level Java full-stack interviews: Java 21, Spring Boot 4, Angular or React, SQL and DSA.
 
 **Use it here: https://yashgandhi.app/java-in-8-weeks/**
 
-- 10 labs that run in the browser: HashMap internals, streams, a Product API simulator, JWT, Angular pieces, SQL on a real SQLite database, race conditions, deadlocks and mock interviews
+- 10 labs that run in the browser: HashMap internals, streams, a Product API simulator, JWT, Angular or React pieces, SQL on a real SQLite database, race conditions, deadlocks and mock interviews
 - 20 Java exercises that check themselves (you run them with a JDK)
 - Interview questions with answers for every topic, and one full project
 

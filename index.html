@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-fe="ng">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Java in 8 Weeks: a free full-stack plan with hands-on labs</title>
-<meta name="description" content="A free 8-week plan from JavaScript to Java full-stack interviews: Java 21, Spring Boot, Angular, SQL and DSA, with 10 browser labs and 20 exercises that check themselves.">
+<meta name="description" content="A free 8-week plan from JavaScript to Java full-stack interviews: Java 21, Spring Boot, Angular or React, SQL and DSA, with 10 browser labs and 20 exercises that check themselves.">
 <meta property="og:title" content="Java in 8 Weeks">
-<meta property="og:description" content="A free 8-week plan from JavaScript to Java full-stack interviews: Java 21, Spring Boot, Angular, SQL and DSA, with 10 browser labs and 20 exercises that check themselves.">
+<meta property="og:description" content="A free 8-week plan from JavaScript to Java full-stack interviews: Java 21, Spring Boot, Angular or React, SQL and DSA, with 10 browser labs and 20 exercises that check themselves.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yashgandhi.app/java-in-8-weeks/">
 <meta property="og:image" content="https://yashgandhi.app/java-in-8-weeks/og.png">
@@ -46,7 +46,7 @@ p{margin:0 0 12px}
 ul,ol{margin:0 0 12px;padding-left:22px}
 li{margin:3px 0}
 a{color:var(--accent)}
-code{font-family:var(--f-mono);font-size:.88em;background:var(--accent-soft);padding:1px 5px;border-radius:4px}
+code{overflow-wrap:anywhere;font-family:var(--f-mono);font-size:.88em;background:var(--accent-soft);padding:1px 5px;border-radius:4px}
 .eyebrow{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
 .lede{color:var(--muted);font-size:1.08rem;max-width:62ch;margin-top:12px}
 
@@ -100,6 +100,10 @@ pre .c{color:var(--code-com)}
 .copy{position:absolute;right:8px;top:24px;font-size:.72rem;padding:3px 8px;background:transparent;color:var(--code-com);border-color:#2c3448}
 .copy:hover{color:#fff;border-color:#5a6888}
 
+html[data-fe=ng] .fe-react,html[data-fe=react] .fe-ng{display:none}
+.fepick{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:var(--accent-soft);border-radius:10px;padding:12px 14px;margin:14px 0}
+.fepick p{margin:0;flex:1 1 320px;font-size:.94rem}
+.fepick button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:600}
 .tip{background:var(--tip-bg);border:1px solid var(--tip-line);color:var(--tip-fg);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:.94rem}
 .tip strong{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:2px}
 .tbl{overflow-x:auto;margin:10px 0 14px}
@@ -124,7 +128,7 @@ td code{white-space:nowrap}
 @media (max-width:520px){.wbody{padding-left:12px;padding-right:12px}.days input{width:20px;height:20px}.tools button{min-height:42px}}
 @media print{.weeknav,.tools,.lab,.copy{display:none}}
 </style>
-<link rel="stylesheet" href="java-8-week-labs/labs.css?v=1">
+<link rel="stylesheet" href="java-8-week-labs/labs.css?v=2">
 
 <div class="wrap">
 <header>
@@ -140,14 +144,14 @@ td code{white-space:nowrap}
   <div class="meta">
     <span class="chip">5–6 hrs / day</span>
     <span class="chip">Java 21 · Spring Boot 4</span>
-    <span class="chip">Angular frontend</span>
+    <a class="chip" href="#frontend">Angular or React</a>
     <span class="chip">~80 DSA problems</span>
     <a class="chip" href="#lab-predict">10 browser labs</a>
     <a class="chip" href="#java-w1">20 Java exercises</a>
     <span class="chip">1 full-stack project</span>
   </div>
 
-  <noscript><p class="note">The labs, progress and copy buttons need JavaScript. Everything else can still be read.</p></noscript>
+  <noscript><style>html[data-fe] div.fe-react,html[data-fe] details.fe-react{display:block}.fepick{display:none}</style><p class="note">The labs, progress and copy buttons need JavaScript. Everything else can still be read. In weeks 4–5 the daily steps are for Angular, and the React code comes after the Angular code.</p></noscript>
   <div class="progress">
     <div class="bar" aria-hidden="true"><span id="bar"></span></div>
     <div class="ptext" id="ptext" aria-live="polite">0 / 0 days done</div>
@@ -172,7 +176,7 @@ td code{white-space:nowrap}
         <tr><td>JDK 21 (Temurin from adoptium.net)</td><td>The Java compiler and runtime. Check with <code>java -version</code>.</td></tr>
         <tr><td>IntelliJ IDEA</td><td>The standard Java IDE. The free version is enough. Much better than VS Code for Java.</td></tr>
         <tr><td>MySQL (8.4 or newer) + MySQL Workbench</td><td>Database for the project and SQL practice.</td></tr>
-        <tr><td>Node.js LTS + Angular CLI</td><td><code>npm i -g @angular/cli</code> for the frontend in weeks 4–5.</td></tr>
+        <tr><td>Node.js 24 LTS (24.15 or newer)</td><td>Runs the frontend tools in week 5. If you choose Angular, also run <code>npm i -g @angular/cli</code>. React needs nothing else.</td></tr>
         <tr><td>Postman</td><td>Test REST APIs before the frontend exists.</td></tr>
         <tr><td>Git + GitHub account</td><td>Push code every day. Recruiters look at the green squares.</td></tr>
       </table></div>
@@ -1119,9 +1123,10 @@ curl "http://localhost:8080/api/products/page?page=0&amp;size=5&amp;sort=price,d
 
   <!-- ================= WEEKS 4-5 ================= -->
   <details class="week" id="week4" data-week="4">
-    <summary><span class="wk">Weeks 4–5</span><span class="wtitle"><span role="heading" aria-level="2">The project: Expense Tracker</span><small>Spring Boot + MySQL + JWT backend, Angular frontend, deployed</small></span><span class="wcount" data-count>0/14<span class="chev">›</span></span></summary>
+    <summary><span class="wk">Weeks 4–5</span><span class="wtitle"><span role="heading" aria-level="2">The project: Expense Tracker</span><small>Spring Boot + MySQL + JWT backend, Angular or React frontend, deployed</small></span><span class="wcount" data-count>0/14<span class="chev">›</span></span></summary>
     <div class="wbody">
-      <p class="goal">Goal: one full-stack project you can demo and explain end to end. This is what lets you call yourself a "Java Full Stack Developer (Spring Boot + Angular)", a title many Indian service and product companies hire for.</p>
+      <p class="goal">Goal: one full-stack project you can demo and explain end to end. This is what lets you call yourself a "Java Full Stack Developer (Spring Boot + <span class="fe-ng">Angular</span><span class="fe-react">React</span>)", a title many Indian service and product companies hire for.</p>
+      <div class="fepick" id="frontend" role="group" aria-label="Choose your frontend"><p><b>Choose your frontend.</b> The backend is the same for both. Angular gives you a fixed structure, much like Spring. React is smaller and closer to plain JavaScript. Look at the job ads you want, pick one and learn it well.</p><button type="button" data-pick="ng" aria-pressed="true">Angular</button><button type="button" data-pick="react" aria-pressed="false">React</button></div>
       <h4>Features</h4>
       <ul>
         <li>Register / login with JWT; every user sees only their own data</li>
@@ -1137,21 +1142,39 @@ curl "http://localhost:8080/api/products/page?page=0&amp;size=5&amp;sort=price,d
         <li><label><input type="checkbox" id="w4d3"><span><b>Day 3</b>Add <code>spring-boot-starter-security</code> to <code>pom.xml</code>. Every endpoint is now locked until you add the <code>SecurityConfig</code> below. Then <code>PasswordEncoder</code> (BCrypt), register endpoint.</span></label></li>
         <li><label><input type="checkbox" id="w4d4"><span><b>Day 4</b>JWT: generate token on login, filter that validates it on each request. <a class="tolab" href="#lab-jwt">Practice: Lab 5</a></span></label></li>
         <li><label><input type="checkbox" id="w4d5"><span><b>Day 5</b>Tie expenses to the logged-in user. Summary endpoints (monthly total, per category). <a class="tolab" href="#java-w4">Practice: Exercises</a></span></label></li>
-        <li><label><input type="checkbox" id="w4d6"><span><b>Day 6</b>Global exception handler, CORS for Angular, Swagger (springdoc-openapi).</span></label></li>
+        <li><label><input type="checkbox" id="w4d6"><span><b>Day 6</b>Global exception handler, CORS for the frontend, Swagger (springdoc-openapi).</span></label></li>
         <li><label><input type="checkbox" id="w4d7"><span><b>Day 7</b>Unit tests with JUnit + Mockito for the service layer. Push to GitHub.</span></label></li>
       </ul>
-      <h4>Week 5: Angular frontend + deploy</h4>
+      <h4>Week 5: <span class="fe-ng">Angular</span><span class="fe-react">React</span> frontend + deploy</h4>
       <ul class="days">
-        <li><label><input type="checkbox" id="w5d1"><span><b>Day 1</b>TypeScript in 2 hours (types, interfaces, classes; you know JS, so this is quick). <code>ng new expense-ui</code>, components, templates, data binding.</span></label></li>
-        <li><label><input type="checkbox" id="w5d2"><span><b>Day 2</b>Routing, services, dependency injection in Angular (same idea as Spring!).</span></label></li>
-        <li><label><input type="checkbox" id="w5d3"><span><b>Day 3</b><code>HttpClient</code>, Observables basics, login + register pages with reactive forms.</span></label></li>
-        <li><label><input type="checkbox" id="w5d4"><span><b>Day 4</b>Store JWT, HTTP interceptor adds the token, route guard protects pages. <a class="tolab" href="#lab-ng">Practice: Lab 6</a></span></label></li>
-        <li><label><input type="checkbox" id="w5d5"><span><b>Day 5</b>Expense list, add/edit form, delete, filters, totals. <a class="tolab" href="#lab-ng">Practice: Lab 6</a></span></label></li>
-        <li><label><input type="checkbox" id="w5d6"><span><b>Day 6</b>Styling (Angular Material or Bootstrap), loading and error states.</span></label></li>
+        <li><label><input type="checkbox" id="w5d1"><span><b>Day 1</b><span class="fe-ng">TypeScript in 2 hours (types, interfaces, classes; you know JS, so this is quick). <code>ng new expense-ui</code>, components, templates, data binding.</span><span class="fe-react">TypeScript in 2 hours (types, interfaces; you know JS, so this is quick). Create the app with Vite, then components, JSX, props and <code>useState</code>.</span></span></label></li>
+        <li><label><input type="checkbox" id="w5d2"><span><b>Day 2</b><span class="fe-ng">Routing, services, dependency injection in Angular (same idea as Spring!).</span><span class="fe-react">Routing with React Router. Put every API call in one file, <code>api.ts</code>.</span></span></label></li>
+        <li><label><input type="checkbox" id="w5d3"><span><b>Day 3</b><span class="fe-ng"><code>HttpClient</code>, Observables basics, login + register pages with reactive forms.</span><span class="fe-react"><code>fetch</code> and <code>async</code>/<code>await</code>, login + register pages with controlled inputs, <code>useEffect</code> to load data.</span></span></label></li>
+        <li><label><input type="checkbox" id="w5d4"><span><b>Day 4</b><span class="fe-ng">Store JWT, HTTP interceptor adds the token, route guard protects pages. <a class="tolab" href="#lab-ng">Practice: Lab 6</a></span><span class="fe-react">Store JWT, <code>api.ts</code> adds the token to every request, a route guard protects pages. <a class="tolab" href="#lab-react">Practice: Lab 6</a></span></span></label></li>
+        <li><label><input type="checkbox" id="w5d5"><span><b>Day 5</b><span class="fe-ng">Expense list, add/edit form, delete, filters, totals. <a class="tolab" href="#lab-ng">Practice: Lab 6</a></span><span class="fe-react">Expense list, add/edit form, delete, filters, totals. <a class="tolab" href="#lab-react">Practice: Lab 6</a></span></span></label></li>
+        <li><label><input type="checkbox" id="w5d6"><span><b>Day 6</b>Styling (<span class="fe-ng">Angular Material</span><span class="fe-react">MUI</span> or Bootstrap), loading and error states.</span></label></li>
         <li><label><input type="checkbox" id="w5d7"><span><b>Day 7</b>Deploy: backend on Render/Railway with a cloud MySQL, frontend on Netlify/Vercel. README with screenshots and the live link. Follow the deploy checklist below.</span></label></li>
       </ul>
 
+      <p class="note"><b>Stuck?</b> The finished project is on GitHub, with both frontends: <a href="https://github.com/yashgandhi876/expense-tracker" target="_blank" rel="noopener">expense-tracker</a>. Try each part yourself first.</p>
+
       <h3>Backend code</h3>
+
+      <details class="topic"><summary>Settings</summary>
+        <div class="code"><div class="lbl">Expense Tracker: src/main/resources/application.properties</div><pre>spring.datasource.url=${DB_URL:jdbc:mysql://localhost:3306/expensedb?createDatabaseIfNotExist=true}
+spring.datasource.username=${DB_USER:root}
+spring.datasource.password=${DB_PASSWORD}
+<span class="c"># create and alter tables from your entities (development only)</span>
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.open-in-view=false
+<span class="c"># at least 32 characters</span>
+app.jwt.secret=${JWT_SECRET}
+<span class="c"># who may call this API from a browser: React, Angular, later your live site</span>
+app.frontend-urls=${FRONTEND_URLS:http://localhost:5173,http://localhost:4200}
+<span class="c"># hosting sites choose the port; on your computer it is 8080</span>
+server.port=${PORT:8080}</pre></div>
+        <p><code>${NAME:value}</code> means: use the environment variable <code>NAME</code>, or <code>value</code> if it isn't set. Set <code>DB_PASSWORD</code> and <code>JWT_SECRET</code> (random text, at least 32 characters) in IntelliJ as in Week 3. Without them the app won't start.</p>
+      </details>
 
       <details class="topic"><summary>Entities</summary>
         <div class="code"><div class="lbl">User.java</div><pre>@Entity @Table(name = "users")
@@ -1166,9 +1189,9 @@ public class User {
 @Getter @Setter @NoArgsConstructor
 public class Expense {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY) private Long id;
-    @Column(nullable = false) private BigDecimal amount;   <span class="c">// BigDecimal for money, never double</span>
-    @Enumerated(EnumType.STRING) private Category category;
-    private LocalDate date;
+    @Column(nullable = false, precision = 12, scale = 2) private BigDecimal amount;   <span class="c">// money: never double</span>
+    @Enumerated(EnumType.STRING) @Column(nullable = false) private Category category;
+    @Column(name = "spent_on", nullable = false) private LocalDate date;
     private String note;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
@@ -1199,15 +1222,111 @@ public class Expense {
       <p class="deeper"><span>Go deeper (optional)</span><a href="https://docs.spring.io/spring-data/jpa/reference/repositories/projections.html" target="_blank" rel="noopener">Spring Data JPA: projections</a></p>
       </details>
 
+      <details class="topic"><summary>DTOs, service and controller</summary>
+        <p>This is Week 3's pattern again, so write it yourself first, then compare. On Day 2 there is no login yet: use <code>1L</code> as the user id and add one user to the table by hand. The version below is the finished one, from Day 5.</p>
+        <div class="code"><div class="lbl">ExpenseRequest.java</div><pre>public record ExpenseRequest(
+        @NotNull @Positive(message = "Amount must be positive") @Digits(integer = 10, fraction = 2) BigDecimal amount,
+        @NotNull Category category,
+        @NotNull LocalDate date,
+        @Size(max = 255) String note) {}</pre></div>
+        <div class="code"><div class="lbl">ExpenseResponse.java</div><pre>public record ExpenseResponse(Long id, BigDecimal amount, Category category, LocalDate date, String note) {
+    public static ExpenseResponse from(Expense e) {
+        return new ExpenseResponse(e.getId(), e.getAmount(), e.getCategory(), e.getDate(), e.getNote());
+    }
+}</pre></div>
+        <div class="code"><div class="lbl">ExpenseService.java</div><pre>@Service
+public class ExpenseService {
+    private final ExpenseRepository repo;
+    private final UserRepository userRepo;
+    public ExpenseService(ExpenseRepository repo, UserRepository userRepo) { this.repo = repo; this.userRepo = userRepo; }
+
+    public List&lt;ExpenseResponse&gt; list(Long userId, YearMonth month) {
+        return repo.findByUserIdAndDateBetweenOrderByDateDesc(userId, month.atDay(1), month.atEndOfMonth())
+                .stream().map(ExpenseResponse::from).toList();
+    }
+
+    public List&lt;CategoryTotal&gt; summary(Long userId, YearMonth month) {
+        return repo.totalsByCategory(userId, month.atDay(1), month.atEndOfMonth());
+    }
+
+    public ExpenseResponse getById(Long id, Long userId) { return ExpenseResponse.from(find(id, userId)); }
+
+    public ExpenseResponse create(Long userId, ExpenseRequest req) {
+        Expense e = new Expense();
+        e.setUser(userRepo.getReferenceById(userId));      <span class="c">// sets the foreign key without loading the user</span>
+        return save(e, req);
+    }
+
+    public ExpenseResponse update(Long id, Long userId, ExpenseRequest req) { return save(find(id, userId), req); }
+
+    public void delete(Long id, Long userId) { repo.delete(find(id, userId)); }
+
+    private ExpenseResponse save(Expense e, ExpenseRequest req) {
+        e.setAmount(req.amount()); e.setCategory(req.category()); e.setDate(req.date()); e.setNote(req.note());
+        return ExpenseResponse.from(repo.save(e));
+    }
+
+    private Expense find(Long id, Long userId) {           <span class="c">// someone else's expense looks like a missing one</span>
+        return repo.findByIdAndUserId(id, userId)
+                .orElseThrow(() -&gt; new ResourceNotFoundException("Expense " + id + " not found"));
+    }
+}</pre></div>
+        <div class="code"><div class="lbl">ExpenseController.java</div><pre>@RestController
+@RequestMapping("/api/expenses")
+public class ExpenseController {
+    private final ExpenseService service;
+    private final UserRepository userRepo;
+    public ExpenseController(ExpenseService service, UserRepository userRepo) { this.service = service; this.userRepo = userRepo; }
+
+    <span class="c">// GET /api/expenses?year=2026&amp;month=11</span>
+    @GetMapping
+    public List&lt;ExpenseResponse&gt; list(@AuthenticationPrincipal UserDetails me, @RequestParam int year, @RequestParam int month) {
+        return service.list(idOf(me), YearMonth.of(year, month));
+    }
+
+    @GetMapping("/summary")
+    public List&lt;CategoryTotal&gt; summary(@AuthenticationPrincipal UserDetails me, @RequestParam int year, @RequestParam int month) {
+        return service.summary(idOf(me), YearMonth.of(year, month));
+    }
+
+    @GetMapping("/{id}")
+    public ExpenseResponse one(@AuthenticationPrincipal UserDetails me, @PathVariable Long id) {
+        return service.getById(id, idOf(me));
+    }
+
+    @PostMapping @ResponseStatus(HttpStatus.CREATED)
+    public ExpenseResponse create(@AuthenticationPrincipal UserDetails me, @Valid @RequestBody ExpenseRequest req) {
+        return service.create(idOf(me), req);
+    }
+
+    @PutMapping("/{id}")
+    public ExpenseResponse update(@AuthenticationPrincipal UserDetails me, @PathVariable Long id,
+                                  @Valid @RequestBody ExpenseRequest req) {
+        return service.update(id, idOf(me), req);
+    }
+
+    @DeleteMapping("/{id}") @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@AuthenticationPrincipal UserDetails me, @PathVariable Long id) {
+        service.delete(id, idOf(me));
+    }
+
+    <span class="c">// me.getUsername() is the email from the token. Never take a user id from the client.</span>
+    private Long idOf(UserDetails me) {
+        return userRepo.findByEmail(me.getUsername()).orElseThrow().getId();
+    }
+}</pre></div>
+        <p>Try <code>GET /api/expenses?year=2026&amp;month=11</code> and <code>GET /api/expenses/summary?year=2026&amp;month=11</code>.</p>
+      </details>
+
       <details class="topic"><summary>JWT service</summary>
-        <p>Add <code>io.jsonwebtoken:jjwt-api</code>, <code>jjwt-impl</code> and <code>jjwt-jackson</code> (0.12.x) to <code>pom.xml</code>. Then add <code>app.jwt.secret=${JWT_SECRET}</code> to <code>application.properties</code> and set the environment variable <code>JWT_SECRET</code> to a random text of at least 32 characters. Without it the app won't start.</p>
+        <p>Add <code>io.jsonwebtoken:jjwt-api</code>, <code>jjwt-impl</code> and <code>jjwt-jackson</code> (0.12.x) to <code>pom.xml</code>. The first one is for your code; the other two are only needed while the app runs. The secret comes from <code>app.jwt.secret</code> in your settings.</p>
         <div class="code"><div class="lbl">JwtService.java</div><pre>@Service
 public class JwtService {
-    <span class="c">// at least 32 characters; keep it in an environment variable in production</span>
+    <span class="c">// at least 32 characters; it comes from the JWT_SECRET environment variable</span>
     @Value("${app.jwt.secret}") private String secret;
     private static final long EXPIRY_MS = 24 * 60 * 60 * 1000;   <span class="c">// 1 day</span>
 
-    private SecretKey key() { return Keys.hmacShaKeyFor(secret.getBytes()); }
+    private SecretKey key() { return Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8)); }
 
     public String generate(String email) {
         return Jwts.builder()
@@ -1261,7 +1380,7 @@ public class SecurityConfig {
             .cors(Customizer.withDefaults())
             .sessionManagement(s -&gt; s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(a -&gt; a
-                .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()   <span class="c">// show real 404/400 errors, not an empty 403</span>
+                .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()   <span class="c">// show real 404/400 errors, not an empty 401</span>
                 .requestMatchers("/api/auth/**", "/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
                 .anyRequest().authenticated())
             .exceptionHandling(e -&gt; e.authenticationEntryPoint(
@@ -1281,9 +1400,9 @@ public class SecurityConfig {
     }
 
     @Bean
-    CorsConfigurationSource corsConfigurationSource() {
+    CorsConfigurationSource corsConfigurationSource(@Value("${app.frontend-urls}") List&lt;String&gt; frontendUrls) {
         var config = new CorsConfiguration();
-        config.setAllowedOrigins(List.of("http://localhost:4200"));   <span class="c">// add the deployed frontend URL later</span>
+        config.setAllowedOrigins(frontendUrls);     <span class="c">// React 5173, Angular 4200, then your live URL</span>
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
         var source = new UrlBasedCorsConfigurationSource();
@@ -1295,21 +1414,26 @@ public class SecurityConfig {
       </details>
 
       <details class="topic"><summary>Auth controller</summary>
-        <div class="code"><div class="lbl">AuthController.java</div><pre>record RegisterRequest(@NotBlank String name, @NotBlank @Email String email,
-                       @NotBlank @Size(min = 8, max = 72) String password) {}
-record LoginRequest(@NotBlank @Email String email, @NotBlank String password) {}
-record AuthResponse(String token, String name) {}
+        <div class="code"><div class="lbl">RegisterRequest.java, LoginRequest.java, AuthResponse.java</div><pre>public record RegisterRequest(@NotBlank @Size(max = 255) String name, @NotBlank @Email @Size(max = 255) String email,
+                              @NotBlank @Size(min = 8, max = 72) String password) {}
 
-@RestController
+public record LoginRequest(@NotBlank @Email String email, @NotBlank String password) {}
+
+public record AuthResponse(String token, String name) {}</pre></div>
+        <div class="code"><div class="lbl">AuthController.java</div><pre>@RestController
 @RequestMapping("/api/auth")
 public class AuthController {
     private final UserRepository repo;
     private final PasswordEncoder encoder;
     private final JwtService jwt;
-    <span class="c">// constructor omitted</span>
+    public AuthController(UserRepository repo, PasswordEncoder encoder, JwtService jwt) {
+        this.repo = repo; this.encoder = encoder; this.jwt = jwt;
+    }
 
     @PostMapping("/register")
     public ResponseEntity&lt;AuthResponse&gt; register(@Valid @RequestBody RegisterRequest r) {
+        if (r.password().getBytes(StandardCharsets.UTF_8).length &gt; 72)      <span class="c">// BCrypt's limit is in bytes</span>
+            throw new IllegalArgumentException("Password is too long");
         if (repo.existsByEmail(r.email())) throw new IllegalStateException("Email already registered");
         User u = new User();
         u.setName(r.name()); u.setEmail(r.email()); u.setPassword(encoder.encode(r.password()));
@@ -1325,27 +1449,54 @@ public class AuthController {
         return new AuthResponse(jwt.generate(u.getEmail()), u.getName());
     }
 }</pre></div>
-        <div class="code"><div class="lbl">Add to GlobalExceptionHandler.java</div><pre>@ExceptionHandler(BadCredentialsException.class)          <span class="c">// wrong email or password</span>
-public ResponseEntity&lt;Map&lt;String, String&gt;&gt; badLogin(BadCredentialsException ex) {
-    return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", ex.getMessage()));
-}
+        <div class="code"><div class="lbl">GlobalExceptionHandler.java</div><pre>@RestControllerAdvice
+public class GlobalExceptionHandler {
 
-@ExceptionHandler(IllegalStateException.class)            <span class="c">// email already registered</span>
-public ResponseEntity&lt;Map&lt;String, String&gt;&gt; conflict(IllegalStateException ex) {
-    return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("error", ex.getMessage()));
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity&lt;Map&lt;String, String&gt;&gt; notFound(ResourceNotFoundException ex) {
+        return error(HttpStatus.NOT_FOUND, ex.getMessage());
+    }
+
+    @ExceptionHandler(BadCredentialsException.class)          <span class="c">// wrong email or password</span>
+    public ResponseEntity&lt;Map&lt;String, String&gt;&gt; badLogin(BadCredentialsException ex) {
+        return error(HttpStatus.UNAUTHORIZED, ex.getMessage());
+    }
+
+    @ExceptionHandler(IllegalStateException.class)            <span class="c">// email already registered</span>
+    public ResponseEntity&lt;Map&lt;String, String&gt;&gt; conflict(IllegalStateException ex) {
+        return error(HttpStatus.CONFLICT, ex.getMessage());
+    }
+
+    @ExceptionHandler(DataIntegrityViolationException.class)  <span class="c">// two sign-ups with one email at the same moment</span>
+    public ResponseEntity&lt;Map&lt;String, String&gt;&gt; duplicate(DataIntegrityViolationException ex) {
+        return error(HttpStatus.CONFLICT, "That already exists");
+    }
+
+    @ExceptionHandler(IllegalArgumentException.class)         <span class="c">// password too long</span>
+    public ResponseEntity&lt;Map&lt;String, String&gt;&gt; badValue(IllegalArgumentException ex) {
+        return error(HttpStatus.BAD_REQUEST, ex.getMessage());
+    }
+
+    @ExceptionHandler(DateTimeException.class)                <span class="c">// month=13</span>
+    public ResponseEntity&lt;Map&lt;String, String&gt;&gt; badDate(DateTimeException ex) {
+        return error(HttpStatus.BAD_REQUEST, "That month doesn't exist");
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity&lt;Map&lt;String, String&gt;&gt; invalid(MethodArgumentNotValidException ex) {
+        Map&lt;String, String&gt; errors = new HashMap&lt;&gt;();
+        ex.getBindingResult().getFieldErrors()
+          .forEach(f -&gt; errors.put(f.getField(), f.getDefaultMessage()));
+        return ResponseEntity.badRequest().body(errors);      <span class="c">// {"amount":"Amount must be positive"}</span>
+    }
+
+    private ResponseEntity&lt;Map&lt;String, String&gt;&gt; error(HttpStatus status, String message) {
+        return ResponseEntity.status(status).body(Map.of("error", message));
+    }
 }</pre></div>
         <div class="code"><div class="lbl">UserRepository.java</div><pre>public interface UserRepository extends JpaRepository&lt;User, Long&gt; {
     Optional&lt;User&gt; findByEmail(String email);
     boolean existsByEmail(String email);
-}</pre></div>
-        <div class="code"><div class="lbl">ExpenseController.java: find the logged-in user</div><pre><span class="c">// me.getUsername() is the email from the token. Never take a user id from the client.</span>
-@GetMapping
-public List&lt;ExpenseResponse&gt; list(@AuthenticationPrincipal UserDetails me,
-                                  @RequestParam int year, @RequestParam int month) {
-    Long userId = userRepo.findByEmail(me.getUsername()).orElseThrow().getId();
-    LocalDate from = LocalDate.of(year, month, 1);
-    LocalDate to = from.withDayOfMonth(from.lengthOfMonth());
-    return service.list(userId, from, to);      <span class="c">// you write this one: call the repository, map to ExpenseResponse</span>
 }</pre></div>
       <p class="deeper"><span>Go deeper (optional)</span><a href="https://docs.spring.io/spring-security/reference/features/authentication/password-storage.html" target="_blank" rel="noopener">Spring Security: password storage (BCrypt)</a></p>
       </details>
@@ -1354,6 +1505,7 @@ public List&lt;ExpenseResponse&gt; list(@AuthenticationPrincipal UserDetails me,
         <div class="code"><div class="lbl">ExpenseServiceTest.java</div><pre>@ExtendWith(MockitoExtension.class)
 class ExpenseServiceTest {
     @Mock ExpenseRepository repo;
+    @Mock UserRepository userRepo;
     @InjectMocks ExpenseService service;
 
     @Test
@@ -1368,7 +1520,9 @@ class ExpenseServiceTest {
       <p class="deeper"><span>Go deeper (optional)</span><a href="https://docs.junit.org/current/user-guide/" target="_blank" rel="noopener">JUnit user guide</a> · <a href="https://site.mockito.org/" target="_blank" rel="noopener">Mockito site</a> · <a href="https://springdoc.org/" target="_blank" rel="noopener">springdoc (Swagger) docs</a></p>
       </details>
 
-      <h3>Angular frontend code</h3>
+      <h3><span class="fe-ng">Angular</span><span class="fe-react">React</span> frontend code</h3>
+      <div class="fepick" role="group" aria-label="Choose which frontend code to show"><p><b>Showing one frontend at a time.</b> You can switch whenever you like. Your ticks stay.</p><button type="button" data-pick="ng" aria-pressed="true">Angular</button><button type="button" data-pick="react" aria-pressed="false">React</button></div>
+      <div class="fe-ng">
       <div class="tip"><strong>Coming from JS</strong>Angular uses TypeScript (JS + types), components (class + HTML template), and services injected into components, which works like Spring's dependency injection. You'll recognise the pattern from week 3.</div>
 
       <details class="topic"><summary>Setup and structure</summary>
@@ -1486,7 +1640,8 @@ export class LoginComponent {
     const { email, password } = this.form.getRawValue();
     this.auth.login(email, password).subscribe({
       next: () =&gt; this.router.navigate(['/expenses']),
-      error: () =&gt; this.error.set('Invalid email or password'),
+      error: err =&gt; this.error.set(err.status === 401
+        ? 'Invalid email or password' : 'Could not reach the server. Is the backend running?'),
     });
   }
 }</pre></div>
@@ -1510,16 +1665,19 @@ export class LoginComponent {
 })
 export class ExpensesComponent implements OnInit {
   private api = inject(ExpenseService);
+  private auth = inject(AuthService);
+  private router = inject(Router);
   private fb = inject(FormBuilder);
 
   expenses = signal&lt;Expense[]&gt;([]);
+  error = signal('');
   total = computed(() =&gt; this.expenses().reduce((sum, e) =&gt; sum + e.amount, 0));
   categories: Category[] = ['FOOD', 'TRAVEL', 'RENT', 'SHOPPING', 'BILLS', 'OTHER'];
   year = new Date().getFullYear();
   month = new Date().getMonth() + 1;
 
   form = this.fb.nonNullable.group({
-    amount: [0, [Validators.required, Validators.min(1)]],
+    amount: [0, [Validators.required, Validators.min(0.01)]],
     category: ['FOOD' as Category, Validators.required],
     date: [new Date().toLocaleDateString('en-CA'), Validators.required],
     note: [''],
@@ -1528,23 +1686,36 @@ export class ExpensesComponent implements OnInit {
   ngOnInit() { this.load(); }
 
   load() {
-    this.api.list(this.year, this.month).subscribe(data =&gt; this.expenses.set(data));
+    this.api.list(this.year, this.month).subscribe({
+      next: data =&gt; this.expenses.set(data),
+      error: err =&gt; this.fail(err),
+    });
   }
 
   add() {
     if (this.form.invalid) return;
-    this.api.create(this.form.getRawValue()).subscribe(() =&gt; {
-      this.form.reset();
-      this.load();
+    this.api.create(this.form.getRawValue()).subscribe({
+      next: () =&gt; { this.form.reset(); this.error.set(''); this.load(); },
+      error: err =&gt; this.fail(err),
     });
   }
 
   remove(id: number) {
-    this.api.delete(id).subscribe(() =&gt;
-      this.expenses.update(list =&gt; list.filter(e =&gt; e.id !== id)));
+    this.api.delete(id).subscribe({
+      next: () =&gt; this.expenses.update(list =&gt; list.filter(e =&gt; e.id !== id)),
+      error: err =&gt; this.fail(err),
+    });
   }
+
+  private fail(err: HttpErrorResponse) {
+    this.error.set(err.status === 0 ? 'Could not reach the server. Is the backend running?'
+      : err.error?.error ?? 'Please check the form and try again');
+  }
+
+  logout() { this.auth.logout(); this.router.navigate(['/login']); }
 }</pre></div>
         <div class="code"><div class="lbl">pages/expenses/expenses.component.html</div><pre>&lt;h2&gt;This month: {{ total() | currency:'INR' }}&lt;/h2&gt;
+&lt;button (click)="logout()"&gt;Log out&lt;/button&gt;
 
 &lt;form [formGroup]="form" (ngSubmit)="add()"&gt;
   &lt;input type="number" formControlName="amount" placeholder="Amount"&gt;
@@ -1555,6 +1726,8 @@ export class ExpensesComponent implements OnInit {
   &lt;input formControlName="note" placeholder="Note"&gt;
   &lt;button [disabled]="form.invalid"&gt;Add&lt;/button&gt;
 &lt;/form&gt;
+
+@if (error()) { &lt;p class="error"&gt;{{ error() }}&lt;/p&gt; }
 
 &lt;table&gt;
   @for (e of expenses(); track e.id) {
@@ -1571,12 +1744,233 @@ export class ExpensesComponent implements OnInit {
 &lt;/table&gt;</pre></div>
       <p class="deeper"><span>Go deeper (optional)</span><a href="https://angular.dev/guide/signals" target="_blank" rel="noopener">Angular: signals</a> · <a href="https://angular.dev/guide/templates/control-flow" target="_blank" rel="noopener">Angular: control flow (@if, @for)</a></p>
       </details>
+      </div>
+      <div class="fe-react">
+      <div class="tip"><strong>Coming from JS</strong>A React component is a function that returns what to show. When its state changes, React runs the function again and updates the page. HTML inside JavaScript is called JSX.</div>
+
+      <details class="topic"><summary>Setup and structure</summary>
+        <div class="code"><div class="lbl">Terminal</div><pre>npm create vite@latest expense-ui -- --template react-ts
+cd expense-ui
+npm install react-router
+npm run dev          <span class="c"># opens on http://localhost:5173</span></pre></div>
+        <p>If Vite asks whether to install and start now, choose No and carry on with the commands above. Delete <code>src/App.css</code> and the example code in <code>src/App.tsx</code>. Keep <code>main.tsx</code>: it starts the app.</p>
+        <p>Create <code>Login.tsx</code>, <code>Register.tsx</code> and <code>Expenses.tsx</code> in <code>src/pages/</code>. For now each one only needs a line like the one below, so the routes have something to show.</p>
+        <div class="code"><div class="lbl">src/pages/Login.tsx, for now</div><pre>export default function Login() { return &lt;h2&gt;Log in&lt;/h2&gt;; }</pre></div>
+        <div class="code"><div class="lbl">src/models.ts</div><pre>export type Category = 'FOOD' | 'TRAVEL' | 'RENT' | 'SHOPPING' | 'BILLS' | 'OTHER';
+
+export interface Expense {
+  id?: number;
+  amount: number;
+  category: Category;
+  date: string;      <span class="c">// "2026-11-24"</span>
+  note?: string;
+}
+
+export interface AuthResponse { token: string; name: string; }</pre></div>
+      <p class="deeper"><span>Go deeper (optional)</span><a href="https://www.typescriptlang.org/docs/handbook/intro.html" target="_blank" rel="noopener">TypeScript handbook</a> · <a href="https://react.dev/learn" target="_blank" rel="noopener">React: quick start</a> · <a href="https://vite.dev/guide/" target="_blank" rel="noopener">Vite: getting started</a></p>
+      </details>
+
+      <details class="topic"><summary>One file for every API call</summary>
+        <div class="code"><div class="lbl">src/api.ts</div><pre>import type { AuthResponse, Expense } from './models';
+
+const API = import.meta.env.VITE_API_URL ?? 'http://localhost:8080';
+
+export const isLoggedIn = () =&gt; !!localStorage.getItem('token');
+export const logout = () =&gt; localStorage.removeItem('token');
+
+<span class="c">// Every call goes through here: it adds the token, and sends the user</span>
+<span class="c">// back to login when the token has expired</span>
+async function request&lt;T&gt;(path: string, method = 'GET', body?: unknown): Promise&lt;T&gt; {
+  const token = localStorage.getItem('token');
+  const headers: Record&lt;string, string&gt; = { 'Content-Type': 'application/json' };
+  if (token) headers.Authorization = `Bearer ${token}`;
+
+  const res = await fetch(API + path, { method, headers, body: body ? JSON.stringify(body) : undefined })
+    .catch(() =&gt; { throw new Error('Could not reach the server. Is the backend running?'); });
+  if (res.status === 401 &amp;&amp; !path.startsWith('/api/auth/')) {
+    logout();
+    window.location.assign('/login');
+  }
+  if (!res.ok) {                                   <span class="c">// fetch does not throw on 400 or 500, so check</span>
+    const problem = await res.json().catch(() =&gt; ({}));
+    throw new Error(problem.error ?? 'Please check the form and try again');
+  }
+  return res.status === 204 ? (undefined as T) : res.json();
+}
+
+async function saveToken(call: Promise&lt;AuthResponse&gt;) {
+  localStorage.setItem('token', (await call).token);
+}
+
+export const login = (email: string, password: string) =&gt;
+  saveToken(request('/api/auth/login', 'POST', { email, password }));
+export const register = (name: string, email: string, password: string) =&gt;
+  saveToken(request('/api/auth/register', 'POST', { name, email, password }));
+
+export const listExpenses = (year: number, month: number) =&gt;
+  request&lt;Expense[]&gt;(`/api/expenses?year=${year}&amp;month=${month}`);
+export const createExpense = (e: Expense) =&gt; request&lt;Expense&gt;('/api/expenses', 'POST', e);
+export const updateExpense = (id: number, e: Expense) =&gt; request&lt;Expense&gt;(`/api/expenses/${id}`, 'PUT', e);
+export const deleteExpense = (id: number) =&gt; request&lt;void&gt;(`/api/expenses/${id}`, 'DELETE');</pre></div>
+        <p><code>localStorage</code> is simple and common in projects like this, but any script on the page can read it. In an interview, say that an <code>httpOnly</code> cookie is safer.</p>
+      <p class="deeper"><span>Go deeper (optional)</span><a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch" target="_blank" rel="noopener">MDN: using fetch</a></p>
+      </details>
+
+      <details class="topic"><summary>Routes and the route guard</summary>
+        <div class="code"><div class="lbl">src/App.tsx</div><pre>import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router';
+import { isLoggedIn } from './api';
+import Expenses from './pages/Expenses';
+import Login from './pages/Login';
+import Register from './pages/Register';
+
+<span class="c">// Shows the page inside it only to logged-in users</span>
+function RequireAuth() {
+  return isLoggedIn() ? &lt;Outlet /&gt; : &lt;Navigate to="/login" replace /&gt;;
+}
+
+export default function App() {
+  return (
+    &lt;BrowserRouter&gt;
+      &lt;Routes&gt;
+        &lt;Route path="/login" element={&lt;Login /&gt;} /&gt;
+        &lt;Route path="/register" element={&lt;Register /&gt;} /&gt;
+        &lt;Route element={&lt;RequireAuth /&gt;}&gt;
+          &lt;Route path="/expenses" element={&lt;Expenses /&gt;} /&gt;
+        &lt;/Route&gt;
+        &lt;Route path="*" element={&lt;Navigate to="/expenses" replace /&gt;} /&gt;
+      &lt;/Routes&gt;
+    &lt;/BrowserRouter&gt;
+  );
+}</pre></div>
+      <p class="deeper"><span>Go deeper (optional)</span><a href="https://reactrouter.com/" target="_blank" rel="noopener">React Router docs</a></p>
+      </details>
+
+      <details class="topic"><summary>Login page with controlled inputs</summary>
+        <div class="code"><div class="lbl">src/pages/Login.tsx</div><pre>import { useState, type SubmitEvent } from 'react';
+import { Link, useNavigate } from 'react-router';
+import { login } from '../api';
+
+export default function Login() {
+  const navigate = useNavigate();
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+
+  async function submit(e: SubmitEvent) {
+    e.preventDefault();                 <span class="c">// stop the browser from reloading the page</span>
+    try {
+      await login(email, password);
+      navigate('/expenses');
+    } catch (err) {
+      setError((err as Error).message);
+    }
+  }
+
+  return (
+    &lt;form onSubmit={submit}&gt;
+      &lt;h2&gt;Log in&lt;/h2&gt;
+      &lt;input type="email" aria-label="Email" placeholder="Email" required
+             value={email} onChange={e =&gt; setEmail(e.target.value)} /&gt;
+      &lt;input type="password" aria-label="Password" placeholder="Password" required
+             value={password} onChange={e =&gt; setPassword(e.target.value)} /&gt;
+      {error &amp;&amp; &lt;p className="error" role="alert"&gt;{error}&lt;/p&gt;}
+      &lt;button&gt;Log in&lt;/button&gt;
+      &lt;Link to="/register"&gt;Create an account&lt;/Link&gt;
+    &lt;/form&gt;
+  );
+}</pre></div>
+        <p>“Controlled” means React state holds the value: <code>value</code> shows it and <code>onChange</code> updates it. Your turn: write <code>Register.tsx</code> the same way, with a name field and <code>minLength={8}</code> on the password.</p>
+      <p class="deeper"><span>Go deeper (optional)</span><a href="https://react.dev/learn/reacting-to-input-with-state" target="_blank" rel="noopener">React: reacting to input</a></p>
+      </details>
+
+      <details class="topic"><summary>Expenses page: list, add, delete, total</summary>
+        <div class="code"><div class="lbl">src/pages/Expenses.tsx</div><pre>import { useEffect, useState, type SubmitEvent } from 'react';
+import { useNavigate } from 'react-router';
+import { createExpense, deleteExpense, listExpenses, logout } from '../api';
+import type { Category, Expense } from '../models';
+
+const CATEGORIES: Category[] = ['FOOD', 'TRAVEL', 'RENT', 'SHOPPING', 'BILLS', 'OTHER'];
+const rupees = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' });
+const today = () =&gt; new Date().toLocaleDateString('en-CA');          <span class="c">// like 2026-11-24</span>
+const emptyForm = () =&gt; ({ amount: '', category: 'FOOD' as Category, date: today(), note: '' });
+
+export default function Expenses() {
+  const navigate = useNavigate();
+  const [expenses, setExpenses] = useState&lt;Expense[]&gt;([]);
+  const [form, setForm] = useState(emptyForm);
+  const [error, setError] = useState('');
+  const [version, setVersion] = useState(0);
+  const total = expenses.reduce((sum, e) =&gt; sum + e.amount, 0);      <span class="c">// worked out again on every render</span>
+
+  useEffect(() =&gt; {
+    const [year, month] = today().split('-').map(Number);
+    listExpenses(year, month).then(setExpenses).catch(err =&gt; setError(err.message));
+  }, [version]);                       <span class="c">// runs when the page opens, and again after each add</span>
+
+  async function add(e: SubmitEvent) {
+    e.preventDefault();
+    try {
+      await createExpense({ ...form, amount: Number(form.amount) });
+      setForm(emptyForm());
+      setError('');
+      setVersion(v =&gt; v + 1);          <span class="c">// load the list again</span>
+    } catch (err) { setError((err as Error).message); }
+  }
+
+  async function remove(id: number) {
+    try {
+      await deleteExpense(id);
+      setExpenses(list =&gt; list.filter(e =&gt; e.id !== id));            <span class="c">// a new array, never list.splice()</span>
+    } catch (err) { setError((err as Error).message); }
+  }
+
+  return (
+    &lt;&gt;
+      &lt;h2&gt;This month: {rupees.format(total)}&lt;/h2&gt;
+      &lt;button onClick={() =&gt; { logout(); navigate('/login'); }}&gt;Log out&lt;/button&gt;
+
+      &lt;form onSubmit={add}&gt;
+        &lt;input type="number" aria-label="Amount" placeholder="Amount" min="0.01" step="0.01" required
+               value={form.amount} onChange={e =&gt; setForm({ ...form, amount: e.target.value })} /&gt;
+        &lt;select aria-label="Category" value={form.category}
+                onChange={e =&gt; setForm({ ...form, category: e.target.value as Category })}&gt;
+          {CATEGORIES.map(c =&gt; &lt;option key={c}&gt;{c}&lt;/option&gt;)}
+        &lt;/select&gt;
+        &lt;input type="date" aria-label="Date" required
+               value={form.date} onChange={e =&gt; setForm({ ...form, date: e.target.value })} /&gt;
+        &lt;input aria-label="Note" placeholder="Note"
+               value={form.note} onChange={e =&gt; setForm({ ...form, note: e.target.value })} /&gt;
+        &lt;button&gt;Add&lt;/button&gt;
+      &lt;/form&gt;
+      {error &amp;&amp; &lt;p className="error" role="alert"&gt;{error}&lt;/p&gt;}
+
+      &lt;table&gt;
+        &lt;tbody&gt;
+          {expenses.map(e =&gt; (
+            &lt;tr key={e.id}&gt;
+              &lt;td&gt;{e.date}&lt;/td&gt;
+              &lt;td&gt;{e.category}&lt;/td&gt;
+              &lt;td&gt;{e.note}&lt;/td&gt;
+              &lt;td&gt;{rupees.format(e.amount)}&lt;/td&gt;
+              &lt;td&gt;&lt;button onClick={() =&gt; remove(e.id!)}&gt;Delete&lt;/button&gt;&lt;/td&gt;
+            &lt;/tr&gt;
+          ))}
+          {expenses.length === 0 &amp;&amp; &lt;tr&gt;&lt;td colSpan={5}&gt;No expenses this month yet.&lt;/td&gt;&lt;/tr&gt;}
+        &lt;/tbody&gt;
+      &lt;/table&gt;
+    &lt;/&gt;
+  );
+}</pre></div>
+        <p>Your turn: add editing with <code>updateExpense</code>, a month picker, and a category filter.</p>
+      <p class="deeper"><span>Go deeper (optional)</span><a href="https://react.dev/learn/updating-arrays-in-state" target="_blank" rel="noopener">React: updating arrays in state</a> · <a href="https://react.dev/reference/react/useEffect" target="_blank" rel="noopener">React: useEffect</a></p>
+      </details>
+      </div>
 
       <details class="topic"><summary>README checklist (recruiters read this)</summary>
         <ul>
           <li>One line on what it does + live demo link + screenshots (login, list, summary)</li>
-          <li>Tech stack: Java 21, Spring Boot 4, Spring Security, JWT, JPA/Hibernate, MySQL, JUnit/Mockito, Angular, TypeScript</li>
-          <li>Architecture diagram: Angular → REST API → Service → Repository → MySQL</li>
+          <li>Tech stack: Java 21, Spring Boot 4, Spring Security, JWT, JPA/Hibernate, MySQL, JUnit/Mockito, <span class="fe-ng">Angular</span><span class="fe-react">React</span>, TypeScript</li>
+          <li>Architecture diagram: <span class="fe-ng">Angular</span><span class="fe-react">React</span> → REST API → Service → Repository → MySQL</li>
           <li>API table (method, URL, description) and a link to Swagger</li>
           <li>How to run locally in 4 commands</li>
         </ul>
@@ -1586,9 +1980,9 @@ export class ExpensesComponent implements OnInit {
       <details class="topic"><summary>Deploy checklist</summary>
         <ol>
           <li><b>Docker:</b> put this <code>Dockerfile</code> in the backend folder. Render has no Java option, so it needs one.</li>
-          <li><b>Secrets:</b> set the database URL, username, password and <code>JWT_SECRET</code> as environment variables on the host.</li>
-          <li><b>API address:</b> run <code>ng generate environments</code>, then replace <code>http://localhost:8080</code> in both services with <code>environment.apiUrl</code>.</li>
-          <li><b>CORS:</b> add the live frontend URL to <code>setAllowedOrigins</code>.</li>
+          <li><b>Settings:</b> on the backend host, set the environment variables <code>DB_URL</code> (it starts with <code>jdbc:mysql://</code>), <code>DB_USER</code>, <code>DB_PASSWORD</code> and <code>JWT_SECRET</code>.</li>
+          <li><b>API address:</b> <span class="fe-ng">run <code>ng generate environments</code>, then replace <code>http://localhost:8080</code> in both services with <code>environment.apiUrl</code>.</span><span class="fe-react">on the frontend host, set <code>VITE_API_URL</code> to your live backend address, then deploy again. Vite reads it while building.</span></li>
+          <li><b>CORS:</b> on the backend host, set <code>FRONTEND_URLS</code> to your live frontend address, with no slash at the end.</li>
           <li><b>Page refresh:</b> on Netlify or Vercel, send every path to <code>/index.html</code>. Otherwise refreshing <code>/expenses</code> gives a 404.</li>
         </ol>
         <div class="code"><div class="lbl">Dockerfile</div><pre>FROM eclipse-temurin:21-jdk AS build
@@ -1603,15 +1997,18 @@ ENTRYPOINT ["java", "-jar", "/app.jar"]</pre></div>
 
       <h3>Practice in the browser</h3>
       <div class="lab" id="lab-jwt" data-lab="jwt" data-week="4"></div>
-      <div class="lab" id="lab-ng" data-lab="ng" data-week="4"></div>
+      <div class="lab fe-ng" id="lab-ng" data-lab="ng" data-week="4"></div>
+      <div class="lab fe-react" id="lab-react" data-lab="react" data-week="4"></div>
       <div class="lab" id="java-w4" data-lab="code" data-week="4"></div>
       <h3>Interview questions about the project</h3>
-      <details class="qa"><summary>Walk me through what happens when a user logs in.</summary><div>Angular posts email/password to <code>/api/auth/login</code>. The backend finds the user, compares the password with the BCrypt hash, and returns a signed JWT. Angular stores it, and the interceptor sends it as <code>Authorization: Bearer ...</code> on every request. The JWT filter validates the signature and expiry, loads the user, and sets the SecurityContext, so the controller knows who is calling.</div></details>
+      <details class="qa"><summary>Walk me through what happens when a user logs in.</summary><div><span class="fe-ng">Angular</span><span class="fe-react">React</span> posts email/password to <code>/api/auth/login</code>. The backend finds the user, compares the password with the BCrypt hash, and returns a signed JWT. <span class="fe-ng">Angular stores it, and the interceptor sends it</span><span class="fe-react">React stores it, and the API file sends it</span> as <code>Authorization: Bearer ...</code> on every request. The JWT filter validates the signature and expiry, loads the user, and sets the SecurityContext, so the controller knows who is calling.</div></details>
       <details class="qa"><summary>What's inside a JWT? Is it encrypted?</summary><div>Three Base64 parts: header (algorithm), payload (claims like subject and expiry), signature. It's signed, not encrypted: anyone can read the payload, but nobody can change it without the secret key. So never put passwords in it.</div></details>
       <details class="qa"><summary>Why BigDecimal for amount instead of double?</summary><div><code>double</code> can't store most decimals exactly (0.1 + 0.2 = 0.30000000000000004). Money must be exact, so use BigDecimal.</div></details>
       <details class="qa"><summary>How do you stop user A from seeing user B's expenses?</summary><div>Every query filters by the logged-in user's id taken from the token (e.g. <code>findByIdAndUserId</code>), never from an id the client sends.</div></details>
-      <details class="qa"><summary>What is CORS and why did you need it?</summary><div>Browsers block JS from calling a different origin (port 4200 → 8080) unless the server allows it. The CORS config tells the browser that requests from the Angular origin are allowed.</div></details>
-      <details class="qa"><summary>Angular: what are components, services, observables?</summary><div>A component is a class + template for one piece of UI. A service holds shared logic (API calls) and is injected into components. An Observable is a stream of values over time; HttpClient returns one, and nothing happens until you <code>subscribe</code>.</div></details>
+      <details class="qa"><summary>What is CORS and why did you need it?</summary><div>Browsers block JS from calling a different origin (port <span class="fe-ng">4200</span><span class="fe-react">5173</span> → 8080) unless the server allows it. The CORS config tells the browser that requests from the <span class="fe-ng">Angular</span><span class="fe-react">React</span> origin are allowed.</div></details>
+      <details class="qa fe-ng"><summary>Angular: what are components, services, observables?</summary><div>A component is a class + template for one piece of UI. A service holds shared logic (API calls) and is injected into components. An Observable is a stream of values over time; HttpClient returns one, and nothing happens until you <code>subscribe</code>.</div></details>
+      <details class="qa fe-react"><summary>React: what are components, props and state?</summary><div>A component is a function that returns UI. Props are inputs from the parent and are read-only. State is data the component remembers; calling its setter makes React render again. Never change state directly: pass a new array or object to the setter.</div></details>
+      <details class="qa fe-react"><summary>React: when do you use useEffect?</summary><div>To sync with something outside React, such as loading data from an API when the page opens. The dependency array says when it runs again: an empty array means only after the first render. In development, React's StrictMode runs it twice on purpose, so you will see two requests. Don't use it for values you can work out while rendering, like a total.</div></details>
 
       <h3>DSA these two weeks (keep 1–2 a day, 16 problems)</h3>
       <ol class="dsa" start="30">
@@ -1989,7 +2386,7 @@ new Thread(() -&gt; { try { p.print(true);  } catch (InterruptedException ignore
       <details class="qa"><summary>Why is main public static void?</summary><div>public so the JVM can call it from outside; static so it runs without creating an object; void because it returns nothing to the JVM.</div></details>
       <details class="qa"><summary>Shallow vs deep copy?</summary><div>Shallow copy copies the fields, so nested objects are shared. Deep copy also copies the nested objects, so the two are fully independent.</div></details>
       <details class="qa"><summary>What is the diamond operator and type erasure?</summary><div><code>new ArrayList&lt;&gt;()</code> infers the type. Generics exist only at compile time; at runtime <code>List&lt;String&gt;</code> and <code>List&lt;Integer&gt;</code> are both just <code>List</code> (type erasure).</div></details>
-      <details class="qa"><summary>Tell me about yourself (fresher version).</summary><div>Background in one line, then "I work with Java, Spring Boot and Angular. I built an Expense Tracker with JWT auth, a REST API and MySQL, deployed live. I've solved 80+ DSA problems in Java. I'm looking for a backend or full-stack Java role." Under 90 seconds.</div></details>
+      <details class="qa"><summary>Tell me about yourself (fresher version).</summary><div>Background in one line, then "I work with Java, Spring Boot and <span class="fe-ng">Angular</span><span class="fe-react">React</span>. I built an Expense Tracker with JWT auth, a REST API and MySQL, deployed live. I've solved 80+ DSA problems in Java. I'm looking for a backend or full-stack Java role." Under 90 seconds.</div></details>
 
       <h3>Resume template (1 page)</h3>
       <div class="code"><div class="lbl">Resume outline</div><pre>NAME
@@ -1998,14 +2395,14 @@ Java Full Stack Developer | email | phone | LinkedIn | GitHub | Pune
 SKILLS
 Java 21, OOP, Collections, Streams, Multithreading basics
 Spring Boot, Spring Security, JWT, Spring Data JPA, Hibernate, REST APIs
-Angular, TypeScript, JavaScript, HTML, CSS
+<span class="fe-ng">Angular</span><span class="fe-react">React</span>, TypeScript, JavaScript, HTML, CSS
 MySQL, SQL | JUnit, Mockito | Git, Maven, Postman, Swagger
 
 PROJECT
-Expense Tracker (Spring Boot, Angular, MySQL) | Live link | GitHub link
-- Built a REST API with 12 endpoints using Spring Boot 4 and JPA, secured with JWT and BCrypt.
+Expense Tracker (Spring Boot, <span class="fe-ng">Angular</span><span class="fe-react">React</span>, MySQL) | Live link | GitHub link
+- Built a REST API with 8 endpoints using Spring Boot 4 and JPA, secured with JWT and BCrypt.
 - Designed per-user data isolation and monthly/category summaries with JPQL aggregation queries.
-- Built an Angular frontend with reactive forms, an HTTP interceptor and route guards.
+<span class="fe-ng">- Built an Angular frontend with reactive forms, an HTTP interceptor and route guards.</span><span class="fe-react">- Built a React frontend with controlled forms, a shared API module and protected routes.</span>
 - Wrote service-layer unit tests with JUnit and Mockito; documented the API with Swagger.
 
 PROBLEM SOLVING
@@ -2089,7 +2486,7 @@ public int[] twoSum(int[] nums, int target) {
     <tr><td>Core Java + Spring Boot videos</td><td>Telusko (YouTube), Amigoscode (YouTube)</td></tr>
     <tr><td>DSA explanations</td><td>NeetCode (YouTube, neetcode.io), takeUforward / Striver</td></tr>
     <tr><td>Spring official guides</td><td>spring.io/guides ("Building a RESTful Web Service", "Accessing data with JPA")</td></tr>
-    <tr><td>Angular</td><td>angular.dev tutorial (official, interactive)</td></tr>
+    <tr><td>Angular or React</td><td>angular.dev tutorial or react.dev/learn (official, interactive)</td></tr>
     <tr><td>SQL practice</td><td>LeetCode "SQL 50" study plan</td></tr>
     <tr><td>Java docs</td><td>dev.java (official learning site)</td></tr>
   </table></div>
@@ -2097,7 +2494,7 @@ public int[] twoSum(int[] nums, int target) {
 <footer>
   <p class="sub" style="margin-top:32px"><b>Java in 8 Weeks</b> by <a href="https://yashgandhi.app/">Yash Gandhi</a> · <a href="https://yashgandhi.app/kafka-field-guide/">Kafka Field Guide</a> · <a href="https://yashgandhi.app/#work">More apps</a> · <a href="https://github.com/yashgandhi876/java-in-8-weeks/issues">Report a mistake</a></p>
   <p class="sub" style="margin-top:24px">Your ticks, lab progress and code are saved in this browser only. “Clear my progress” clears ticks and labs but keeps the code you wrote. If you switch devices, they won't follow you.</p>
-  <p class="sub">Last updated December 2026 for Java 21, Spring Boot 4 and Angular 22. The Java exercises are tested on a real JDK; the project code was checked against the official docs. SQL lab: <a href="https://sql.js.org" target="_blank" rel="noopener">sql.js</a> (MIT licence).</p>
+  <p class="sub">Last updated December 2026 for Java 21, Spring Boot 4, Angular 22 and React 19. The Java exercises are tested on a real JDK; the Spring Boot, Angular and React project was built and run. SQL lab: <a href="https://sql.js.org" target="_blank" rel="noopener">sql.js</a> (MIT licence).</p>
 </footer>
 </div>
 
@@ -2169,5 +2566,15 @@ public int[] twoSum(int[] nums, int target) {
   });
 })();
 </script>
-<script src="java-8-week-labs/data.js?v=1"></script>
-<script src="java-8-week-labs/labs.js?v=1"></script>
+<script>
+/* Angular or React: show one, remember it, and follow links into the other */
+(() => {
+  const root = document.documentElement, pick = (v, keep) => { root.dataset.fe = v; document.querySelectorAll('[data-pick]').forEach(b => b.setAttribute('aria-pressed', b.dataset.pick === v)); if (keep) try { localStorage.setItem('java8wk-frontend', v); } catch (e) {} dispatchEvent(new Event('java8wk:frontend')); };
+  let v; try { v = localStorage.getItem('java8wk-frontend'); } catch (e) {} pick(v === 'react' ? 'react' : 'ng');
+  document.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => { const y = b.getBoundingClientRect().top; pick(b.dataset.pick, true); scrollBy({ top: b.getBoundingClientRect().top - y, behavior: 'instant' }); }));
+  const follow = () => { let t; try { t = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {} const f = t?.closest('.fe-ng,.fe-react'); if (f) pick(f.classList.contains('fe-react') ? 'react' : 'ng'); };
+  addEventListener('hashchange', follow); follow();
+})();
+</script>
+<script src="java-8-week-labs/data.js?v=3"></script>
+<script src="java-8-week-labs/labs.js?v=3"></script>
