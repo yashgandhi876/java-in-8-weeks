@@ -104,6 +104,8 @@ html[data-fe=ng] .fe-react,html[data-fe=react] .fe-ng{display:none}
 .fepick{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:var(--accent-soft);border-radius:10px;padding:12px 14px;margin:14px 0}
 .fepick p{margin:0;flex:1 1 320px;font-size:.94rem}
 .fepick button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:600}
+.plain{background:var(--accent-soft);border-radius:10px;padding:12px 16px;margin:10px 0 14px}
+.plain strong:first-child{display:block;font-size:.86rem;color:var(--accent);margin-bottom:2px}.plain code{background:none;padding:0}
 .tip{background:var(--tip-bg);border:1px solid var(--tip-line);color:var(--tip-fg);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:.94rem}
 .tip strong{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:2px}
 .tbl{overflow-x:auto;margin:10px 0 14px}
@@ -231,6 +233,7 @@ details.topic>summary,details.qa>summary{padding-block:10px}
       <h3>Concepts with code</h3>
 
       <details class="topic"><summary>Types: Java is strict, JS is not</summary>
+        <div class="plain"><strong>In plain words</strong>In JavaScript a variable can hold anything. In Java you say once what the box may hold, and the compiler refuses everything else. It feels slower at first, but many mistakes show up before the program even runs.</div>
         <div class="code"><div class="lbl">Java</div><pre>int age = 25;              <span class="c">// primitive, 32-bit whole number</span>
 long views = 9_000_000_000L; <span class="c">// bigger whole number</span>
 double price = 99.5;       <span class="c">// decimal</span>
@@ -250,10 +253,41 @@ int z = (int) 3.99;        <span class="c">// 3   (casting cuts the decimal)</sp
           <tr><td><code>double</code></td><td><code>Double</code></td><td>Java converts automatically (autoboxing / unboxing)</td></tr>
           <tr><td><code>boolean</code></td><td><code>Boolean</code></td><td>Wrappers can be <code>null</code>, primitives cannot</td></tr>
         </table></div>
+        <p>A <b>primitive</b> is the bare value. A <b>wrapper</b> is the same value packed in an object, because collections can only hold objects. Why is <code>7 / 2</code> equal to 3? Two whole numbers give a whole number, and the rest is thrown away. Make one of them a decimal to get 3.5.</p>
       <p class="deeper"><span>Go deeper (optional)</span><a href="https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html" target="_blank" rel="noopener">Oracle tutorial: primitive data types</a> · <a href="https://docs.oracle.com/javase/tutorial/java/data/autoboxing.html" target="_blank" rel="noopener">Oracle tutorial: autoboxing</a></p>
       </details>
 
+      <details class="topic"><summary>if, switch and loops</summary>
+        <div class="plain"><strong>In plain words</strong>These work almost the same as in JavaScript. Two things differ. A condition must be a real <code>boolean</code>, so <code>if (name)</code> doesn't compile. And the modern <code>switch</code> can give back a value.</div>
+        <div class="code"><div class="lbl">Java</div><pre>int marks = 72;
+if (marks &gt;= 75) System.out.println("Distinction");
+else if (marks &gt;= 40) System.out.println("Pass");      <span class="c">// this one runs</span>
+else System.out.println("Fail");
+
+String result = marks &gt;= 40 ? "Pass" : "Fail";         <span class="c">// short form, same as JS</span>
+
+int day = 6;
+String type = switch (day) {                           <span class="c">// gives back a value, needs no break</span>
+    case 6, 7 -&gt; "Weekend";
+    default -&gt; "Weekday";
+};
+
+for (int i = 1; i &lt;= 3; i++) System.out.print(i + " ");   <span class="c">// 1 2 3</span>
+int left = 3;
+while (left &gt; 0) left--;                               <span class="c">// checks first, may run zero times</span>
+do { left++; } while (left &lt; 3);                       <span class="c">// runs first, then checks</span>
+
+for (int i = 1; i &lt;= 10; i++) {
+    if (i % 2 == 0) continue;                          <span class="c">// skip this round</span>
+    if (i &gt; 7) break;                                  <span class="c">// leave the loop</span>
+    System.out.print(i + " ");                         <span class="c">// 1 3 5 7</span>
+}</pre></div>
+        <p><b>Which loop?</b> Use <code>for</code> when you know how many rounds, <code>while</code> when you wait for something to change, and <code>do…while</code> when it must run at least once.</p>
+      </details>
+
       <details class="topic"><summary>Strings, == vs equals, StringBuilder</summary>
+        <div class="plain"><strong>In plain words</strong><code>==</code> asks “is this the very same object?”. <code>.equals()</code> asks “does it say the same thing?”. Two copies of a book say the same thing, but they are still two books.</div>
+        <p>Then why is <code>a == b</code> true below? Java keeps one copy of each text you write in quotes, in the <b>String pool</b>, and lets <code>a</code> and <code>b</code> share it. <code>new String(...)</code> asks for a separate copy, so <code>a == c</code> is false.</p>
         <div class="code"><div class="lbl">Java</div><pre>String a = "hello";
 String b = "hello";
 String c = new String("hello");
@@ -281,6 +315,7 @@ new StringBuilder("abc").reverse().toString(); <span class="c">// "cba"</span></
       </details>
 
       <details class="topic"><summary>Arrays and methods</summary>
+        <div class="plain"><strong>In plain words</strong>An array is an egg box. You choose the number of places when you make it, and that number never changes. When you need a list that grows, use the <code>ArrayList</code> from Week 2.</div>
         <div class="code"><div class="lbl">Java</div><pre>int[] nums = {5, 2, 9, 1};
 int[] empty = new int[10];     <span class="c">// fixed size, filled with 0</span>
 int len = nums.length;         <span class="c">// 4 (property here, no brackets!)</span>
@@ -304,6 +339,7 @@ static int max(int[] arr) {
       </details>
 
       <details class="topic"><summary>Classes, encapsulation, static</summary>
+        <div class="plain"><strong>In plain words</strong>A class is an empty form, and an object is one filled-in form. <code>private</code> means other code can't write on your form directly. It has to ask through a method, and the method can say no, for example to a negative deposit. <code>static</code> belongs to the form itself, so all accounts share one <code>count</code>.</div>
         <div class="code"><div class="lbl">BankAccount.java</div><pre>public class BankAccount {
     private static int count = 0;      <span class="c">// shared by ALL accounts</span>
 
@@ -334,7 +370,26 @@ System.out.println(BankAccount.getCount()); <span class="c">// called on the cla
       <p class="deeper"><span>Go deeper (optional)</span><a href="https://docs.oracle.com/javase/tutorial/java/javaOO/index.html" target="_blank" rel="noopener">Oracle tutorial: classes and objects</a> · <a href="https://docs.oracle.com/javase/tutorial/java/javaOO/classvars.html" target="_blank" rel="noopener">Oracle tutorial: static members</a></p>
       </details>
 
+      <details class="topic"><summary>Access modifiers, final and packages</summary>
+        <div class="plain"><strong>In plain words</strong>A package is a folder for classes. Access modifiers decide who may use something: only this class, this folder, child classes too, or everybody. Start with <code>private</code> and open up only what others need.</div>
+        <div class="tbl"><table>
+          <tr><th>Modifier</th><th>Same class</th><th>Same package</th><th>Child class in another package</th><th>Everybody</th></tr>
+          <tr><td><code>private</code></td><td>yes</td><td>no</td><td>no</td><td>no</td></tr>
+          <tr><td>(nothing written)</td><td>yes</td><td>yes</td><td>no</td><td>no</td></tr>
+          <tr><td><code>protected</code></td><td>yes</td><td>yes</td><td>yes</td><td>no</td></tr>
+          <tr><td><code>public</code></td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr>
+        </table></div>
+        <div class="code"><div class="lbl">Java</div><pre>final int max = 10;
+<span class="c">// max = 11;                    compile error: a final variable is set once</span>
+
+final List&lt;String&gt; names = new ArrayList&lt;&gt;();
+names.add("Rhea");              <span class="c">// fine! the variable is fixed, the list inside it is not</span>
+<span class="c">// names = new ArrayList&lt;&gt;();   compile error</span></pre></div>
+        <p>That last part is a common trick question. <code>final</code> stops you from pointing the variable at another object. It doesn't freeze the object. For a list nobody can change, use <code>List.of(...)</code>.</p>
+      </details>
+
       <details class="topic"><summary>Inheritance, overriding, overloading, polymorphism</summary>
+        <div class="plain"><strong>In plain words</strong>“A manager is an employee, with something extra.” The child gets everything the parent has and may replace a method. When you call <code>e.salary()</code>, Java looks at the real object (<code>new Manager</code>), not at the type of the variable (<code>Employee e</code>).</div>
         <div class="code"><div class="lbl">Java</div><pre>class Employee {
     protected String name;
     protected double baseSalary;
@@ -373,6 +428,7 @@ System.out.println(e.salary());                  <span class="c">// 60000.0 -> r
       </details>
 
       <details class="topic"><summary>Abstract class vs interface</summary>
+        <div class="plain"><strong>In plain words</strong>An interface is a promise: “I can pay”. An abstract class is a half-built thing: some parts are ready and the child must finish the rest. Ask yourself “is it a kind of…?” (abstract class) or “can it do…?” (interface).</div>
         <div class="code"><div class="lbl">Java</div><pre>interface Payment {                  <span class="c">// a contract</span>
     void pay(double amount);         <span class="c">// abstract by default</span>
     default void receipt() {         <span class="c">// Java 8+: default method with body</span>
@@ -407,6 +463,8 @@ class Circle extends Shape {
       </details>
 
       <details class="topic"><summary>Exceptions</summary>
+        <div class="plain"><strong>In plain words</strong>An exception is Java saying “I can't go on”. It leaves the method, then the method that called it, and so on, until a <code>catch</code> deals with it. If nobody does, the thread stops. In a small program, that ends the program.</div>
+        <p>A <b>checked</b> exception is a problem you should expect, such as a missing file, so the compiler makes you plan for it. An <b>unchecked</b> one usually means there is a bug to fix.</p>
         <div class="code"><div class="lbl">Java</div><pre><span class="c">// Custom checked exception (extends Exception -> caller MUST handle it)</span>
 class InsufficientFundsException extends Exception {
     InsufficientFundsException(String msg) { super(msg); }
@@ -547,7 +605,34 @@ factorial(-1);   <span class="c">// throws NegativeNumberException</span></pre><
 
       <h3>Concepts with code</h3>
 
+      <details class="topic"><summary>Generics: what the &lt;…&gt; means</summary>
+        <div class="plain"><strong>In plain words</strong>Generics are labels on boxes. <code>List&lt;String&gt;</code> says “only text in here”. The compiler then stops you from putting a number in, and you know what you get when you take something out.</div>
+        <div class="code"><div class="lbl">Java</div><pre>List&lt;String&gt; names = new ArrayList&lt;&gt;();
+names.add("Rhea");
+<span class="c">// names.add(42);              compile error, instead of a crash later</span>
+String first = names.get(0);   <span class="c">// no cast needed</span>
+
+<span class="c">// Your own generic class: T is a blank, filled in when you use it</span>
+class Box&lt;T&gt; {
+    private final T item;
+    Box(T item) { this.item = item; }
+    T get() { return item; }
+}
+Box&lt;Integer&gt; price = new Box&lt;&gt;(60);
+int p = price.get();
+
+<span class="c">// A generic method. "extends Comparable" means: only types that can be compared</span>
+static &lt;T extends Comparable&lt;T&gt;&gt; T larger(T a, T b) {
+    return a.compareTo(b) &gt;= 0 ? a : b;
+}
+larger(3, 9);            <span class="c">// 9</span>
+larger("tea", "cup");    <span class="c">// "tea" (later in the alphabet)</span></pre></div>
+        <p>You will see single letters as names: <code>T</code> for type, <code>E</code> for element, <code>K</code> and <code>V</code> for key and value.</p>
+      </details>
+
       <details class="topic"><summary>Which collection when?</summary>
+        <div class="plain"><strong>In plain words</strong>Ask three questions. Do I look things up by a key? Take a <code>Map</code>. Must each thing be in there only once? Take a <code>Set</code>. Otherwise take a <code>List</code>. Then think about order: names with <code>Hash</code> keep no order, <code>Linked</code> keeps the order you added things, and <code>Tree</code> keeps them sorted.</div>
+        <p><b>O(1)</b> means the time stays about the same however much is in there. <b>O(n)</b> means it grows with the size: twice the items, twice the time.</p>
         <div class="tbl"><table>
           <tr><th>Need</th><th>Use</th><th>JS equivalent</th></tr>
           <tr><td>Ordered list, index access</td><td><code>ArrayList</code></td><td>Array</td></tr>
@@ -592,6 +677,7 @@ PriorityQueue&lt;Integer&gt; maxHeap = new PriorityQueue&lt;&gt;(Collections.rev
       </details>
 
       <details class="topic"><summary>ArrayList vs LinkedList</summary>
+        <div class="plain"><strong>In plain words</strong>An <code>ArrayList</code> is a row of numbered seats. Walking to seat 50 is instant, but squeezing somebody in at seat 3 moves everybody after it. A <code>LinkedList</code> is a treasure hunt: each item only knows its neighbours, so to reach number 50 you follow the trail.</div>
         <div class="tbl"><table>
           <tr><th></th><th>ArrayList</th><th>LinkedList</th></tr>
           <tr><td>Inside</td><td>Resizable array (grows by 1.5x)</td><td>Doubly linked nodes</td></tr>
@@ -604,6 +690,9 @@ PriorityQueue&lt;Integer&gt; maxHeap = new PriorityQueue&lt;&gt;(Collections.rev
       </details>
 
       <details class="topic"><summary>How HashMap works internally (must know)</summary>
+        <div class="plain"><strong>In plain words</strong>Picture a wall with 16 pigeonholes. The key's hash code tells you which hole to use. To find a key later, you work out the hole again and look only there, not in all 16.</div>
+        <p>A real example, with 16 buckets. <code>"Amit"</code> goes to bucket 8. <code>"Rhea"</code> goes to bucket 4. <code>"Neha"</code> also goes to bucket 4, so that is a <b>collision</b>: both sit in bucket 4 in a small list. When you ask for <code>"Neha"</code>, Java goes to bucket 4 and compares the names there with <code>equals()</code> until it finds hers.</p>
+        <p>The same thing in the exact terms interviewers want to hear:</p>
         <ol>
           <li>HashMap is an array of "buckets" (default size 16).</li>
           <li><code>put(key, value)</code> calls <code>key.hashCode()</code>, mixes the bits, and computes the bucket index as <code>hash &amp; (n - 1)</code>.</li>
@@ -617,6 +706,7 @@ PriorityQueue&lt;Integer&gt; maxHeap = new PriorityQueue&lt;&gt;(Collections.rev
       </details>
 
       <details class="topic"><summary>equals() and hashCode() contract</summary>
+        <div class="plain"><strong>In plain words</strong><code>hashCode()</code> says which pigeonhole to look in. <code>equals()</code> says which thing in that hole is the right one. If two equal employees give different hash codes, Java looks in the wrong hole and never even gets to <code>equals()</code>.</div>
         <div class="code"><div class="lbl">Java</div><pre>class Employee {
     int id; String name;
     Employee(int id, String name) { this.id = id; this.name = name; }
@@ -641,6 +731,8 @@ System.out.println(set.size());   <span class="c">// 1. Without overriding both 
       </details>
 
       <details class="topic"><summary>Comparable vs Comparator</summary>
+        <div class="plain"><strong>In plain words</strong>Comparable: the students know by themselves how to line up. Comparator: a teacher stands outside and says “today by name” or “today by marks”.</div>
+        <p><code>compareTo</code> answers with a number. Negative: I come first. Zero: we are equal. Positive: I come after the other one.</p>
         <div class="code"><div class="lbl">Java</div><pre>class Student implements Comparable&lt;Student&gt; {
     String name; int marks;
     Student(String n, int m) { name = n; marks = m; }
@@ -662,6 +754,7 @@ list.sort(Comparator.comparingInt((Student s) -&gt; s.marks).reversed()); <span 
       </details>
 
       <details class="topic"><summary>Lambdas and functional interfaces</summary>
+        <div class="plain"><strong>In plain words</strong>A lambda is a small method without a name that you can hand to somebody, like an arrow function in JavaScript. Java must know its shape, so it has to fit an interface with exactly one method. The ready-made ones below cover most needs, so you rarely write your own.</div>
         <div class="code"><div class="lbl">JS vs Java</div><pre><span class="c">// JS:   const add = (a, b) =&gt; a + b;
 // Java: a lambda must fit a "functional interface" (an interface with ONE abstract method)</span>
 
@@ -684,6 +777,8 @@ Discount festive = p -&gt; p * 0.8;</pre></div>
       </details>
 
       <details class="topic"><summary>Streams (your JS array methods, Java style)</summary>
+        <div class="plain"><strong>In plain words</strong>A stream is a conveyor belt. Items go past, <code>filter</code> takes some off, <code>map</code> changes them, and at the end <code>toList()</code> or <code>sum()</code> collects the result. The belt doesn't move until there is an end step, and you can use each belt only once.</div>
+        <p><code>groupingBy</code> sorts items into labelled boxes. The first argument says which label an item gets. The second says what to do with the items in each box: keep the names, count them, or take the average.</p>
         <div class="code"><div class="lbl">Java</div><pre>import java.util.stream.*;
 
 List&lt;Integer&gt; nums = List.of(5, 12, 8, 3, 20, 12);
@@ -728,6 +823,7 @@ Map&lt;Character, Long&gt; freq = "banana".chars()
       </details>
 
       <details class="topic"><summary>Optional and modern Java (10–21)</summary>
+        <div class="plain"><strong>In plain words</strong>An <code>Optional</code> is a box that may be empty. It tells the caller “there may be no answer, so decide what to do then”. That is much harder to forget than a <code>null</code>.</div>
         <div class="code"><div class="lbl">Java</div><pre><span class="c">// Optional: a box that may be empty, instead of returning null</span>
 Optional&lt;String&gt; email = findEmail(userId);
 String e = email.orElse("not-set@example.com");
@@ -856,6 +952,7 @@ Set&lt;Integer&gt; dups = List.of(1, 2, 3, 2, 4, 1).stream()
       <h3>Concepts with code</h3>
 
       <details class="topic"><summary>Project setup (start.spring.io)</summary>
+        <div class="plain"><strong>In plain words</strong>A <b>starter</b> is a bundle of libraries that work together. You pick “Spring Web” and get a web server, JSON and routing in versions that fit. Maven reads the list in <code>pom.xml</code> and downloads everything, like <code>npm install</code> does with <code>package.json</code>.</div>
         <ul>
           <li>Project: Maven · Language: Java · Spring Boot: the version already selected (4.x; don't pick SNAPSHOT) · Java: 21</li>
           <li>Dependencies: <b>Spring Web</b>, <b>Spring Data JPA</b>, <b>MySQL Driver</b>, <b>Validation</b>, <b>Lombok</b> (optional, saves getters/setters)</li>
@@ -886,6 +983,7 @@ server.port=${PORT:8080}</pre></div>
       </details>
 
       <details class="topic"><summary>IoC and dependency injection, explained simply</summary>
+        <div class="plain"><strong>In plain words</strong>A cook doesn't buy a stove every morning. The restaurant sets up the kitchen, and the cook uses what is there. Spring is the restaurant, your class is the cook, and the constructor lists what the cook needs. In a test you can hand the cook a toy stove instead.</div>
         <p>Without Spring you create objects yourself: <code>new ProductService(new ProductRepository())</code>. With Spring, you mark classes with annotations and Spring creates them (these objects are called <b>beans</b>), keeps them in its <b>IoC container</b>, and passes them wherever they're needed. You stop calling <code>new</code>; control is "inverted".</p>
         <div class="code"><div class="lbl">Java</div><pre>@Service
 public class ProductService {
@@ -910,7 +1008,30 @@ public class ProductService {
       <p class="deeper"><span>Go deeper (optional)</span><a href="https://docs.spring.io/spring-framework/reference/core/beans.html" target="_blank" rel="noopener">Spring reference: the IoC container</a></p>
       </details>
 
+      <details class="topic"><summary>HTTP and REST in five minutes</summary>
+        <div class="plain"><strong>In plain words</strong>HTTP is letters going back and forth. The browser or app sends a <b>request</b>: what to do (the method), with which thing (the URL) and maybe some data (the body). The server sends a <b>response</b>: how it went (the status code) and maybe some data. A <b>REST API</b> is a tidy way to choose those URLs and methods.</div>
+        <div class="code"><div class="lbl">One request and its answer</div><pre>POST /api/products HTTP/1.1          <span class="c">// do what, to which thing</span>
+Content-Type: application/json       <span class="c">// headers: notes about the letter</span>
+
+{"name":"Keyboard","price":1499,"stock":20}
+
+HTTP/1.1 201 Created                 <span class="c">// how it went</span>
+Content-Type: application/json
+
+{"id":1,"name":"Keyboard","price":1499.0,"stock":20}</pre></div>
+        <div class="tbl"><table>
+          <tr><th>Method</th><th>Means</th><th>Safe to repeat?</th></tr>
+          <tr><td>GET</td><td>show me</td><td>yes, it changes nothing</td></tr>
+          <tr><td>POST</td><td>make a new one</td><td>no, you get two</td></tr>
+          <tr><td>PUT</td><td>replace this one</td><td>yes, same result</td></tr>
+          <tr><td>PATCH</td><td>change part of this one</td><td>depends on the change</td></tr>
+          <tr><td>DELETE</td><td>remove this one</td><td>yes, it stays gone</td></tr>
+        </table></div>
+        <p>The URL names a thing, not an action: <code>DELETE /api/products/5</code>, not <code>/api/deleteProduct?id=5</code>. In the status code the first digit tells the story: 2 it worked, 4 the caller made a mistake, 5 the server made a mistake.</p>
+      </details>
+
       <details class="topic"><summary>Entity, Repository, DTO</summary>
+        <div class="plain"><strong>In plain words</strong>An <b>entity</b> is a class that stands for one table, and each object is one row. The <b>repository</b> is where you ask for rows; Spring writes the SQL. A <b>DTO</b> (data transfer object) is the form the client fills in. Keep it apart from the entity, or a client could send fields you never meant to open, such as <code>id</code>.</div>
         <div class="code"><div class="lbl">entity/Product.java</div><pre>@Entity
 @Table(name = "products")
 public class Product {
@@ -948,6 +1069,8 @@ public record ProductRequest(
       </details>
 
       <details class="topic"><summary>Service and Controller (full CRUD)</summary>
+        <div class="plain"><strong>In plain words</strong>Each layer has one job. The <b>controller</b> is the receptionist: it takes the request and hands back the answer. The <b>service</b> makes the decisions. The <b>repository</b> fetches and saves.</div>
+        <p>Follow one call, <code>GET /api/products/5</code>. The controller reads the 5 from the URL and asks the service. The service asks the repository for row 5. If it is there, it travels back and becomes JSON. If not, the service throws <code>ResourceNotFoundException</code>, and the next section turns that into a 404.</p>
         <div class="code"><div class="lbl">service/ProductService.java</div><pre>@Service
 public class ProductService {
     private final ProductRepository repo;
@@ -1018,6 +1141,7 @@ public class ProductController {
       </details>
 
       <details class="topic"><summary>Global exception handling</summary>
+        <div class="plain"><strong>In plain words</strong>Without this class, every controller method would need its own <code>try/catch</code>. With it, any method can simply throw, and this one help desk turns each problem into a clear answer.</div>
         <div class="code"><div class="lbl">exception/ResourceNotFoundException.java</div><pre>public class ResourceNotFoundException extends RuntimeException {
     public ResourceNotFoundException(String msg) { super(msg); }
 }</pre></div>
@@ -1042,6 +1166,7 @@ public class GlobalExceptionHandler {
       </details>
 
       <details class="topic"><summary>Relationships and pagination</summary>
+        <div class="plain"><strong>In plain words</strong>In the database a relationship is only one extra column: each product row stores a <code>category_id</code>. <code>@ManyToOne</code> goes on the side that has that column. <code>mappedBy</code> on the other side says “look at the <code>category</code> field over there”.</div>
         <div class="code"><div class="lbl">Java</div><pre>@Entity
 public class Category {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY) private Long id;
@@ -1066,7 +1191,7 @@ public Page&lt;Product&gt; page(Pageable pageable) {
 public Page&lt;Product&gt; getPage(Pageable pageable) {
     return repo.findAll(pageable);
 }</pre></div>
-        <p><b>Lazy</b> loads related data only when you touch it; <b>eager</b> loads it immediately. <code>@ManyToOne</code> is eager by default, <code>@OneToMany</code> lazy. Know the <b>N+1 problem</b>: loading 100 categories then 1 query each for products = 101 queries. Fix with <code>JOIN FETCH</code> or <code>@EntityGraph</code>.</p>
+        <p><b>Lazy</b> loads related data only when you touch it; <b>eager</b> loads it immediately. <code>@ManyToOne</code> is eager by default, <code>@OneToMany</code> lazy. Know the <b>N+1 problem</b>. It is like driving to the shop once for every item on your list: you load 100 categories with one query, then run one more query for the products of each, which makes 101. Take the whole list in one trip with <code>JOIN FETCH</code> or <code>@EntityGraph</code>.</p>
       <p class="deeper"><span>Go deeper (optional)</span><a href="https://vladmihalcea.com/n-plus-1-query-problem/" target="_blank" rel="noopener">Vlad Mihalcea: the N+1 query problem</a> · <a href="https://docs.spring.io/spring-data/jpa/reference/" target="_blank" rel="noopener">Spring Data JPA reference</a></p>
       </details>
 
@@ -1213,6 +1338,7 @@ public class Expense {
       </details>
 
       <details class="topic"><summary>Repository with summary queries</summary>
+        <div class="plain"><strong>In plain words</strong>The first two methods need no SQL, because Spring reads their names: find by user id, with the date between two days, newest first. The third adds up the amounts per category, so the database does the maths and sends back only a few rows.</div>
         <div class="code"><div class="lbl">ExpenseRepository.java</div><pre>public interface ExpenseRepository extends JpaRepository&lt;Expense, Long&gt; {
     List&lt;Expense&gt; findByUserIdAndDateBetweenOrderByDateDesc(Long userId, LocalDate from, LocalDate to);
     Optional&lt;Expense&gt; findByIdAndUserId(Long id, Long userId);   <span class="c">// stops users reading others' data</span>
@@ -1329,6 +1455,7 @@ public class ExpenseController {
       </details>
 
       <details class="topic"><summary>JWT service</summary>
+        <div class="plain"><strong>In plain words</strong>At login the server writes a small note, “this is rhea@example.com, valid until tomorrow”, and signs it with a secret. <code>generate</code> writes the note. <code>extractEmail</code> checks the signature and the date, then reads the name. For the full story with live demos, see the <a href="https://yashgandhi.app/jwt-field-guide/">JWT Field Guide</a>.</div>
         <p>Add <code>io.jsonwebtoken:jjwt-api</code>, <code>jjwt-impl</code> and <code>jjwt-jackson</code> (0.12.x) to <code>pom.xml</code>. The first one is for your code; the other two are only needed while the app runs. The secret comes from <code>app.jwt.secret</code> in your settings.</p>
         <div class="code"><div class="lbl">JwtService.java</div><pre>@Service
 public class JwtService {
@@ -1357,6 +1484,7 @@ public class JwtService {
       </details>
 
       <details class="topic"><summary>JWT filter and security config</summary>
+        <div class="plain"><strong>In plain words</strong>The filter stands at the door, before every controller. It asks: is there a token, and is it real? If so, it writes down who this is (in the <code>SecurityContext</code>), so the controller can ask later. If there is no token, the request simply goes on without a name, and <code>SecurityConfig</code> decides which addresses need one.</div>
         <div class="code"><div class="lbl">JwtAuthFilter.java</div><pre>@Component
 public class JwtAuthFilter extends OncePerRequestFilter {
     private final JwtService jwt;
@@ -1424,6 +1552,7 @@ public class SecurityConfig {
       </details>
 
       <details class="topic"><summary>Auth controller</summary>
+        <div class="plain"><strong>In plain words</strong>Registering saves a <b>hash</b> of the password, a fingerprint that can't be turned back. At login, <code>encoder.matches</code> checks whether the typed password gives the same fingerprint. A wrong email and a wrong password get the same message, so the login page doesn't tell a stranger which part was right.</div>
         <div class="code"><div class="lbl">RegisterRequest.java, LoginRequest.java, AuthResponse.java</div><pre>public record RegisterRequest(@NotBlank @Size(max = 255) String name, @NotBlank @Email @Size(max = 255) String email,
                               @NotBlank @Size(min = 8, max = 72) String password) {}
 
@@ -1512,6 +1641,7 @@ public class GlobalExceptionHandler {
       </details>
 
       <details class="topic"><summary>Unit test with JUnit + Mockito</summary>
+        <div class="plain"><strong>In plain words</strong>A unit test checks one class alone. The real repository needs a database, so Mockito gives you a stand-in, called a <b>mock</b>, that answers whatever you tell it to. Read the test in three steps. Given: user 1 has no expense 10. When: we ask for it. Then: we get “not found”.</div>
         <div class="code"><div class="lbl">ExpenseServiceTest.java</div><pre>@ExtendWith(MockitoExtension.class)
 class ExpenseServiceTest {
     @Mock ExpenseRepository repo;
@@ -1560,6 +1690,7 @@ export interface AuthResponse { token: string; name: string; }</pre></div>
       </details>
 
       <details class="topic"><summary>Services: auth and expenses</summary>
+        <div class="plain"><strong>In plain words</strong>A service is the one place that talks to the server, so the pages don't have to. <code>HttpClient</code> gives you an <b>Observable</b>, which is like an order form: nothing is sent until somebody calls <code>subscribe</code>.</div>
         <div class="code"><div class="lbl">core/auth.service.ts</div><pre>@Injectable({ providedIn: 'root' })
 export class AuthService {
   private http = inject(HttpClient);
@@ -1595,6 +1726,7 @@ export class ExpenseService {
       </details>
 
       <details class="topic"><summary>Interceptor, guard, routes</summary>
+        <div class="plain"><strong>In plain words</strong>The interceptor is the post room: every request that leaves gets its token there, so no page has to remember it. The guard stands in front of a page and sends people without a token to the login page. It is only for comfort; the real protection is on the server.</div>
         <div class="code"><div class="lbl">core/auth.interceptor.ts</div><pre>// Adds "Authorization: Bearer &lt;token&gt;" to every request
 // and sends the user back to login when the token has expired
 export const authInterceptor: HttpInterceptorFn = (req, next) =&gt; {
@@ -1781,6 +1913,7 @@ export interface AuthResponse { token: string; name: string; }</pre></div>
       </details>
 
       <details class="topic"><summary>One file for every API call</summary>
+        <div class="plain"><strong>In plain words</strong>Put everything about talking to the server in one place: the address, the token and the error messages. The pages then just call <code>listExpenses()</code> and don't care how it works.</div>
         <div class="code"><div class="lbl">src/api.ts</div><pre>import type { AuthResponse, Expense } from './models';
 
 const API = import.meta.env.VITE_API_URL ?? 'http://localhost:8080';
@@ -1827,6 +1960,7 @@ export const deleteExpense = (id: number) =&gt; request&lt;void&gt;(`/api/expens
       </details>
 
       <details class="topic"><summary>Routes and the route guard</summary>
+        <div class="plain"><strong>In plain words</strong>A route says which component belongs to which address. The guard stands in front of a page and sends people without a token to the login page. It is only for comfort; the real protection is on the server.</div>
         <div class="code"><div class="lbl">src/App.tsx</div><pre>import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router';
 import { isLoggedIn } from './api';
 import Expenses from './pages/Expenses';
@@ -2048,6 +2182,7 @@ ENTRYPOINT ["java", "-jar", "/app.jar"]</pre></div>
       <p>Tables used below: <code>employees(id, name, salary, dept_id, manager_id)</code> and <code>departments(id, name)</code>.</p>
 
       <details class="topic"><summary>Group by and having</summary>
+        <div class="plain"><strong>In plain words</strong><code>GROUP BY</code> makes piles, one for each department. <code>COUNT</code> and <code>AVG</code> then give one number for each pile. <code>WHERE</code> throws away single rows before the piles are made, and <code>HAVING</code> throws away whole piles afterwards.</div>
         <div class="code"><div class="lbl">SQL</div><pre><span class="c">-- Employees per department, only departments with more than 3 people</span>
 SELECT dept_id, COUNT(*) AS headcount, AVG(salary) AS avg_salary
 FROM employees
@@ -2060,6 +2195,7 @@ ORDER BY avg_salary DESC;
       </details>
 
       <details class="topic"><summary>Joins</summary>
+        <div class="plain"><strong>In plain words</strong>A join puts two tables side by side and matches rows. INNER keeps only the pairs. LEFT keeps everybody from the left table and leaves a gap (<code>NULL</code>) where there is no partner. A self join uses the same table twice, once as “employee” and once as “manager”.</div>
         <div class="code"><div class="lbl">SQL</div><pre><span class="c">-- INNER: only employees that have a matching department</span>
 SELECT e.name, d.name AS dept
 FROM employees e
@@ -2090,6 +2226,7 @@ WHERE e.salary &gt; m.salary;</pre></div>
       </details>
 
       <details class="topic"><summary>Nth highest salary, duplicates, window functions</summary>
+        <div class="plain"><strong>In plain words</strong><code>GROUP BY</code> squashes each pile into one row. A window function keeps every row and writes a number next to it, such as its place in the pile. <code>PARTITION BY</code> says how to make the piles, <code>ORDER BY</code> how to sort each one.</div>
         <div class="code"><div class="lbl">SQL</div><pre><span class="c">-- Second highest salary (asked in almost every interview)</span>
 SELECT MAX(salary) FROM employees
 WHERE salary &lt; (SELECT MAX(salary) FROM employees);
@@ -2118,6 +2255,7 @@ WHERE rnk = 1;
       </details>
 
       <details class="topic"><summary>Keys, normalization, indexes, ACID</summary>
+        <div class="plain"><strong>In plain words</strong>Normalization means: write each fact down once. An index is like the one at the back of a book: jump to the page instead of reading them all. A transaction means: all of it or none of it.</div>
         <div class="tbl"><table>
           <tr><th>Term</th><th>Short answer</th></tr>
           <tr><td>Primary key</td><td>Unique, not null, identifies a row</td></tr>
@@ -2129,6 +2267,16 @@ WHERE rnk = 1;
           <tr><td>ACID</td><td>Atomicity (all or nothing), Consistency, Isolation (transactions don't see each other's half-done work), Durability (committed data survives crashes)</td></tr>
           <tr><td>DELETE vs TRUNCATE vs DROP</td><td>DELETE removes rows (can filter, can roll back); TRUNCATE empties the table fast; DROP removes the table itself</td></tr>
         </table></div>
+        <h4>Normalization with one example</h4>
+        <p>Start with one wide table: <code>orders(order_id, product_id, qty, product_name, customer, customer_city, phones)</code>. The key is <code>order_id</code> + <code>product_id</code>.</p>
+        <ul>
+          <li><b>1NF:</b> <code>phones</code> holds “98…, 99…” in one cell. Give each phone number its own row in a <code>phones</code> table.</li>
+          <li><b>2NF:</b> <code>product_name</code> depends only on <code>product_id</code>, which is half of the key. Move it to a <code>products</code> table. In the same way, <code>customer</code> and <code>customer_city</code> depend only on <code>order_id</code>, so they move to <code>orders</code>. The quantities stay in <code>order_items</code>.</li>
+          <li><b>3NF:</b> in <code>orders</code>, the city depends on the customer, not on the order. Move it to a <code>customers</code> table.</li>
+        </ul>
+        <p>Now, when a customer moves to another city, you change one row instead of a hundred.</p>
+        <h4>ACID with a money transfer</h4>
+        <p>You send ₹500 to a friend. <b>Atomicity:</b> your account goes down and theirs goes up, or neither happens. <b>Consistency:</b> the rules still hold afterwards, such as “no balance below zero”. <b>Isolation:</b> somebody checking balances at that moment doesn't see the money missing halfway. <b>Durability:</b> once it says “done”, it stays done, even if the power goes out.</p>
         <div class="code"><div class="lbl">Spring: transactions</div><pre>@Transactional                     <span class="c">// both succeed or both roll back</span>
 public void transfer(Long from, Long to, BigDecimal amount) {
     accountRepo.debit(from, amount);
@@ -2173,6 +2321,7 @@ INSERT INTO employees VALUES
       <div class="lab" id="java-w6" data-lab="code" data-week="6"></div>
       <h3>DSA templates in Java</h3>
       <details class="topic"><summary>Tree traversal templates</summary>
+        <div class="plain"><strong>In plain words</strong><b>DFS</b> goes as deep as it can before it turns back, like walking one corridor to its end. <b>BFS</b> looks at everything one step away, then everything two steps away. So use BFS for “level by level” and “shortest way”. DFS uses recursion, and BFS uses a queue.</div>
         <div class="code"><div class="lbl">Java</div><pre>class TreeNode { int val; TreeNode left, right; TreeNode(int v) { val = v; } }
 
 <span class="c">// DFS (recursive) - inorder of a BST gives sorted order</span>
@@ -2210,6 +2359,7 @@ List&lt;List&lt;Integer&gt;&gt; levelOrder(TreeNode root) {
       <p class="deeper"><span>Go deeper (optional)</span><a href="https://neetcode.io/roadmap" target="_blank" rel="noopener">NeetCode roadmap (videos per topic)</a></p>
       </details>
       <details class="topic"><summary>Grid BFS/DFS template (Number of Islands)</summary>
+        <div class="plain"><strong>In plain words</strong>Walk over the map square by square. When you step on land, count one island, then sink all the land connected to it. Whatever is sunk can't be counted twice.</div>
         <div class="code"><div class="lbl">Java</div><pre>public int numIslands(char[][] grid) {
     int count = 0;
     for (int r = 0; r &lt; grid.length; r++)
@@ -2227,6 +2377,7 @@ private void sink(char[][] g, int r, int c) {
       <p class="deeper"><span>Go deeper (optional)</span><a href="https://neetcode.io/roadmap" target="_blank" rel="noopener">NeetCode roadmap: graphs</a></p>
       </details>
       <details class="topic"><summary>Heap template (Kth Largest)</summary>
+        <div class="plain"><strong>In plain words</strong>Run a club with only k places. Every number may come in, but when the club is too full, the smallest has to leave. At the end the k largest are inside, and the smallest of them is your answer.</div>
         <div class="code"><div class="lbl">Java</div><pre>public int findKthLargest(int[] nums, int k) {
     PriorityQueue&lt;Integer&gt; minHeap = new PriorityQueue&lt;&gt;();
     for (int n : nums) {
@@ -2265,6 +2416,8 @@ private void sink(char[][] g, int r, int c) {
 
       <h3>Concepts with code</h3>
       <details class="topic"><summary>Threads, ExecutorService, synchronized</summary>
+        <div class="plain"><strong>In plain words</strong>Two people update a number on a whiteboard. Both read 5, both write 6, and one change is lost. The same happens with <code>count++</code>, because it is three steps: read, add, write. <code>synchronized</code> is a key to the room: one person goes in, and the others wait outside.</div>
+        <p>A <b>thread pool</b> is a fixed team of workers with a list of jobs. Making a new thread for every job is slow, so real apps keep a team ready.</p>
         <div class="code"><div class="lbl">Java</div><pre><span class="c">// 1. Create a thread with a Runnable (lambda)</span>
 Thread t = new Thread(() -&gt; System.out.println("Running in " + Thread.currentThread().getName()));
 t.start();          <span class="c">// start() creates a new thread; run() would just call the method on this thread</span>
@@ -2293,7 +2446,28 @@ CompletableFuture.supplyAsync(() -&gt; fetchUser(1))
       <p class="deeper"><span>Go deeper (optional)</span><a href="https://docs.oracle.com/javase/tutorial/essential/concurrency/index.html" target="_blank" rel="noopener">Oracle tutorial: concurrency (full lesson)</a> · <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html" target="_blank" rel="noopener">CompletableFuture API docs</a></p>
       </details>
 
+      <details class="topic"><summary>JVM memory and garbage collection</summary>
+        <div class="plain"><strong>In plain words</strong>Each thread has a <b>stack</b>: a pile of notes, one for each method that is running. When a method ends, its note is thrown away. Objects live in the <b>heap</b>, one big room that all threads share. The garbage collector walks through that room and clears out objects nobody can reach any more.</div>
+        <div class="code"><div class="lbl">Java</div><pre>static void order() {
+    int qty = 2;                        <span class="c">// the number 2 is on the stack</span>
+    Order tea = new Order("tea", qty);  <span class="c">// the object is in the heap; "tea" on the stack points to it</span>
+    save(tea);
+}   <span class="c">// the method ends: qty and the pointer are gone. If nobody else kept the object, it can be cleared</span>
+
+static final List&lt;Order&gt; all = new ArrayList&lt;&gt;();
+static void save(Order o) { all.add(o); }   <span class="c">// this list still points to it, so it stays: a memory leak</span></pre></div>
+        <div class="tbl"><table>
+          <tr><th>You see</th><th>It means</th><th>Usual cause</th></tr>
+          <tr><td><code>StackOverflowError</code></td><td>the pile of notes is too high</td><td>a method that calls itself and never stops</td></tr>
+          <tr><td><code>OutOfMemoryError: Java heap space</code></td><td>the room is full</td><td>a list or cache that only grows, or loading a huge file at once</td></tr>
+        </table></div>
+        <p><b>Young and old.</b> Most objects are needed only for a moment, so new ones go in a small area that is cleaned often and quickly. Objects that survive several cleanings move to the old area, which is cleaned less often. You can't force a cleaning: <code>System.gc()</code> is only a request.</p>
+        <p><b>Metaspace</b> holds information about the classes themselves. The <b>String pool</b> is a part of the heap where Java keeps one copy of each text written in quotes.</p>
+      </details>
+
       <details class="topic"><summary>Singleton and Builder</summary>
+        <div class="plain"><strong>In plain words</strong>Singleton: one object for the whole program, such as the settings. Builder: fill in a form field by field, then press “build”, instead of a constructor with ten arguments in a row.</div>
+        <p><b>Why check twice?</b> The first check is quick and needs no lock. But two threads can pass it at the same moment, so the one that gets the lock second must look again. In Spring you rarely write this, because beans are singletons already.</p>
         <div class="code"><div class="lbl">Java</div><pre><span class="c">// Thread-safe Singleton (double-checked locking)</span>
 public class Config {
     private static volatile Config instance;
@@ -2320,10 +2494,12 @@ User u = User.builder()          <span class="c">// Lombok @Builder generates th
           <tr><td>I: Interface segregation</td><td>Many small interfaces beat one fat interface</td></tr>
           <tr><td>D: Dependency inversion</td><td>Depend on interfaces, not concrete classes (Spring DI does this)</td></tr>
         </table></div>
+        <p>One example covers most of it. Your shop accepts UPI and now needs cards. Don't add another <code>if</code> to the class that works. Write a new <code>CardPayment implements Payment</code> (O). It must behave like every other payment, with no surprises (L). The checkout only knows the <code>Payment</code> interface, so it doesn't change at all (D).</p>
       <p class="deeper"><span>Go deeper (optional)</span><a href="https://refactoring.guru/design-patterns/singleton" target="_blank" rel="noopener">Refactoring Guru: Singleton</a> · <a href="https://refactoring.guru/design-patterns/builder" target="_blank" rel="noopener">Refactoring Guru: Builder</a></p>
       </details>
 
       <details class="topic"><summary>Example: producer-consumer with BlockingQueue</summary>
+        <div class="plain"><strong>In plain words</strong>The queue is a shelf with five places between two workers. If the shelf is full, the producer waits. If it is empty, the consumer waits. You don't write the waiting yourself; <code>put</code> and <code>take</code> do it.</div>
         <p>A classic "write it on the whiteboard" question. One thread produces items, another consumes them, and the queue handles the waiting.</p>
         <div class="code"><div class="lbl">Java</div><pre>import java.util.concurrent.*;
 
@@ -2357,6 +2533,7 @@ public class ProducerConsumer {
       </details>
 
       <details class="topic"><summary>Example: print even and odd numbers with two threads</summary>
+        <div class="plain"><strong>In plain words</strong>The threads take turns. <code>wait()</code> means “not my turn, so I give back the key and sleep”. <code>notifyAll()</code> means “I am done, wake up and look again”. A thread that wakes up must check again whether it is really its turn, and that is why the check sits in a loop.</div>
         <div class="code"><div class="lbl">Java (wait / notify)</div><pre>class Printer {
     private int n = 1;
     private final int max = 10;
