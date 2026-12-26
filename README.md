@@ -1,5 +1,9 @@
 # Java in 8 Weeks
 
+**Retired on 26 December 2026.** Its topics now have a guide each on [yashgandhi.app/guides](https://yashgandhi.app/guides/). `index.html` only opens the matching new guide for each old link; the table of old and new places is at its top.
+
+To bring the old page back: `git checkout aaa7cc5 -- index.html`. The labs are still here. What follows describes the old page.
+
 A free day-by-day plan from JavaScript to entry-level Java full-stack interviews: Java 21, Spring Boot 4, Angular or React, SQL and DSA.
 
 **Use it here: https://yashgandhi.app/java-in-8-weeks/**
